@@ -12,6 +12,7 @@ dialog{border:none;color:inherit;border-radius:24px;width:min(510px,96%);max-hei
 #land:before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--sky);mix-blend-mode:multiply}.bug{position:absolute;background:radial-gradient(circle,#fff 8%,#ffff5e 25%,#ffb30066 48%,transparent 70%);width:13%;aspect-ratio:1;box-shadow:none;padding:0;animation:float 3s ease-in-out infinite;z-index:5;transform:translate(-50%,-50%);color:#ab6314;font-size:20px}@keyframes float{50%{translate:0 -10px}}@media(max-width:395px){.actions button{font-size:14px}}
 #menu{display:grid;gap:9px}#menu button,#who button,.line{display:flex;align-items:center;text-align:left;gap:12px;width:100%}#menu button:nth-child(1){background:#ffe692}#menu button:nth-child(2){background:#c9ebd9}#menu button:nth-child(3){background:#dcecff}#menu b,.line b{flex:1}#menu i,#who i,.line i{width:44px;flex-shrink:0}#menu small,.line small{display:block;font-weight:normal;margin-top:3px}#who button{padding:5px 12px;border-radius:26px}#who span{flex:1}.hat,.scarf{position:absolute;pointer-events:none}.hat{width:65%;left:30%;top:-23%;rotate:12deg}.scarf{width:35%;height:8%;top:53%;left:44%;border-radius:100%;rotate:-18deg}i.new{background-image:url(extra.webp);background-size:700% 700%}dialog{overscroll-behavior:contain}dialog input,dialog select{font:inherit;width:100%;padding:10px;border:1px solid #ccc;border-radius:12px;margin:6px 0 12px}dialog label{font-weight:bold;font-size:15px}dialog .line{padding:10px;margin-bottom:8px}.shop button{overflow-wrap:anywhere}.map{background:linear-gradient(#fff4, #fffc),url(meadow.webp) center/cover;border-radius:20px;padding:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.map button{border-radius:50%;aspect-ratio:1;padding:3px;font-size:16px}.map button:nth-child(even){transform:translateY(7px)}.map button small{display:block;font-size:11px}.muted{opacity:.55}.trophy{background:#ffedab;padding:9px;border-radius:18px;margin:8px 0}.trophy i{width:60px}dialog h3{margin:10px 0}#session .row{font-size:13px}#session b{line-height:1.15}aside{gap:10px}main{max-width:1020px}.goal i{flex-shrink:0}.note{padding:12px}#land{--sky:transparent}#land:before{background:var(--sky,transparent)}@media(max-width:760px){#menu button{padding:6px 10px}#menu i,#who i{width:35px}#who{order:3}#menu small{font-size:13px}#menu{gap:7px}.layout{gap:10px}aside>small{order:4}.note p{font-size:14px}.note h2{display:none}.actions{margin-top:9px}header{margin-bottom:7px}main{padding-top:6px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .scene{display:flex;align-items:center;gap:14px}.scene i{flex-shrink:0;width:85px}
+.family{background:#ffedb9;padding:14px;border-radius:20px;margin:12px 0}.family label{display:block;margin-top:8px}.danger,#mistake{color:#ac3227}summary{cursor:pointer;padding:12px 0;font-weight:bold}#receipt{font-weight:bold;margin-top:6px}#math{text-align:center}#math .row{font-size:15px;margin-top:8px}.eq{font-size:clamp(34px,10vw,50px);font-weight:bold;letter-spacing:1px;margin:8px auto}.eq span{color:#b95220}.eq strong{color:#158054}#orchard{display:grid;grid-template-columns:repeat(5,1fr);background:#fff4d9;border:4px solid #d5a261;box-shadow:0 6px #b98652;border-radius:24px;padding:5px;margin:10px 0 19px}.fruit{color:#e5482d;position:relative;box-shadow:none;padding:0;background:transparent;margin:0;min-width:0}.fruit svg{width:100%;display:block}.fruit.extra{color:#eb9614}.fruit.pending{opacity:.17}.fruit.gone{opacity:.38;color:#635c51;background:transparent}.gone:after{content:'';position:absolute;top:50%;left:0;width:100%;height:4px;background:#563020;transform:rotate(-45deg)}.fruit b{position:absolute;top:38%;left:20%;width:60%;font-size:clamp(16px,5vw,25px);color:white;text-shadow:0 1px 3px #643011}#advice{min-height:50px;font-weight:bold}.digits{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.digits button{font-size:25px;padding:8px 0}.count{width:100%;min-height:52px}#menu .mathlink{background:#ffe0c9}
 </style>
 <main><header><h1>Мир Лисёнка</h1><div class="row"><span id="wallet" class="pill"></span><button onclick="gate()">Родителям</button></div></header>
 <div class="layout"><section><div id="land" onclick="walk(event)"></div><div class="actions"><button class="green" onclick="shop()">Лавка</button><button id="light" onclick="lights()">Светлячки</button><button id="edit" onclick="editing=!editing;selected=-1;draw()"></button></div></section>
@@ -76,7 +77,7 @@ let root={v:2,list:[],current:0,pin:''},legacy=null
 function fresh(o={}){return {stars:o.stars||0,slots:[...(o.slots||[1]),...Array(66).fill(0)].slice(0,66),history:o.history||{},goal:o.goal||2,zone:o.zone||0,name:'Друг',fox:'Рыжик',color:0,avatar:0,clothes:[],hat:0,best:[],daily:{},tries:{},stats:[{},{},{},{}],sessions:[],peak:o.stars||0,plans:{},newLevels:{}}}
 function save(){if(!root.list.length)return;s.peak=Math.max(s.peak,s.stars);try{localStorage.setItem(key,JSON.stringify(root))}catch{volatile=true}}
 function account(){s=root.list[root.current];editing=false;selected=-1;box.close();save();draw()}
-function profiles(){popup('Кто играет?',root.list.map((x,j)=>'<button class="line" onclick="root.current='+j+';account()">'+pic(x.avatar)+esc(x.name)+' · '+esc(x.fox)+' · '+x.stars+' ★</button>').join('')+'<button onclick="profile(true)">+ Новый мир</button> <button onclick="profile(false)">Изменить свой</button>')}
+function profiles(){popup('Кто играет?',root.list.map((x,j)=>'<button class="line" onclick="root.current='+j+';account()">'+pic(x.avatar)+esc(x.name)+' · '+esc(x.fox)+' · '+x.stars+' ★</button>').join('')+'<button onclick="profile(true)">+ Новый мир</button> <button onclick="profile(false)">Изменить свой</button> <button onclick="gate()">Сброс и удаление</button>')}
 function profile(add){let x=add?fresh():s;popup('Давай знакомиться!',pic(0)+'<form id="form"><label>Как тебя называть?<input maxlength="18" id="child" placeholder="Друг" value="'+(add?'':esc(x.name))+'"></label><label>Имя Лисёнка<input maxlength="18" id="pet" value="'+esc(x.fox)+'"></label><label>Шарфик<select id="color">'+['Красный','Синий','Зелёный','Фиолетовый'].map((t,j)=>'<option '+(x.color===j?'selected':'')+'>'+t+'</option>').join('')+'</select></label>Выбери портрет<div class="shop">'+avatars.map(i=>'<button type="button" id="a'+i+'" onclick="avatar('+i+')">'+pic(i)+'</button>').join('')+'</div><button class="green">В мой мир →</button></form><small>Можно оставить прозвище. Всё хранится в этом браузере.</small>')
 window.avatar=i=>{x.avatar=i;avatars.forEach(j=>$('a'+j).className=i===j?'gold':'')};avatar(x.avatar)
 $('form').onsubmit=e=>{e.preventDefault();x.name=$('child').value.trim()||'Друг';x.fox=$('pet').value.trim()||'Рыжик';x.color=$('color').selectedIndex;if(add)root.current=root.list.push(x)-1;account()}}
@@ -84,7 +85,7 @@ function record(){return s.daily[date()]||[0,0,0,0,0]}
 const line=(fn,id,t,sub)=>'<button class="line" onclick="'+fn+'">'+pic(id)+'<b>'+t+'<small>'+sub+'</small></b>›</button>'
 function menu(){
 $('who').innerHTML='<button onclick="profiles()">'+pic(s.avatar)+'<span>'+esc(s.name)+' и '+esc(s.fox)+'</span><small>Профили ›</small></button>'
-$('menu').innerHTML=line('daily()',23,'Задания дня · '+sum(record())+'/25 ★','Четыре игры и подарок за все четыре')+line('mapFox()',17,'Приключения · '+s.best.length+'/60',chapters[Math.min(5,Math.floor(s.best.length/10))])+line('training()',9,'Свободная тренировка','Свои настройки · без звёзд')+'<div class="row"><button onclick="medals()">Медали</button><button onclick="shop(11)">Гардероб</button></div>'
+$('menu').innerHTML=line('daily()',23,'Задания дня · '+sum(record())+'/25 ★','Четыре игры и подарок за все четыре')+line('mapFox()',17,'Приключения · '+s.best.length+'/60',chapters[Math.min(5,Math.floor(s.best.length/10))])+line('training()',9,'Свободная тренировка','Свои настройки · без звёзд')+line('mathMenu()',4,'Лесной счёт · '+bonus()+'/5 ★','Бонус · сложение и вычитание до 10').replace('class="line"','class="line mathlink"')+'<div class="row"><button onclick="medals()">Медали</button><button onclick="shop(11)">Гардероб</button></div>'
 }
 function shop(z=s.zone){let ids=z===11?[60,61,62,63,64,65,66,71,73]:catalog(z)
 popup('Лавка · '+balance(),'<p>'+(titles[z]||'Гардероб')+(z===11||openZone(z)?'':' · дней с наградой '+total()+'/'+days[z])+'</p><div class="shop">'+ids.map(id=>'<button onclick="detail('+id+')" '+(owns(id)&&!wear(id)?'disabled':'')+'>'+pic(id)+names[id]+'<br>'+(owns(id)?s.hat===id?'Снять':wear(id)?'Надеть':'✓':price[id]?price[id]+' ★':'Глава '+Math.min(6,id-66))+'</button>').join('')+'</div><div class="row"><button onclick="shop('+((z+11)%12)+')">←</button>'+(z+1)+' / 12<button onclick="shop('+((z+1)%12)+')">→</button></div>')}
@@ -155,23 +156,88 @@ let result=msg+(gain?'+'+gain+' ★':mode==='free'?'Тренировка':msg?''
 $('task').textContent=result;return result}
 function medals(){let all=s.sessions,items=[['Первый шаг',all.length,1],['Садовник',[2,4,25,26,27,28,29,30,31].filter(owns).length,5],['Друг животных',[7,8,12,32,33,34,35,36,37,38].filter(owns).length,3],['Знаток букв',Object.values(s.stats[0]).filter(t=>t.ok).length,33],['Юный читатель',sum(all.filter(x=>x[1]===2).map(x=>x[4])),100],['Отличная память',sum(all.filter(x=>x[1]===3).map(x=>x[2])),100],['Копилка',s.peak,100],['Строитель',s.slots.filter(Boolean).length-1,20],['Путешественник',s.best.length,30],['Герой королевства',s.best.length,60]]
 popup('Альбом медалей',items.map(([t,n,max],i)=>'<div class="row trophy '+(n<max?'muted':'')+'">'+pic([23,25,32,4,17,9,73,1,39,72][i])+'<b>'+t+'</b><small>'+(n>=max?'★ Получено':n+'/'+max)+'</small></div>').join(''))}
-function gate(){if(!root.pin)return parents();popup('Для родителей','<input type="password" maxlength="4" inputmode="numeric" id="code" placeholder="PIN"><button onclick="checkPin()">Открыть</button>')}
-async function hash(v){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))).join('-')}
-async function checkPin(){if(await hash($('code').value)===root.pin)parents();else alert('Проверьте PIN')}
-async function setPin(){let v=$('code').value;if(v&&!/^\d{4}$/.test(v))return alert('Введите 4 цифры');root.pin=v?await hash(v):'';save();parents()}
+async function matches(el){
+ const value=el.value
+ const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))
+ return Array.from(bytes).join('-')==='59-206-25-110-23-114-204-32-195-208-107-59-240-108-106-55-169-208-17-2-41-245-146-117-169-66-248-188-231-218-39-230'
+}
+function gate(){
+ popup('Для родителей','<form id="lock"><label>Пароль русскими буквами<input type="password" id="code" lang="ru" autocomplete="off" autocapitalize="none" spellcheck="false" required></label><div role="alert" id="mistake"></div><button class="green">Открыть</button></form>')
+ $('lock').onsubmit=async e=>{e.preventDefault();let field=$('code'),ok=await matches(field);if(!box.open||!field.isConnected)return;if(!ok){$('mistake').textContent='Пароль не подошёл. Проверьте раскладку.';$('code').select();return}parents()}
+ $('code').focus()
+}
+function family(){
+return '<div class="family"><b>В копилке '+balance()+'</b><form id="award" onsubmit="give(event)"><label>Премия за добрые дела<input id="amount" type="number" inputmode="numeric" min="1" step="1" required placeholder="Сколько звёзд?"></label><button class="green">Начислить звёзды</button></form><div role="status" id="receipt"></div></div><details><summary>Начать заново или удалить профиль</summary><p>Только для текущего профиля. Перед сбросом можно сохранить копию.</p><button onclick="backup()">Скачать копию</button> <button onclick="erase(false)">Начать заново</button> <button class="danger" onclick="erase(true)">Удалить профиль</button></details>'
+}
+function give(e){
+ e.preventDefault()
+ let n=Number($('amount').value)
+ if(!Number.isSafeInteger(n)||n<1||!Number.isSafeInteger(s.stars+n))return $('receipt').textContent='Укажите целое положительное число поменьше.'
+ s.stars+=n;save();draw()
+ $('amount').value='';$('receipt').textContent='Начислено +'+n+' ★. Теперь в копилке '+balance()
+ $('award').previousElementSibling.textContent='В копилке '+balance()
+}
+function erase(remove){
+ let who=esc(s.name)+' · '+esc(s.fox)
+ popup(remove?'Удаление профиля':'Новая игра','<h3>'+who+'</h3><p>Звёзды, покупки, задания и статистика этого профиля исчезнут. '+(remove?(root.list.length===1?'Вместо последнего профиля появится новый пустой мир.':'Другие профили сохранятся.'):'Имя, портрет и шарфик сохранятся.')+'</p><form id="erase"><label>Для подтверждения повторите пароль<input id="confirmCode" type="password" autocomplete="off" autocapitalize="none" required></label><div role="alert" id="mistake"></div><button class="danger">'+(remove?'Удалить навсегда':'Обнулить игру')+'</button> <button type="button" onclick="box.close()">Отмена</button></form>')
+ $('erase').onsubmit=async e=>{
+ e.preventDefault();let field=$('confirmCode'),ok=await matches(field);if(!box.open||!field.isConnected)return;if(!ok)return $('mistake').textContent='Неверный пароль. Данные не изменены.'
+ let last=remove&&root.list.length===1
+ if(remove){root.list.splice(root.current,1);if(last)root.list.push(fresh());root.current=0}
+ else{let {name,fox,color,avatar}=s;root.list[root.current]={...fresh(),name,fox,color,avatar}}
+ account();if(last)profile(false);else say(remove?'Профиль удалён':'Начинаем сначала!')
+ }
+}
+let math
+const bonus=()=>s.arithmetic?.day===date()?s.arithmetic.count:0
+function mathMenu(){
+ popup('Лесной счёт',pic(0)+'<p>Помоги Лисёнку собрать яблоки и поделиться с друзьями.</p><div class="family">Сегодня '+bonus()+' из 5 ★ · в копилке '+balance()+'<progress max="5" value="'+bonus()+'"></progress><small>'+(bonus()<5?'За каждый решённый пример получишь звезду. Ошибаться можно!':'Все звёзды собраны! Можно ещё поиграть без награды.')+'</small></div>'+line('example(1)',4,'Сложение · +','Добавляем яблоки')+line('example(-1)',12,'Вычитание · −','Угощаем зайку')+line('example(0)',2,'Вперемешку · + и −','Счёт от 1 до 10'))
+}
+const apple='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#775029" d="M31 22Q34 10 27 4L32 2Q38 11 35 23Z"/><path fill="#418559" d="M34 15Q37 2 53 5Q49 18 34 15"/><path fill="currentColor" d="M32 20C8 8 0 33 14 53Q22 64 32 58Q44 64 51 51C63 28 54 9 32 20"/><path d="M14 34Q14 25 22 25" stroke="white" opacity=".7" stroke-width="5" stroke-linecap="round" fill="none"/></svg>'
+function example(mode){
+ let op=mode|| (Math.random()<.5?1:-1),rand=n=>1+Math.floor(Math.random()*n),large,small
+ do{large=1+rand(9);small=rand(large-1)}while(math&&math.large===large&&math.small===small)
+ let a=op===1?large-small:large
+ math={mode,op,large,small,a,answer:a+op*small,step:0,count:0,done:false}
+ popup('Лесной счёт','<div id="math"><div class="row"><button onclick="mathMenu()">К выбору</button><b id="score">Сегодня '+bonus()+'/5 ★</b></div><div class="eq">'+a+' <span>'+(op===1?'+':'−')+' '+small+'</span> = <strong id="answer">?</strong></div><div id="orchard"></div><div id="advice" aria-live="polite"></div><div id="controls"></div></div>')
+ showFruit()
+}
+function showFruit(){
+ let {op,large,a,small,step,count}=math,more=op===1,ready=step===small,left=a+step*op
+ $('orchard').innerHTML=Array.from({length:large},(_,i)=>{
+ let added=more&&i>=a,pending=more&&i>=left,gone=!more&&i>=left
+ return '<button aria-label="Яблоко '+(i+1)+'" class="fruit '+(added?'extra ':'')+(pending?'pending ':'')+(gone?'gone ':'')+'" '+(gone?'disabled':'onclick="fruitTap('+i+')"')+'>'+apple+(i<count?'<b>'+(i+1)+'</b>':'')+'</button>'
+ }).join('')
+ $('advice').textContent=ready?(more?'Сколько всего?':'Сколько осталось?')+' Выбери число.':(more?'Добавь яблоки в корзинку.':'Дай зайке яблоки из корзинки.')
+ $('controls').innerHTML=ready?'<div class="digits">'+Array.from({length:10},(_,i)=>'<button onclick="guess('+(i+1)+')">'+(i+1)+'</button>').join('')+'</div><button class="count" onclick="countFruit()">Посчитаем вместе</button>':'<button class="green count" onclick="moveFruit()">'+(more?'Добавить одно':'Отдать одно')+' · '+step+' из '+small+'</button>'
+}
+function moveFruit(){if(math.done||math.step>=math.small)return;math.step++;showFruit()}
+function fruitTap(i){if(math.done)return;if(math.step<math.small)return moveFruit();countFruit()}
+function countFruit(){if(math.done)return;math.count=math.count%math.answer+1;showFruit();$('advice').textContent=math.count===math.answer?'Всего '+math.answer+'. Найди это число!':'Считаем вместе · '+math.count}
+function guess(n){
+ if(math.done||math.step!==math.small)return
+ if(n!==math.answer){$('advice').textContent='Давай пересчитаем яркие яблоки!';return}
+ math.done=true
+ let paid=bonus()<5
+ if(paid){s.arithmetic={day:date(),count:bonus()+1};s.stars++;save();draw()}
+ $('score').textContent='Сегодня '+bonus()+'/5 ★'
+ $('answer').textContent=n
+ $('advice').textContent='Верно! '+(paid?'+1 ★ · ':'')+'В копилке '+balance()
+ $('controls').innerHTML='<button class="green count" onclick="example(math.mode)">Следующий пример →</button><button class="count" onclick="box.close()">К Лисёнку</button>'
+}
 function parents(){let stats=s.stats,daysAgo=d=>Math.round((Date.parse(date())-Date.parse(d))/86400000)
 function summary(from,to){let a=s.sessions.filter(([d])=>daysAgo(d)>=from&&daysAgo(d)<to),n=sum(a.map(x=>x[2]));return n?sum(a.map(x=>x[3]))+' из '+n+' самостоятельно · '+Math.round(sum(a.map(x=>x[5]))/60)+' мин':'нет занятий'}
 let weak=j=>Object.keys(stats[j]).filter(k=>stats[j][k].last<2)
-popup('Занятия · '+esc(s.name),[7,30].map(n=>'<h3>За '+n+' дней</h3>'+summary(0,n)+'<br><small>Предыдущий период · '+summary(n,2*n)+'</small>').join('')+'<p>Уверенно назвал · '+esc(Object.keys(stats[0]).filter(k=>stats[0][k].last===2).join(' ')||'—')+'</p><p>Повторите в тренировке · '+esc([...weak(0),...weak(1),...weak(2)].join(', ')||'пока нет сложных заданий')+'</p><p>Собрано слов · '+sum(s.sessions.filter(x=>x[1]===2).map(x=>x[4]))+'</p><small>Учитываются законченные раунды. Время приблизительное. Произношение отмечает взрослый.</small><details><summary>Как получить звёзды</summary>Буквы дают по звезде за каждые две самостоятельные попытки с верным ответом, с округлением вверх. Слоги и слова — по доле верных самостоятельных ответов. За успех с помощью даётся минимум 1 ★. Пары дают 4 ★ за всё поле. Все четыре награды дают ещё 3 ★. За повтор — только прибавка к рекорду. В сюжете до 3 новых уровней в день. Для открытия полян считаются дни с наградой, без штрафа за перерыв.</details><h3>Перенос мира</h3><p>Сохраняется в этом браузере. Файл содержит имя и историю занятий выбранного профиля. При загрузке появится отдельный профиль.</p><button onclick="backup()">Скачать</button> <button onclick="$(\'file\').click()">Загрузить</button><input id="file" type="file" hidden accept=".json" onchange="restore(this.files[0])"><h3>PIN для раздела родителей</h3><input id="code" type="password" inputmode="numeric" maxlength="4" placeholder="4 цифры"><button onclick="setPin()">Установить PIN</button> '+(root.pin?'<button onclick="$(\'code\').value=\'\';setPin()">Убрать PIN</button>':''))}
+popup('Занятия · '+esc(s.name),family()+[7,30].map(n=>'<h3>За '+n+' дней</h3>'+summary(0,n)+'<br><small>Предыдущий период · '+summary(n,2*n)+'</small>').join('')+'<p>Уверенно назвал · '+esc(Object.keys(stats[0]).filter(k=>stats[0][k].last===2).join(' ')||'—')+'</p><p>Повторите в тренировке · '+esc([...weak(0),...weak(1),...weak(2)].join(', ')||'пока нет сложных заданий')+'</p><p>Собрано слов · '+sum(s.sessions.filter(x=>x[1]===2).map(x=>x[4]))+'</p><small>Учитываются законченные раунды. Время приблизительное. Произношение отмечает взрослый.</small><details><summary>Как получить звёзды</summary>Буквы дают по звезде за каждые две самостоятельные попытки с верным ответом, с округлением вверх. Слоги и слова — по доле верных самостоятельных ответов. За успех с помощью даётся минимум 1 ★. Пары дают 4 ★ за всё поле. Все четыре награды дают ещё 3 ★. За повтор — только прибавка к рекорду. В сюжете до 3 новых уровней в день. Для открытия полян считаются дни с наградой, без штрафа за перерыв.</details><h3>Перенос мира</h3><p>Сохраняется в этом браузере. Файл содержит имя и историю занятий выбранного профиля. При загрузке появится отдельный профиль.</p><button onclick="backup()">Скачать</button> <button onclick="$(\'file\').click()">Загрузить</button><input id="file" type="file" hidden accept=".json" onchange="restore(this.files[0])">')}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:2,world:s})],{type:'application/json'}));a.download='fox-'+date()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 function upgrade(o){let t=fresh(o);if(!Array.isArray(o.slots)||o.slots.length!==24)throw Error();for(let [d,list] of Object.entries(t.history))t.daily[d]=[...pay.map((v,i)=>list.includes(i)?v:0),list.length===4?3:0];return t}
 async function restore(f){if(!f)return;try{let o=JSON.parse(await f.text()),t=o.v===1?upgrade(o):o.world
-if(!t||typeof t.name!=='string'||typeof t.fox!=='string'||!Number.isFinite(t.peak)||!avatars.includes(t.avatar)||!colors[t.color]||!Number.isInteger(t.color)||!Number.isInteger(t.zone)||!titles[t.zone]||!Number.isInteger(t.stars)||t.stars<0||!Number.isInteger(t.goal)||t.goal<0||t.goal>66||!Number.isInteger(t.hat)||!t.history||!t.tries||!t.daily||!t.newLevels||!t.plans||t.stats.some(x=>!x||Object.values(x).some(v=>!v||!Number.isFinite(v.num)||!Number.isFinite(v.ok)))||!Array.isArray(t.slots)||t.slots.length!==66||!t.slots.every(i=>Number.isInteger(i)&&i>=0&&i<=73)||!t.slots.includes(1)||![t.clothes,t.best,t.sessions,...Object.values(t.daily)].every(Array.isArray)||!t.sessions.every(x=>Array.isArray(x)&&x.slice(1).every(Number.isFinite))||!Object.values(t.daily).every(a=>a.every(Number.isFinite))||!t.best.every(Number.isFinite)||!Object.values(t.newLevels).every(Number.isInteger)||!Array.isArray(t.stats)||t.stats.length!==4||!Object.values(t.plans).every(a=>Array.isArray(a)&&a.every(w=>/^[А-ЯЁ]{1,4}$/.test(w))))throw Error()
+if(!t||t.arithmetic&&(!Number.isInteger(t.arithmetic.count)||t.arithmetic.count<0||t.arithmetic.count>5)||typeof t.name!=='string'||typeof t.fox!=='string'||!Number.isFinite(t.peak)||!avatars.includes(t.avatar)||!colors[t.color]||!Number.isInteger(t.color)||!Number.isInteger(t.zone)||!titles[t.zone]||!Number.isInteger(t.stars)||t.stars<0||!Number.isInteger(t.goal)||t.goal<0||t.goal>66||!Number.isInteger(t.hat)||!t.history||!t.tries||!t.daily||!t.newLevels||!t.plans||t.stats.some(x=>!x||Object.values(x).some(v=>!v||!Number.isFinite(v.num)||!Number.isFinite(v.ok)))||!Array.isArray(t.slots)||t.slots.length!==66||!t.slots.every(i=>Number.isInteger(i)&&i>=0&&i<=73)||!t.slots.includes(1)||![t.clothes,t.best,t.sessions,...Object.values(t.daily)].every(Array.isArray)||!t.sessions.every(x=>Array.isArray(x)&&x.slice(1).every(Number.isFinite))||!Object.values(t.daily).every(a=>a.every(Number.isFinite))||!t.best.every(Number.isFinite)||!Object.values(t.newLevels).every(Number.isInteger)||!Array.isArray(t.stats)||t.stats.length!==4||!Object.values(t.plans).every(a=>Array.isArray(a)&&a.every(w=>/^[А-ЯЁ]{1,4}$/.test(w))))throw Error()
 root.current=root.list.push(t)-1;account()}catch{alert('Файл не подходит. Выберите сохранение Лисёнка.')}}
 let first=true
 try{let old=JSON.parse(localStorage.getItem(key));if(old?.list?.length){root=old;first=false}else{legacy=JSON.parse(localStorage.getItem('fox.world.1'))}}catch{volatile=true}
 if(first)root.list.push(legacy?upgrade(legacy):fresh())
 account();if(first)profile(false)
-window.onstorage=e=>{if(e.key===key&&e.newValue){let latest=JSON.parse(e.newValue);latest.current=root.current;root=latest;s=root.list[root.current];box.close();draw()}}
+window.onstorage=e=>{if(e.key===key&&e.newValue){let latest=JSON.parse(e.newValue);latest.current=Math.min(root.current,latest.list.length-1);root=latest;s=root.list[root.current];box.close();if(active>=0){active=-1;$('session').hidden=true;$('session').innerHTML='';document.body.style.overflow=''}editing=false;draw()}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active===-1&&!box.open&&!editing)draw()})
 </script></html>
