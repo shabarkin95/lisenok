@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мир Лисёнка · Большое приключение</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мир лисёнка</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#25493b;background:radial-gradient(ellipse at top,#fff4ce,transparent 65%),#f7f6e8;font:17px/1.35 'Trebuchet MS',Arial,sans-serif;min-height:100vh}button,.pill{font:inherit;font-weight:bold;color:inherit;background:#fffef8;border:none;border-radius:17px;padding:11px 15px;cursor:pointer;box-shadow:0 3px 0 #28451e20;touch-action:manipulation}button:active{scale:.96}button:hover{filter:brightness(.97)}button:disabled{cursor:default;color:#657569;background:#edeedf}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}main{width:min(1060px,96%);margin:auto;padding:12px 0 25px}header{margin-bottom:16px}h1,h2,p{margin:0}h1{font-size:clamp(20px,4vw,34px);letter-spacing:-.7px}h2{font-size:22px}small{font-size:14px}header button{font-size:14px}.gold,.pill{background:#ffdf75;color:#754308}.pill{white-space:nowrap;cursor:auto}.green{background:#22795a;color:white}.layout{display:grid;grid-template-columns:1.28fr 1fr;gap:24px;align-items:center}
 #land{position:relative;background:#b8d95c url(meadow.webp) center/cover;aspect-ratio:1;border-radius:32px;overflow:hidden;box-shadow:0 5px 0 #cad7a6;isolation:isolate}nav{position:absolute;inset:3% 3% auto;z-index:5}nav b{border-radius:25px;padding:7px 16px;background:#fffdf0ed}nav button{font-size:25px;padding:2px 14px}
@@ -13,10 +13,36 @@ dialog{border:none;color:inherit;border-radius:24px;width:min(510px,96%);max-hei
 #menu{display:grid;gap:9px}#menu button,#who button,.line{display:flex;align-items:center;text-align:left;gap:12px;width:100%}#menu button:nth-child(1){background:#ffe692}#menu button:nth-child(2){background:#c9ebd9}#menu button:nth-child(3){background:#dcecff}#menu b,.line b{flex:1}#menu i,#who i,.line i{width:44px;flex-shrink:0}#menu small,.line small{display:block;font-weight:normal;margin-top:3px}#who button{padding:5px 12px;border-radius:26px}#who span{flex:1}.hat,.scarf{position:absolute;pointer-events:none}.hat{width:65%;left:30%;top:-23%;rotate:12deg}.scarf{width:35%;height:8%;top:53%;left:44%;border-radius:100%;rotate:-18deg}i.new{background-image:url(extra.webp);background-size:700% 700%}dialog{overscroll-behavior:contain}dialog input,dialog select{font:inherit;width:100%;padding:10px;border:1px solid #ccc;border-radius:12px;margin:6px 0 12px}dialog label{font-weight:bold;font-size:15px}dialog .line{padding:10px;margin-bottom:8px}.shop button{overflow-wrap:anywhere}.map{background:linear-gradient(#fff4, #fffc),url(meadow.webp) center/cover;border-radius:20px;padding:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.map button{border-radius:50%;aspect-ratio:1;padding:3px;font-size:16px}.map button:nth-child(even){transform:translateY(7px)}.map button small{display:block;font-size:11px}.muted{opacity:.55}.trophy{background:#ffedab;padding:9px;border-radius:18px;margin:8px 0}.trophy i{width:60px}dialog h3{margin:10px 0}#session .row{font-size:13px}#session b{line-height:1.15}aside{gap:10px}main{max-width:1020px}.goal i{flex-shrink:0}.note{padding:12px}#land{--sky:transparent}#land:before{background:var(--sky,transparent)}@media(max-width:760px){#menu button{padding:6px 10px}#menu i,#who i{width:35px}#who{order:3}#menu small{font-size:13px}#menu{gap:7px}.layout{gap:10px}aside>small{order:4}.note p{font-size:14px}.note h2{display:none}.actions{margin-top:9px}header{margin-bottom:7px}main{padding-top:6px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .scene{display:flex;align-items:center;gap:14px}.scene i{flex-shrink:0;width:85px}
 .family{background:#ffedb9;padding:14px;border-radius:20px;margin:12px 0}.family label{display:block;margin-top:8px}.danger,#mistake{color:#ac3227}summary{cursor:pointer;padding:12px 0;font-weight:bold}#receipt{font-weight:bold;margin-top:6px}#math{text-align:center}#math .row{font-size:15px;margin-top:8px}.eq{font-size:clamp(34px,10vw,50px);font-weight:bold;letter-spacing:1px;margin:8px auto}.eq span{color:#b95220}.eq strong{color:#158054}#orchard{display:grid;grid-template-columns:repeat(5,1fr);background:#fff4d9;border:4px solid #d5a261;box-shadow:0 6px #b98652;border-radius:24px;padding:5px;margin:10px 0 19px}.fruit{color:#e5482d;position:relative;box-shadow:none;padding:0;background:transparent;margin:0;min-width:0}.fruit svg{width:100%;display:block}.fruit.extra{color:#eb9614}.fruit.pending{opacity:.17}.fruit.gone{opacity:.38;color:#635c51;background:transparent}.gone:after{content:'';position:absolute;top:50%;left:0;width:100%;height:4px;background:#563020;transform:rotate(-45deg)}.fruit b{position:absolute;top:38%;left:20%;width:60%;font-size:clamp(16px,5vw,25px);color:white;text-shadow:0 1px 3px #643011}#advice{min-height:50px;font-weight:bold}.digits{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.digits button{font-size:25px;padding:8px 0}.count{width:100%;min-height:52px}#menu .mathlink{background:#ffe0c9}
+[hidden]{display:none!important}
+#intro{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:45% 55%;position:relative;background:#fff3ce;overflow:hidden;isolation:isolate}
+#intro img{position:absolute;inset:0 0 0 auto;height:100%;width:67%;object-fit:cover;object-position:67% 46%;z-index:-2}
+#intro:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff3ce 33%,#fff3cee6 38%,transparent 55%)}
+#intro article{align-self:center;text-align:center;padding:24px 12px}
+#intro h1{font:900 clamp(60px,8.5vw,142px)/.98 Georgia,serif;letter-spacing:-.055em;color:#174e3d;text-shadow:0 3px white}
+#intro em{display:block;color:#bc491a;font-style:normal}
+#intro button{background:#146448;color:white;margin-top:clamp(26px,5vh,60px);padding:21px 27px;font-size:clamp(17px,1.65vw,27px);border-radius:48px;box-shadow:0 6px #0e4934,0 12px 26px #48401333}
+#intro button:active{transform:translateY(4px)}
+#intro small{font-size:clamp(14px,1.4vw,25px);display:block;margin-bottom:24px;font-weight:bold;color:#815227}
+footer{text-align:center;padding:18px 10px 0;font-size:13px;color:#476357}
+a{color:#176348;overflow-wrap:anywhere}
+#more{display:flex;gap:8px}#more button{flex:1;font-size:15px;padding:12px 4px}
+.guide p{margin:8px 0}.guide{font-size:16px}.guide summary{color:#166849;padding:8px 0}.guide li{margin:5px 0}
+#chores .line{margin:5px 0;padding:7px 12px;cursor:default;font-size:16px}#chores i{width:37px}
+@media(max-aspect-ratio:1/1){
+#intro{display:flex;flex-direction:column;justify-content:center}
+#intro img{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:100%;height:min(78svh,108vw);object-position:83% center;mask-image:linear-gradient(transparent,black 13%,black 86%,transparent)}
+#intro:before{display:none}
+#intro article{display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:100%;min-height:min(100svh,186vw);padding:5svh 4px 6svh}
+#intro h1{font-size:min(12.8vw,7.6svh);white-space:nowrap;letter-spacing:-.05em}
+#intro em{display:inline}
+#intro small{margin:0 0 9px;font-size:clamp(13px,3.8vw,20px)}
+#intro button{margin:0;font-size:clamp(15px,4.6vw,23px);padding:18px 23px}
+}
+@media(max-height:500px) and (orientation:landscape){#intro h1{font-size:16vh}#intro button{padding:14px;font-size:15px;margin-top:18px}#intro small{margin-bottom:10px}}
 </style>
-<main><header><h1>Мир Лисёнка</h1><div class="row"><span id="wallet" class="pill"></span><button onclick="gate()">Родителям</button></div></header>
+<section id="intro"><img src="forest.webp" alt="Лисёнок со звездой у лесного домика" fetchpriority="high"><article><div><small>Игры для детей 5–6 лет</small><h1>Мир <em>лисёнка</em></h1></div><button onclick="startTrip()">Отправиться в путешествие</button></article></section><main id="world" hidden><header><h1>Мир лисёнка</h1><div class="row"><span id="wallet" class="pill"></span><button onclick="gate()">Родителям</button></div></header>
 <div class="layout"><section><div id="land" onclick="walk(event)"></div><div class="actions"><button class="green" onclick="shop()">Лавка</button><button id="light" onclick="lights()">Светлячки</button><button id="edit" onclick="editing=!editing;selected=-1;draw()"></button></div></section>
-<aside><div id="who"></div><div class="note" id="story"></div><div id="menu"></div><small>Нажми на траву, и Лисёнок прибежит. Коснись домика или игрушки и посмотри, что случится!</small></aside></div></main>
+<aside><div id="more"><button onclick="guide()">Как играть</button><button onclick="house()">Добрые дела</button></div><div id="who"></div><div class="note" id="story"></div><div id="menu"></div><small>Нажми на траву, и Лисёнок прибежит. Коснись домика или игрушки и посмотри, что случится!</small></aside></div><footer>© shabarkin95 · <a href="mailto:shabarkin95@yandex.ru">shabarkin95@yandex.ru</a><br>Игра бесплатная. Не переводите деньги за доступ.</footer></main>
 <dialog id="box"></dialog><div id="session" hidden></div>
 <script>
 const $=id=>document.getElementById(id),key='fox.world.2',titles=['У домика','Двор друзей','Парк затей','Звёздная гора'],days=[0,4,10,18],stories=['Я нашёл домик на солнечной поляне! Давай посадим цветы и устроим здесь сад.','К нам собираются щенок и зайчонок. Сделаем для них уютный дворик?','Друзья мечтают о парке. Построим горку и прокатимся на поезде!','Вечером за горой зажигаются звёзды. Давай устроим там праздник!'],names='Лисёнок|Домик|Тюльпаны|Почта|Яблоня|Качели|Пруд|Утёнок|Щенок|Мяч|Будка|Скамейка|Зайчонок|Морковка|Колодец|Машинка|Паровоз|Дом на дереве|Горка|Шатёр|Ракета|Колесо|Воздушный шар|Фонарь|Замок'.split('|'),price=[0,0,4,7,10,15,18,12,22,10,20,16,24,16,22,24,32,38,28,30,42,45,40,34,60],labels=['Буквы','Слоги','Слова','Пары'],pay=[5,6,7,4],files=['azbuka','slogi','slova','pairs'],spots=[[22,31],[51,29],[78,34],[20,70],[50,80],[79,70]]
@@ -99,7 +125,7 @@ if(wear(id)){s.clothes.push(id);s.hat=id}else{s.zone=zoneOf(id);s.slots[s.slots.
 s.stars-=price[id];if(s.goal===id)s.goal=missing(s.zone).filter(i=>price[i])[0]||leftToBuy()[0]||0
 box.close();zone(0);play(0,$('fox'));say('Ура! '+names[id]+' теперь у нас!')}
 const icons=[4,16,1,9],sizes=[10,10,6,6],units=['букв','слогов','слов','пар'],orders=['0003030011','1101310113','2123021212','3123210232','1023123201','2130123120']
-function training(){popup('Тренировка','<p>Настройте игру вместе. Здесь можно пробовать сколько угодно раз без звёзд.</p>'+labels.map((n,i)=>line('launch('+i+')',icons[i],n,'Выбрать настройки')).join(''))}
+function training(){popup('Тренировка','<p>Настройте игру вместе. Здесь можно пробовать сколько угодно раз без звёзд.</p>'+labels.map((n,i)=>line('launch('+i+')',icons[i],n,['Назови букву вслух','Прочитай слог и найди картинку','Выбери два слога по порядку','Открывай по две карточки'][i])).join(''))}
 function daily(){let r=record();popup('Сегодня · '+sum(r)+' / 25 ★','<p>Я мечтаю о новой игрушке! Поможешь заработать звёзды?</p>'+labels.map((n,i)=>line("launch("+i+",1)",icons[i],n+' · '+r[i]+'/'+pay[i]+' ★',sizes[i]+' '+units[i]+(i<2?' · со взрослым':''))).join('')+'<p>'+(r[4]?'✓ Подарок получен':'Получи хотя бы по звезде в каждой игре')+' · +3 ★</p><small>За улучшение добавим разницу. Подсказки тоже помогают зарабатывать звёзды.</small>')}
 function level(l){let z=Math.floor((l-1)/10),i=+orders[z][(l-1)%10],size=i===3?[3,6,6,9,12,15][z]:i===2?4+z:z===0?Math.min(10,4+l):10;return {z,i,size}}
 function mapFox(z=Math.min(5,Math.floor(s.best.length/10))){
@@ -167,14 +193,16 @@ function gate(){
  $('code').focus()
 }
 function family(){
-return '<div class="family"><b>В копилке '+balance()+'</b><form id="award" onsubmit="give(event)"><label>Премия за добрые дела<input id="amount" type="number" inputmode="numeric" min="1" step="1" required placeholder="Сколько звёзд?"></label><button class="green">Начислить звёзды</button></form><div role="status" id="receipt"></div></div><details><summary>Начать заново или удалить профиль</summary><p>Только для текущего профиля. Перед сбросом можно сохранить копию.</p><button onclick="backup()">Скачать копию</button> <button onclick="erase(false)">Начать заново</button> <button class="danger" onclick="erase(true)">Удалить профиль</button></details>'
+return '<div class="family"><b>В копилке '+balance()+'</b><form id="award" onsubmit="give(event)"><label>Доброе дело<select id="deed"><option value="">Премия без выбора дела</option>'+chores.map((x,j)=>'<option value="'+j+'">'+x+'</option>').join('')+'</select></label><label>Премия в звёздах<input id="amount" type="number" inputmode="numeric" min="1" step="1" required placeholder="Сколько звёзд?"></label><button class="green">Начислить звёзды</button></form><div role="status" id="receipt"></div><small>'+((Array.isArray(s.rewards)?s.rewards:[]).slice(0,7).map(r=>r&&chores[r.job]&&Number.isSafeInteger(r.stars)?esc(r.day)+' · '+esc(chores[r.job])+' · '+r.stars+' ★':'').join('<br>'))+'</small></div><details><summary>Начать заново или удалить профиль</summary><p>Только для текущего профиля. Перед сбросом можно сохранить копию.</p><button onclick="backup()">Скачать копию</button> <button onclick="erase(false)">Начать заново</button> <button class="danger" onclick="erase(true)">Удалить профиль</button></details>'
 }
 function give(e){
  e.preventDefault()
  let n=Number($('amount').value)
  if(!Number.isSafeInteger(n)||n<1||!Number.isSafeInteger(s.stars+n))return $('receipt').textContent='Укажите целое положительное число поменьше.'
+ let j=$('deed').value
+ if(j!==''){s.rewards=[{day:date(),job:+j,stars:n},...(Array.isArray(s.rewards)?s.rewards:[])].slice(0,7)}
  s.stars+=n;save();draw()
- $('amount').value='';$('receipt').textContent='Начислено +'+n+' ★. Теперь в копилке '+balance()
+ $('amount').value='';$('receipt').textContent=(j!==''?chores[j]+' · ':'')+'Начислено +'+n+' ★. Теперь в копилке '+balance()
  $('award').previousElementSibling.textContent='В копилке '+balance()
 }
 function erase(remove){
@@ -237,7 +265,18 @@ root.current=root.list.push(t)-1;account()}catch{alert('Файл не подхо
 let first=true
 try{let old=JSON.parse(localStorage.getItem(key));if(old?.list?.length){root=old;first=false}else{legacy=JSON.parse(localStorage.getItem('fox.world.1'))}}catch{volatile=true}
 if(first)root.list.push(legacy?upgrade(legacy):fresh())
-account();if(first)profile(false)
+const chores=['Убрать игрушки','Заправить кровать','Полить цветы','Помочь накрыть на стол','Разложить книги по местам','Сложить чистую одежду','Протереть стол'],things=[9,1,2,49,17,60,11]
+function startTrip(){
+ $('intro').hidden=true;$('world').hidden=false;account()
+ if(first)profile(false)
+}
+function house(){
+ popup('Добрые дела','<p>Выбери дело вместе со взрослым. Когда закончишь, покажи, что получилось!</p><div id="chores">'+chores.map((n,j)=>'<div class="line">'+pic(things[j])+'<b>'+n+'</b></div>').join('')+'</div><small>Взрослый сам решает, сколько звёзд подарить. Премия попадёт в твою копилку.</small>')
+}
+function guide(){
+popup('Как играть','<div class="guide"><p>У лисёнка есть домик. Помоги ему обустроить поляну, найти друзей и добраться до Звёздного королевства!</p><p><b>С чего начать?</b> Открой «Приключения» и нажми на первый уровень. Заработай звёзды и выбери подарок в лавке.</p><details open><summary>Как выполнять задания</summary><p><b>Буквы.</b> Назови букву вслух. Взрослый отметит ответ. Картинка поможет вспомнить.</p><p><b>Слоги.</b> Прочитай две буквы вместе. Найди картинку, название которой так начинается.</p><p><b>Слова.</b> Нажми на два слога по порядку. ЛИ и СА вместе дают ЛИСА.</p><p><b>Пары.</b> Открывай по две карточки. Найди все одинаковые картинки.</p><p><b>Лесной счёт.</b> Добавь яблоки или угости зайку. Посчитай, сколько осталось, и нажми на число.</p></details><details><summary>Звёзды и подарки</summary><p>Задания дня дают до 25 ★, счёт ещё до 5 ★. В приключении 60 уровней. За день можно пройти до трёх новых. При повторе получишь разницу за улучшение результата.</p><p>В тренировке можно выбрать буквы и заниматься без наград. За помощь по дому взрослые могут подарить звёзды через раздел «Родителям».</p><p>Стрелки над домиком ведут на другие поляны. В лавке выбери цель, а после покупки нажми «Переставить», чтобы найти для неё место.</p></details><details><summary>Родителям и связь с автором</summary><p>Для каждого ребёнка создайте отдельный профиль. Мир хранится в браузере. Перед сменой устройства скачайте сохранение в разделе «Родителям».</p><p>Автор игры «Мир лисёнка» — shabarkin95. <a href="https://shabarkin95.github.io/lisenok/">Официальная страница</a>.</p><p>Играть можно бесплатно. Не переводите деньги за доступ. Если вам понравилась игра, можно просто написать автору.</p><a href="mailto:shabarkin95@yandex.ru">shabarkin95@yandex.ru</a></details></div>')
+}
+
 window.onstorage=e=>{if(e.key===key&&e.newValue){let latest=JSON.parse(e.newValue);latest.current=Math.min(root.current,latest.list.length-1);root=latest;s=root.list[root.current];box.close();if(active>=0){active=-1;$('session').hidden=true;$('session').innerHTML='';document.body.style.overflow=''}editing=false;draw()}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active===-1&&!box.open&&!editing)draw()})
 </script></html>
