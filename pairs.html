@@ -97,4 +97,25 @@ for(let el of [a,b]){el.classList.remove('open');el.disabled=false}
 await sleep(290)}
 if(token===round)locked=false}
 home()
+
+;if(parent!==window){
+ let used=false,beginFox=start,endFox=finish
+ start=function(...args){used=false;return beginFox(...args)}
+ finish=function(...args){
+ endFox(...args)
+ if(!used&&(args[0])){
+ used=true
+ try{
+ let message=parent.claim(3,window)
+ if(!message)return
+ let btn=document.createElement('button')
+ btn.textContent=message+' · К Лисёнку →'
+ btn.style.cssText='background:#ffe487;color:#633509;width:100%;margin:6px auto;padding:12px;border-radius:16px;font-weight:bold'
+ btn.onclick=()=>parent.leave()
+ document.querySelector('dialog[open],#results,article').prepend(btn)
+ btn.scrollIntoView({block:'nearest'})
+ }catch(e){console.warn(e)}
+ }
+ }
+}
 </script></html>

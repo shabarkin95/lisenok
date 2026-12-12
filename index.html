@@ -1,9 +1,86 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Игры с Лисёнком</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мир Лисёнка</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#194349;background:radial-gradient(ellipse at 10% 5%,#ffedbe,transparent 58%),linear-gradient(145deg,#fffaf1,#d9f3ea);font:18px/1.45 system-ui;text-align:center;min-height:100vh;display:grid;place-items:center}main{width:min(94%,820px);padding:30px 0}h1{font-size:clamp(28px,5vw,46px);margin:0 0 24px;letter-spacing:-1px}nav{display:grid;grid-template-columns:1fr 1fr;gap:20px}a{display:flex;align-items:center;text-align:left;gap:17px;border-radius:26px;padding:26px 18px;background:#fffefa;text-decoration:none;color:inherit;box-shadow:0 6px #24493418;transition:transform .18s}a:hover{transform:translateY(-4px)}i{display:grid;place-items:center;width:78px;flex-shrink:0;height:85px;background:#dcecff;color:#265387;font:bold 34px Arial;border-radius:16px;rotate:-6deg}a:nth-child(2) i{background:#ffdfda;color:#993746}a:nth-child(3) i{background:#fff0c1}a:nth-child(4) i{background:#d7eee7}b{display:block;font-size:22px}span{font-size:15px}strong{margin-left:auto;color:#137664;font-size:24px}@media(max-width:720px){nav{grid-template-columns:1fr;gap:14px}a{padding:16px;gap:14px}i{width:63px;height:68px;font-size:27px}b{font-size:20px}main{max-width:460px}}
-</style><main><h1>🦊 Игры с Лисёнком</h1><nav>
-<a href="./azbuka.html"><i>А</i><span><b>Азбука</b>Назови букву на карточке</span><strong>→</strong></a>
-<a href="./slogi.html"><i>МА</i><span><b>Слоги</b>Прочитай слог и найди картинку</span><strong>→</strong></a>
-<a href="./slova.html"><i>🐭</i><span><b>Собери слово</b>Выбери два слога по порядку</span><strong>→</strong></a>
-<a href="./pairs.html"><i>🍒</i><span><b>Найди пару</b>Открой одинаковые карточки</span><strong>→</strong></a>
-</nav></main></html>
+*{box-sizing:border-box}body{margin:0;color:#25493b;background:radial-gradient(ellipse at top,#fff4ce,transparent 65%),#f7f6e8;font:17px/1.35 'Trebuchet MS',Arial,sans-serif;min-height:100vh}button,.pill{font:inherit;font-weight:bold;color:inherit;background:#fffef8;border:none;border-radius:17px;padding:11px 15px;cursor:pointer;box-shadow:0 3px 0 #28451e20;touch-action:manipulation}button:active{scale:.96}button:hover{filter:brightness(.97)}button:disabled{cursor:default;color:#657569;background:#edeedf}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}main{width:min(1060px,96%);margin:auto;padding:12px 0 25px}header{margin-bottom:16px}h1,h2,p{margin:0}h1{font-size:clamp(20px,4vw,34px);letter-spacing:-.7px}h2{font-size:22px}small{font-size:14px}header button{font-size:14px}.gold,.pill{background:#ffdf75;color:#754308}.pill{white-space:nowrap;cursor:auto}.green{background:#22795a;color:white}.layout{display:grid;grid-template-columns:1.28fr 1fr;gap:24px;align-items:center}
+#land{position:relative;background:#b8d95c url(meadow.webp) center/cover;aspect-ratio:1;border-radius:32px;overflow:hidden;box-shadow:0 5px 0 #cad7a6;isolation:isolate}nav{position:absolute;inset:3% 3% auto;z-index:5}nav b{border-radius:25px;padding:7px 16px;background:#fffdf0ed}nav button{font-size:25px;padding:2px 14px}
+i{display:block;aspect-ratio:1;background:url(toys.webp) var(--p)/500% 500% no-repeat;width:100%;filter:drop-shadow(0 4px 2px #58452233)}
+.obj{position:absolute;transform:translate(-50%,-50%);background:none;box-shadow:none;padding:0;width:26%;transition:left .85s,top .85s}.obj i{transform-origin:50% 90%}#fox{z-index:4;width:24%}#fox i{animation:breathe 3s ease-in-out infinite}.empty{width:15%;background:#fffadc69;aspect-ratio:1;border:2px dashed ivory;font-size:26px;color:white}.chosen{outline:3px dashed white}
+@keyframes breathe{50%{transform:scale(1.02,.96)}}.actions{display:flex;gap:8px;margin-top:12px}.actions button{flex:1}
+aside{display:grid;gap:15px}.note{background:#fffdf5;border-radius:23px;padding:17px;box-shadow:0 4px 0 #e7e5cd}.note p{margin:6px 0}.goal{display:flex;align-items:center;gap:12px;width:100%;padding:8px 13px;background:#fff1c8;text-align:left}.goal i{width:58px}.goal span{flex:1}progress{display:block;width:100%;accent-color:#27855d;height:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.game{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:19px;padding:14px 5px}.game b{font-size:29px;letter-spacing:1px;color:#754220}.game small{background:#ffffffb5;border-radius:20px;padding:3px 10px}.game:nth-child(1){background:#ffddb4}.game:nth-child(2){background:#d6eafa}.game:nth-child(3){background:#e8dcff}.game:nth-child(4){background:#ccebd3}
+dialog{border:none;color:inherit;border-radius:24px;width:min(510px,96%);max-height:92dvh;background:#fffae9;padding:16px}dialog::backdrop{background:#122c2a80}dialog p{margin:12px 0}dialog i{width:80px;margin:auto}dialog button{margin:4px 0}.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.shop button{padding:7px 1px;font-size:14px}.shop i{width:90%}#session{position:fixed;inset:0;background:#fff9e8;z-index:10}#session .row{padding:4px 8px;height:60px;text-align:center;font-size:14px}iframe{display:block;border:0;width:100%;height:calc(100% - 60px)}#say{position:absolute;bottom:2%;left:5%;width:90%;text-align:center;pointer-events:none;z-index:6}#say:not(:empty){background:#fffef5ee;padding:7px;border-radius:18px;font-weight:bold;font-size:14px}
+@media(max-width:760px){main{max-width:510px}.layout{display:flex;flex-direction:column;gap:13px}.layout>*{width:100%}header{margin-bottom:10px}header button,.pill{padding:9px}aside{gap:10px}.note{padding:12px;font-size:15px}.game{padding:7px 2px;font-size:16px}.game b{font-size:21px}.goal i{width:42px}.grid{grid-template-columns:repeat(4,1fr);gap:5px}.game small{padding:3px 5px;font-size:12px}h2{font-size:18px}nav{font-size:15px}.actions button{padding:10px 4px}#session button{padding:9px}header{gap:3px}header button{font-size:12px}}
+#land:before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--sky);mix-blend-mode:multiply}.bug{position:absolute;background:radial-gradient(circle,#fff 8%,#ffff5e 25%,#ffb30066 48%,transparent 70%);width:13%;aspect-ratio:1;box-shadow:none;padding:0;animation:float 3s ease-in-out infinite;z-index:5;transform:translate(-50%,-50%);color:#ab6314;font-size:20px}@keyframes float{50%{translate:0 -10px}}@media(max-width:395px){.actions button{font-size:14px}}
+</style>
+<main><header><h1>Мир Лисёнка</h1><div class="row"><span id="wallet" class="pill"></span><button onclick="parents()">Родителям</button></div></header>
+<div class="layout"><section><div id="land" onclick="walk(event)"></div><div class="actions"><button class="green" onclick="shop()">Лавка</button><button id="light" onclick="lights()">Светлячки</button><button id="edit" onclick="editing=!editing;selected=-1;draw()"></button></div></section>
+<aside><div class="note" id="story"></div><div class="row"><h2>Игры за звёзды</h2><small id="today"></small></div><div class="grid" id="games"></div><small>Нажми на траву, и Лисёнок прибежит. Коснись домика или игрушки и посмотри, что случится!</small></aside></div></main>
+<dialog id="box"></dialog><div id="session" hidden></div>
+<script>
+const $=id=>document.getElementById(id),key='fox.world.1',titles=['У домика','Двор друзей','Парк затей','Звёздная гора'],days=[0,4,10,18],stories=['Я нашёл домик на солнечной поляне! Давай посадим цветы и устроим здесь сад.','К нам собираются щенок и зайчонок. Сделаем для них уютный дворик?','Друзья мечтают о парке. Построим горку и прокатимся на поезде!','Вечером за горой зажигаются звёзды. Давай устроим там праздник!'],names='Лисёнок|Домик|Тюльпаны|Почта|Яблоня|Качели|Пруд|Утёнок|Щенок|Мяч|Будка|Скамейка|Зайчонок|Морковка|Колодец|Машинка|Паровоз|Дом на дереве|Горка|Шатёр|Ракета|Колесо|Воздушный шар|Фонарь|Замок'.split('|'),price=[0,0,4,7,10,15,18,12,22,10,20,16,24,16,22,24,32,38,28,30,42,45,40,34,60],labels=['Буквы','Слоги','Слова','Пары'],pay=[5,6,7,4],files=['azbuka','slogi','slova','pairs'],spots=[[22,31],[51,29],[78,34],[20,70],[50,80],[79,70]]
+let s={v:1,stars:0,history:{},slots:[1,...Array(23).fill(0)],goal:2,zone:0},editing=false,selected=-1,active=-1,timer,volatile=false
+function read(){try{let data=localStorage.getItem(key);if(data)s=JSON.parse(data)}catch{volatile=true}}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{volatile=true}}
+const date=()=>new Date().toLocaleDateString('sv-SE'),earned=()=>s.history[date()]||[],total=()=>Object.keys(s.history).length,openZone=z=>total()>=days[z],zoneOf=id=>Math.floor((id-1)/6),pic=id=>'<i style="--p:'+id%5*25+'% '+Math.floor(id/5)*25+'%"></i>',missing=z=>price.map((_,i)=>i).filter(i=>i&&zoneOf(i)===z&&!s.slots.includes(i)),balance=()=>s.stars+' ★'
+function say(t){clearTimeout(timer);$('say').textContent=t;timer=setTimeout(()=>{$('say').textContent=''},3400)}
+function lights(){
+if(document.querySelector('.bug'))return draw()
+if(editing){editing=false;draw()}
+$('light').textContent='Завершить'
+$('land').style.setProperty('--sky','#8383bc')
+say('Коснись трёх огоньков!')
+for(let j=0;j<3;j++){
+let b=document.createElement('button');b.className='bug';b.setAttribute('aria-label','Светлячок');b.textContent='✦'
+b.style.left=(17+j*31+Math.random()*6)+'%';b.style.top=(24+Math.random()*51)+'%';b.onclick=()=>{
+b.remove();let n=document.querySelectorAll('.bug').length
+if(n)say('Осталось огоньков — '+n)
+else{draw();play(0,$('fox'));say('Спасибо! Светлячки нашли дорогу домой!')}
+};$('land').append(b)
+}}
+function draw(){
+$('light').textContent='Светлячки'
+$('land').style.setProperty('--sky',['transparent','#cffaf3','#ffdbb4','#b6ace2'][s.zone])
+let z=s.zone,un=openZone(z),g=s.goal
+$('wallet').textContent=balance()
+$('land').innerHTML='<nav><button aria-label="Назад" onclick="zone(-1)">‹</button><b>'+titles[z]+' · '+(z+1)+'/4</b><button aria-label="Вперёд" onclick="zone(1)">›</button></nav>'+spots.map(([x,y],j)=>{
+let k=z*6+j,id=s.slots[k]
+return id||editing?'<button aria-label="'+(names[id]&&id?names[id]:'Свободное место')+'" class="obj '+(!id?'empty ':'')+(selected===k?'chosen':'')+'" style="left:'+x+'%;top:'+y+'%;width:'+(id?(id===1?31:26):15)+'%" onclick="touch('+k+',this)">'+(id?pic(id):'+')+'</button>':''}).join('')+'<button id="fox" aria-label="Лисёнок" class="obj" style="left:50%;top:54%" onclick="play(0,this)">'+pic(0)+'</button><div id="say" aria-live="polite"></div>'
+$('edit').textContent=editing?'Готово':'Переставить';$('edit').disabled=!un;$('light').disabled=!un
+$('today').textContent='Сегодня '+earned().reduce((a,i)=>a+pay[i],0)+' из 22 ★'
+$('games').innerHTML=labels.map((n,i)=>'<button class="game" onclick="launch('+i+')"><b>'+['А Я','М-А','ЛИСА','◆ ◆'][i]+'</b>'+n+'<small>'+(earned().includes(i)?'✓ Взято':'+'+pay[i]+' ★')+'</small></button>').join('')
+if(!un)$('fox').hidden=true;let left=missing(z).length
+$('story').innerHTML='<h2>'+(editing?'Расставь всё по-своему':!un?titles[z]+' · скоро':!left?'Поляна готова!':titles[z])+'</h2><p>'+(editing?(selected<0?'Выбери предмет.':'Теперь выбери место или другой предмет.') : !un?'Дней с наградой — '+total()+' из '+days[z]+'. Можно делать перерывы.':!left?(s.slots.includes(0)?'Загляни на соседнюю поляну стрелкой сверху.':'Мы построили целый мир! Нажми на Лисёнка, чтобы устроить праздник.') :stories[z])+'</p>'+(g?'<button class="goal" onclick="detail('+g+')">'+pic(g)+'<span>'+names[g]+' · '+(s.stars>=price[g]?'Купить за '+price[g]+' ★':s.stars+' / '+price[g]+' ★')+'<progress max="'+price[g]+'" value="'+s.stars+'"></progress></span>›</button>':'')+(volatile?'<p>Браузер не сохраняет мир. Скачайте копию перед выходом.</p>':'')
+}
+function zone(d){s.zone=(s.zone+d+4)%4;editing=false;selected=-1;save();draw()}
+function walk(e){if(e.target!==$('land')||editing||!openZone(s.zone))return
+let r=e.target.getBoundingClientRect();$('fox').style.left=Math.min(88,Math.max(12,(e.clientX-r.left)*100/r.width))+'%';$('fox').style.top=Math.min(86,Math.max(23,(e.clientY-r.top)*100/r.height))+'%'}
+function touch(k,b){if(!editing)return play(s.slots[k],b)
+if(selected<0){if(!s.slots[k])return say('Сначала выбери предмет');selected=k}else{[s.slots[k],s.slots[selected]]=[s.slots[selected],s.slots[k]];selected=-1;save()}draw()}
+function play(id,b){
+let motion=[20,22].includes(id)?'translateY(-95%)':id===9?'translateY(-60%) rotate(360deg)':[15,16].includes(id)?'translateX(-65%)':id===21?'rotate(360deg)':id===5?'rotate(18deg)':'translateY(-15%) scale(1.12)'
+b.firstChild.animate([{transform:'none'},{transform:motion,filter:'brightness(1.18)'},{transform:'none'}],{duration:1100,easing:'ease-in-out'})
+say(['Как здорово, что ты здесь!','Из кухни пахнет пирогом!','Слышишь, как жужжит пчёлка?','Письмо от зайки! Он зовёт нас в гости.','Яблочко для тебя!','Выше облаков!','Буль-буль!','Кря-кря!','Гав! Поиграем?','Лови!','Кто там спрятался?','Посидим вместе?','Прыг-скок!','Хрум-хрум!','Ведёрко прохладной воды!','Би-би!','Чух-чух!','Здесь наш секретный штаб!','Ух, прокачусь!','Начинаем представление!','Три, два, один… Пуск!','Вижу весь наш мир!','Летим к облакам!','Загадай желание!','Добро пожаловать на бал!'][id])
+for(let j=0;j<(id===0&&!s.slots.includes(0)?48:7);j++){let a=document.createElement('b');a.textContent='★';a.style.cssText='position:absolute;pointer-events:none;color:#ffdc38;text-shadow:0 1px 3px #ab6200;z-index:7;left:'+b.style.left+';top:'+b.style.top;$('land').append(a);a.animate([{transform:'scale(.3)'},{transform:'translate('+(Math.random()-.5)*250+'px,-'+Math.random()*190+'px) scale(1.5)',opacity:0}],900+Math.random()*800).onfinish=()=>a.remove()}}
+const box=$('box')
+function popup(title,body){box.innerHTML='<div class="row"><h2>'+title+'</h2><button aria-label="Закрыть" onclick="box.close()">✕</button></div>'+body;if(!box.open)box.showModal();box.scrollTop=0}
+function shop(){let z=s.zone;popup('Лавка · '+balance(),'<p>'+titles[z]+(openZone(z)?'':' · нужно дней с наградой — '+days[z])+'</p><div class="shop">'+Array.from({length:6},(_,j)=>{let id=z*6+j+1;return '<button onclick="detail('+id+')" '+(s.slots.includes(id)?'disabled':'')+'>'+pic(id)+names[id]+'<br>'+(s.slots.includes(id)?'✓ На месте':price[id]+' ★')+'</button>'}).join('')+'</div><div class="row"><button onclick="zone(-1);shop()">←</button>Поляна '+(z+1)+' из 4<button onclick="zone(1);shop()">→</button></div>')}
+function detail(id){let z=zoneOf(id);popup(names[id]+' · '+price[id]+' ★',pic(id)+'<p>'+titles[z]+' · В копилке '+balance()+'</p>'+(!openZone(z)?'<p>Нужно дней с наградой — '+days[z]+'. Уже есть '+total()+'.</p>':s.stars>=price[id]?'<button class="green" onclick="buy('+id+')">Купить за '+price[id]+' ★</button>':'<p>Осталось собрать '+(price[id]-s.stars)+' ★</p>')+' <button class="gold" onclick="s.goal='+id+';save();draw();box.close()">Моя цель</button> <button onclick="shop()">В лавку</button>')}
+function buy(id){let z=zoneOf(id);if(!openZone(z)||s.stars<price[id]||s.slots.includes(id))return
+s.stars-=price[id];s.zone=z;s.slots[s.slots.indexOf(0,z*6)]=id
+if(s.goal===id)s.goal=missing(z)[0]||[0,1,2,3].flatMap(missing)[0]||0
+box.close();zone(0);play(id,document.querySelector('[aria-label="'+names[id]+'"]'));say('Ура! '+names[id]+' теперь у нас!')}
+function launch(i){active=i;$('session').hidden=false;document.body.style.overflow='hidden'
+$('session').innerHTML='<div class="row"><button onclick="leave()">← Домой</button><b id="task">Загружаем игру…</b><span class="pill" id="money">'+balance()+'</span></div><iframe title="'+labels[i]+'" src="'+files[i]+'.html?fox=1"></iframe>'
+document.querySelector('iframe').onload=()=>{$('task').textContent=earned().includes(i)?'Сегодня уже +'+pay[i]+' ★':['От 5 букв до конца','Пройди весь раунд','Собери 5+ слов и заверши раунд','Найди все пары'][i]+' · +'+pay[i]+' ★'}}
+function leave(){active=-1;$('session').hidden=true;$('session').innerHTML='';document.body.style.overflow='';zone(0)}
+function claim(i,w){if(i!==active||w!==document.querySelector('iframe').contentWindow)return
+read();if(earned().includes(i))return 'Сегодня уже получено'
+s.history[date()]=[...earned(),i];s.stars+=pay[i];save();$('money').textContent=balance();$('task').textContent='Заработано +'+pay[i]+' ★';return 'Молодец! +'+pay[i]+' ★'}
+function parents(){popup('Для родителей','<p>За первый полный раунд каждой игры в день начисляются звёзды. В «Буквах» отметьте все выбранные буквы (минимум 5), в «Слогах» пройдите раунд, в «Словах» соберите хотя бы 5 слов и завершите раунд, в «Парах» найдите все пары. Подсказки и ошибки награду не уменьшают.</p><p>До 22 ★ за день. Двор, парк и гора откроются на 4-й, 10-й и 18-й день с наградой. Пропуски не влияют. Дней с наградой — '+total()+'. Покупок — '+(23-s.slots.filter(x=>!x).length)+' из 23.</p><p>Сохранение хранится только в этом браузере. Для переноса скачайте файл и откройте его здесь на другом устройстве.</p><button class="green" onclick="backup()">Скачать сохранение</button> <button onclick="$(\'file\').click()">Загрузить из файла</button><input id="file" type="file" hidden accept=".json" onchange="restore(this.files[0])">')}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='fox-'+date()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+async function restore(f){if(!f)return;try{let t=JSON.parse(await f.text()),a=t.slots,h=Object.entries(t.history)
+if(t.v!==1||!Array.isArray(a)||a.length!==24||!a.includes(1)||!a.every((x,j)=>Number.isInteger(x)&&(!x||zoneOf(x)===Math.floor(j/6)&&a.indexOf(x)===j))||![0,1,2,3].includes(t.zone)||!Number.isInteger(t.goal)||t.goal<0||t.goal>24||t.goal&&a.includes(t.goal)||Array.isArray(t.history)||!h.every(([d,b])=>/^\d{4}-\d\d-\d\d$/.test(d)&&Array.isArray(b)&&b.every((i,j)=>pay[i]&&Number.isInteger(i)&&b.indexOf(i)===j))||t.stars<0||t.stars!==h.flatMap(x=>x[1]).reduce((v,i)=>v+pay[i],0)-a.reduce((v,i)=>v+price[i],0))throw Error()
+if(confirm('Заменить текущий мир сохранением из файла? В нём '+t.stars+' ★.')){s=t;zone(0);box.close()}}catch{alert('Файл не подходит. Выберите сохранение Лисёнка.')}}
+onstorage=e=>{if(e.key===key){read();box.close();editing=false;draw()}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active===-1&&!box.open&&!editing&&!document.querySelector('.bug')){read();draw()}})
+read();save();draw()
+</script></html>

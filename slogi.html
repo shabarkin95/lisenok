@@ -164,4 +164,25 @@ ${hard.length?'<button class="go" id="again">Тренировать трудны
 <button class="go" onclick="home()">К настройкам</button></article>`)
 if(hard.length)document.querySelector('#again').onclick=()=>start(hard)}
 home()
+
+;if(parent!==window){
+ let used=false,beginFox=start,endFox=report
+ start=function(...args){used=false;return beginFox(...args)}
+ report=function(...args){
+ endFox(...args)
+ if(!used&&(log.length===n&&n>=5)){
+ used=true
+ try{
+ let message=parent.claim(1,window)
+ if(!message)return
+ let btn=document.createElement('button')
+ btn.textContent=message+' · К Лисёнку →'
+ btn.style.cssText='background:#ffe487;color:#633509;width:100%;margin:6px auto;padding:12px;border-radius:16px;font-weight:bold'
+ btn.onclick=()=>parent.leave()
+ document.querySelector('dialog[open],#results,article').prepend(btn)
+ btn.scrollIntoView({block:'nearest'})
+ }catch(e){console.warn(e)}
+ }
+ }
+}
 </script></html>
