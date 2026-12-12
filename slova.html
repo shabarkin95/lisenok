@@ -56,7 +56,7 @@ let score=p=>2*Number(fits(p))+Number(c.includes(p[0]));let options=[...wrong,..
 tiles=shuffle([...answer,...options.slice(0,4)])
 errors=0;chosen=[];busy=won=false
 show(`<div class="play"><div class="row"><strong>🦊 ${log.length+1} из ${queue.length}</strong><button class="stop" onclick="report()">Итоги</button></div><div class="bar"><div style="width:${100*log.length/queue.length}%"></div></div>
-<h2>Собери слово</h2><div class="hint" aria-live="polite">Нажми на первый слог</div>
+<h2>Собери слово</h2><div class="hint" aria-live="polite">Нажми на первый слог ${parent!==window&&parent.foxTask?.easy?answer.join(' + '):''}</div>
 <div class="stage"><div class="art">${picture(shuffle(lex.get(word))[0])}</div>${tiles.map((p,i)=>`<button class="chip" onclick="choose(${i})"></button>`).join('')}</div>
 <div class="rack"><div class="slot"></div><div class="slot"></div></div>
 <div class="foot row"><button onclick="undo()">Вернуть слог</button><button onclick="skip()">Пропустить</button></div></div>`)
@@ -104,24 +104,27 @@ if(q('#retry'))q('#retry').onclick=()=>start(review,review.length)}
 window.addEventListener('resize',()=>{if(q('.play')&&!q('.play').hidden&&!busy&&!won&&chosen.length)undo()})
 home()
 
-;if(parent!==window){
- let used=false,beginFox=start,endFox=report
- start=function(...args){used=false;return beginFox(...args)}
+
+;if(parent!==window && parent.foxTask){
+ const task=parent.foxTask
+ const finishFox=report
+ let sent=false
  report=function(...args){
- endFox(...args)
- if(!used&&(!busy&&!preview&&log.length===queue.length&&log.filter(x=>!x.skip).length>=5)){
- used=true
- try{
- let message=parent.claim(2,window)
- if(!message)return
- let btn=document.createElement('button')
- btn.textContent=message+' · К Лисёнку →'
+ finishFox(...args)
+ if(sent||!(!busy&&!preview&&log.length===queue.length))return
+ sent=true
+ const message=parent.scoreFox(window,log.map(x=>[x.word,x.skip?0:x.errors?1:2]))
+ const panel=document.querySelector('dialog[open],#results,article')
+ if(task.mode!=='free')panel.querySelectorAll('button').forEach(b=>b.remove())
+ const btn=document.createElement('button')
  btn.style.cssText='background:#ffe487;color:#633509;width:100%;margin:6px auto;padding:12px;border-radius:16px;font-weight:bold'
+ btn.textContent=message+' · Домой →'
  btn.onclick=()=>parent.leave()
- document.querySelector('dialog[open],#results,article').prepend(btn)
- btn.scrollIntoView({block:'nearest'})
- }catch(e){console.warn(e)}
+ panel.prepend(btn);btn.scrollIntoView({block:'nearest'})
  }
+ if(task.mode!=='free'){
+ const rules=document.createElement('style');rules.textContent='button[onclick="report()"],button[onclick="settings()"]{display:none!important}';document.head.append(rules)
+ start(parent.selectFox(bank.filter(w=>w.length===4)),task.size)
  }
 }
 </script></html>

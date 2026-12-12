@@ -98,24 +98,27 @@ await sleep(290)}
 if(token===round)locked=false}
 home()
 
-;if(parent!==window){
- let used=false,beginFox=start,endFox=finish
- start=function(...args){used=false;return beginFox(...args)}
+
+;if(parent!==window && parent.foxTask){
+ const task=parent.foxTask
+ const finishFox=finish
+ let sent=false
  finish=function(...args){
- endFox(...args)
- if(!used&&(args[0])){
- used=true
- try{
- let message=parent.claim(3,window)
- if(!message)return
- let btn=document.createElement('button')
- btn.textContent=message+' · К Лисёнку →'
+ finishFox(...args)
+ if(sent||!(args[0]))return
+ sent=true
+ const message=parent.scoreFox(window,Array.from({length:found},()=>['Пара',2]))
+ const panel=document.querySelector('dialog[open],#results,article')
+ if(task.mode!=='free')panel.querySelectorAll('button').forEach(b=>b.remove())
+ const btn=document.createElement('button')
  btn.style.cssText='background:#ffe487;color:#633509;width:100%;margin:6px auto;padding:12px;border-radius:16px;font-weight:bold'
+ btn.textContent=message+' · Домой →'
  btn.onclick=()=>parent.leave()
- document.querySelector('dialog[open],#results,article').prepend(btn)
- btn.scrollIntoView({block:'nearest'})
- }catch(e){console.warn(e)}
+ panel.prepend(btn);btn.scrollIntoView({block:'nearest'})
  }
+ if(task.mode!=='free'){
+ const rules=document.createElement('style');rules.textContent='button[onclick="report()"],button[onclick="settings()"]{display:none!important}';document.head.append(rules)
+ count=task.size*2;timed=false;start()
  }
 }
 </script></html>

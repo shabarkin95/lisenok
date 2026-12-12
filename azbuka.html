@@ -89,24 +89,27 @@ ${repeatSet().length?'<button class="go wide" onclick="start(repeatSet())">По�
 <div class="row"><button onclick="board()">К карточке</button><button onclick="home()">К настройкам</button></div></article>`}
 home()
 
-;if(parent!==window){
- let used=false,beginFox=start,endFox=report
- start=function(...args){used=false;return beginFox(...args)}
+
+;if(parent!==window && parent.foxTask){
+ const task=parent.foxTask
+ const finishFox=report
+ let sent=false
  report=function(...args){
- endFox(...args)
- if(!used&&(deck.length>=5&&deck.every(c=>results[c]))){
- used=true
- try{
- let message=parent.claim(0,window)
- if(!message)return
- let btn=document.createElement('button')
- btn.textContent=message+' · К Лисёнку →'
+ finishFox(...args)
+ if(sent||!(deck.every(c=>results[c])))return
+ sent=true
+ const message=parent.scoreFox(window,deck.map(c=>[c,results[c]==='ok'?2:results[c]==='help'?1:0]))
+ const panel=document.querySelector('dialog[open],#results,article')
+ if(task.mode!=='free')panel.querySelectorAll('button').forEach(b=>b.remove())
+ const btn=document.createElement('button')
  btn.style.cssText='background:#ffe487;color:#633509;width:100%;margin:6px auto;padding:12px;border-radius:16px;font-weight:bold'
+ btn.textContent=message+' · Домой →'
  btn.onclick=()=>parent.leave()
- document.querySelector('dialog[open],#results,article').prepend(btn)
- btn.scrollIntoView({block:'nearest'})
- }catch(e){console.warn(e)}
+ panel.prepend(btn);btn.scrollIntoView({block:'nearest'})
  }
+ if(task.mode!=='free'){
+ const rules=document.createElement('style');rules.textContent='button[onclick="report()"],button[onclick="settings()"]{display:none!important}';document.head.append(rules)
+ start(parent.selectFox(letters));left=deck.length;board()
  }
 }
 </script></html>
