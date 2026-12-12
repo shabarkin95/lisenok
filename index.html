@@ -43,10 +43,138 @@ dialog{min-width:0;overflow-wrap:anywhere}dialog h2,dialog .scene p,dialog .line
 i.base:before,i.new:before{content:'';position:absolute;inset:0;margin:auto;width:var(--w);height:var(--h);background:url(toys.webp) var(--p) no-repeat;background-size:inherit;filter:url(#edgeT)}
 i.new:before{background-image:url(extra.webp);filter:url(#edgeE)}
 .hat i.new{filter:drop-shadow(0 1px 1px #69320c45)}
+@font-face{font-family:Nunito;src:url(nunito.ttf) format('truetype');font-weight:200 1000;font-display:swap}
+:root{--ink:#243660;--ocean:#066abe;--violet:#6646ce;--mint:#008269;--shade:0 4px 0 #92c1d9,0 8px 17px #14488a12}
+body{background:radial-gradient(ellipse at 2% 0,#bbf3ff 0,transparent 58%),radial-gradient(ellipse at 99% 5%,#ffe8af,transparent 49%),linear-gradient(155deg,#edfcff,#e6e3ff 85%);background-attachment:fixed;color:var(--ink);font-family:Nunito,'Trebuchet MS',sans-serif;font-weight:700}
+button,input,select,textarea,.pill{font-family:Nunito,'Trebuchet MS',sans-serif;font-weight:900}button{color:inherit;transition:filter .15s,scale .15s;touch-action:manipulation}
+button:active:not(:disabled){scale:.965}button:focus-visible,summary:focus-visible{outline:4px solid #e36916;outline-offset:3px}
+h1,h2,h3,b,strong{font-weight:1000;letter-spacing:-.02em}
+button.go,.green{background:linear-gradient(#0aaaa0,#007d74);box-shadow:0 4px 0 #035d61,0 7px 12px #05787826;color:white;text-shadow:0 1px 3px #00514f88}
+article:not(#intro article),dialog{border-radius:26px;background:#ffffffee;border:2px solid white;box-shadow:0 5px 0 #82b4d04f,0 14px 34px #4480b219}
+dialog::backdrop{background:#12224d88;backdrop-filter:blur(5px)}
+dialog h2,article h1{color:#293c7a}
+button[aria-pressed=false]{background:#e8effb;color:#394975}
+button[aria-pressed=true]{background:#5e49c5;color:#fff;box-shadow:0 3px #433490}
+.bar,.track{background:#fff;border-radius:20px;box-shadow:0 2px 6px #183fac17}
+.bar div,.track div{background:linear-gradient(90deg,#ff9941,#ffd12d);border-radius:20px}
+.pair,.big,.tile,.chip,.slot,.won,.card,.card div,.joined,.letters button,.big div{font-family:Nunito,Arial,sans-serif;font-weight:1000}
+.pair{line-height:1.13}.pair .v,.chip .v{color:#d92750}.pair .c,.chip .c{color:#1767c5}
+.card:not(.ok,.help,.bad):not(:has(.flip)),.chip:not(.miss),.pics button:not(.wrong,.right){background:white;border-color:#fff;box-shadow:0 5px #adc5eb,0 10px 24px #52408614}
+.slot{background:#ffffffaa;border:3px dashed #7c89c6}
+.back{background:radial-gradient(circle,#ffffff33 13%,transparent 15%) 0 0/19px 19px,linear-gradient(145deg,#7484e5,#5664ce);border:2px solid #fff;box-shadow:0 3px #4554a9}
+.back:after{width:53%;transform:rotate(8deg);background:#dce7ff;clip-path:polygon(50% 0,65% 32%,100% 38%,74% 63%,81% 100%,50% 81%,19% 100%,26% 63%,0 38%,35% 32%);border:none;border-radius:0}
+#pick button[aria-pressed=true]{background:#6650d2;box-shadow:0 3px #47349a}
+.letters button[aria-pressed=false],#pick button[aria-pressed=false]{background:#f1f3fa;color:#677797;box-shadow:none}
+.letters.vg button[aria-pressed=true]{background:#ffe5ed;color:#c72852;box-shadow:inset 0 0 0 2px #f289ae}
+.letters.cg button[aria-pressed=true]{background:#e2f2ff;color:#18549c;box-shadow:inset 0 0 0 2px #69aeef}
+.bar div{background:linear-gradient(90deg,#ff842b,#ffcd1b)}
+#intro{display:flex;align-items:center;background:linear-gradient(#31cbe8,#c5f8ff);position:relative}
+#intro:before{display:none}
+#intro img{width:100%;height:100%;inset:0;object-position:68% 50%;mask-image:none;transform:none}
+#intro article{width:46%;padding:0 1%;margin-left:3%;display:block;min-height:auto;transform:translateY(-3vh)}
+#intro small{display:none}
+#intro h1,#intro em{position:relative;font:1000 min(10vw,18vh)/.94 Nunito,sans-serif;letter-spacing:-.055em;white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke:.115em white;text-shadow:0 .09em 0 #3456a3,0 .12em .14em #10468f55;color:#4542bd}
+#intro h1{transform:rotate(-5deg);margin:0 0 .45em}
+#intro em{display:block;color:#ff7025;text-shadow:0 .09em 0 #bb4627,0 .13em .16em #68280744;font-size:.98em}
+#intro button{background:linear-gradient(#fff576,#ffcd19 75%);box-shadow:0 6px #f98213,0 10px 19px #532c3144,inset 0 3px #fff8ac;border:3px solid white;color:#652d17;font-size:clamp(15px,1.8vw,28px);font-weight:1000;padding:.75em 1.15em;margin:0;white-space:nowrap}
+#intro button:before{content:'▶';margin-right:.5em;color:#e9571f}
+@media(min-aspect-ratio:2/1){#intro img{object-position:center 36%}#intro article{transform:translateY(0)}}
+@media(max-aspect-ratio:5/4){
+#intro{background:linear-gradient(#2bbfea,#77e9f9 52%,#98ce52);height:100svh;min-height:475px}
+#intro img{position:absolute;inset:auto 0 0;height:80%;width:100%;object-position:82% 50%;mask-image:linear-gradient(transparent,black 15%)}
+#intro article{margin:0;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;transform:none;padding:4svh 0 6svh}
+#intro h1{font-size:min(19vw,12svh);margin:0}#intro button{font-size:min(4.5vw,25px)}
+}
+@media(max-aspect-ratio:3/5){#intro img{height:74%;object-position:82% 50%}#intro article{padding-top:6svh}}
+main#world{width:min(1170px,96%);padding:16px 0 26px}
+#world header{padding:0 4px;margin-bottom:19px}
+#world header h1{font-size:clamp(22px,3vw,40px);color:#4b45ba;letter-spacing:-.045em;text-shadow:0 2px white}
+#world header h1 span{color:#d84d17}
+button,.pill{border-radius:18px;background:#fff;box-shadow:var(--shade)}
+.pill,.gold{background:linear-gradient(#ffed80,#ffd24b);box-shadow:0 4px #f2a727;color:#773805}
+#world header .pill{font-size:20px;padding:8px 21px}
+.layout{grid-template-columns:1.02fr 1fr;align-items:start;gap:26px}
+#land{border:6px solid #fff;box-shadow:0 6px 0 #86bbd6,0 15px 32px #374c9e22;border-radius:38px}
+nav b{color:#28567e;font-weight:1000;background:#ffffffed}nav button{line-height:1.45}
+.actions{margin-top:17px;gap:12px}.actions button,#more button,#menu .row button{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 5px;font-weight:900}
+.actions i,#more i,#menu .row i{width:36px;flex-shrink:0}
+.actions .green{background:#ffcf47;color:#733412;box-shadow:0 4px #ed9432;text-shadow:none}
+.actions #light{color:#fff;background:#7351cd;box-shadow:0 4px #51339f}
+#edit{color:#185185;background:#fff}
+aside{display:flex;flex-direction:column;gap:15px;align-items:stretch}
+#who{order:0}#who button{background:#ffffffbf;font-size:18px;padding:5px 14px 5px 7px;text-align:left}#who span{overflow-wrap:anywhere}
+#who small{color:#5444a2}
+#menu{order:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#menu .tileGame{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:end;gap:0;overflow:hidden;padding:0;border:4px solid white;border-radius:27px;background:var(--card);box-shadow:0 5px 0 var(--rim),0 11px 22px #27366b17;text-align:center;isolation:isolate}
+.tileGame .artwork{display:block;width:100%;aspect-ratio:1.62;background:url(trails.webp) var(--pos) / 200% auto no-repeat;transition:scale .3s;z-index:-1}
+@media(hover:hover){.tileGame:hover .artwork{scale:1.04}}
+#menu .tileGame b{font-size:clamp(18px,1.84vw,25px);line-height:1.18;color:var(--title);padding:8px 1px 9px;background:var(--card)}
+#menu .tileGame small{font-size:14px;line-height:1.15;font-weight:800;letter-spacing:0}
+.tileGame .score{position:absolute;right:6px;top:6px;background:#fffffff5;border-radius:20px;padding:3px 10px;font-size:15px;box-shadow:0 2px 5px #17386a22;color:#393578}
+#menu .row{grid-column:1/-1;gap:12px}#menu .row button,#more button{flex:1;background:white;font-size:17px}
+#more{order:2;gap:12px}aside>small{order:3;text-align:center;padding:0 9px}
+#story{display:flex;align-items:center;gap:10px;margin-top:16px;background:#ffffffeb;box-shadow:0 4px #d2d5ee}
+#story h2{display:none}#story p{font-size:15px;margin:0;flex:1}
+#story .goal{background:#fff0b0;box-shadow:none;width:47%;color:#844201;gap:7px;line-height:1.25;font-size:15px;padding:8px}
+.goal i{width:44px}progress{accent-color:#00ac94}
+footer{color:#405781}footer a,dialog a{color:#4041ac}
+dialog{background:linear-gradient(155deg,#f3fbff,#fff 60%,#f3edff);padding:19px;border-radius:30px;box-shadow:0 8px 0 #a6cef4,0 22px 64px #16225152;color:var(--ink)}
+dialog h2{font-size:24px}dialog>.row:first-child{margin-bottom:13px}
+dialog button,dialog .line{box-shadow:0 3px #cddbf1;background:#edf5ff}
+dialog button.green{background:linear-gradient(#00a894,#007568);color:white;box-shadow:0 4px #075e54}
+dialog .gold,.shop button.gold{background:#ffe27c;box-shadow:0 4px #f9ae38}
+dialog .line{gap:13px;border-radius:21px;padding:10px 13px;margin:11px 0}
+dialog .line:nth-of-type(even){background:#f3ecff;box-shadow:0 3px #dcd0f6}
+dialog .line i{width:56px}dialog .line small{font-weight:700}
+dialog .shop{gap:10px}dialog .shop button{background:#eef6ff;font-size:15px}
+dialog .shop button:disabled{background:#e2f5ef;color:#246854}
+#form .shop i{width:min(86%,70px)}#form .green{width:100%;margin-top:12px}
+dialog:has(#form)>i{display:none}
+dialog input,dialog select{border:2px solid #d6e5fa;color:#233459;background:white}
+.map{background-image:linear-gradient(#fff1,#fff5),url(meadow.webp);border:3px solid white}
+.map button:disabled{color:#62719a;background:#fffc;box-shadow:0 3px #8da7b7}
+.map button:not(:disabled){border:2px solid white}
+.scene{padding:6px 2px}.scene i{width:108px}
+#session{background:#e2f3ff}#session .row{max-width:920px;margin:auto}#session .pill{background:#ffdb58}
+@media(max-width:850px){
+.layout{gap:13px}#story{display:block}#story .goal{width:100%;margin-top:7px}.actions button{font-size:14px}.actions i{width:25px}#menu{gap:10px}#menu .tileGame small{font-size:12px}aside{gap:12px}
+}
+@media(max-width:760px){
+main#world{width:min(96%,510px);padding-top:8px}#world header{padding:0;margin-bottom:11px}
+#world header .pill{padding:6px 12px;font-size:16px}#world header button{font-size:13px}
+#land{border-width:4px;border-radius:28px}#story{display:flex;padding:7px 9px;margin-top:12px}#story p{font-size:13px}#story .goal{width:44%;font-size:13px;margin:0}#story .goal i{width:31px}
+.actions{margin-top:12px;gap:6px}.actions button{gap:3px;padding:6px 1px;font-size:clamp(12px,3.55vw,16px)}.actions i{width:clamp(20px,6vw,32px)}
+#menu{order:0;gap:12px 9px}#who{order:2}#more{order:1}#menu .tileGame b{font-size:clamp(15px,4.35vw,22px);padding:6px 0}
+#menu .tileGame{border-radius:21px;border-width:3px}.tileGame .artwork{aspect-ratio:1.55}.tileGame .score{padding:2px 7px;font-size:12px;top:4px;right:4px}
+#menu .row button,#more button{font-size:15px}#more i,#menu .row i{width:31px}#who button{font-size:15px}
+}
+@media(max-width:380px){dialog{padding:11px}dialog h2{font-size:18px}.scene i{width:60px}#world header .pill{padding:5px 7px}#world header h1{font-size:19px}#story .goal i{display:none}#menu .tileGame small{font-size:11px}.actions i{width:19px}}
+#intro button:before{content:'';display:inline-block;width:.74em;height:.84em;background:#d95714;clip-path:polygon(0 0,100% 50%,0 100%);vertical-align:-.05em}
+@media(min-aspect-ratio:5/4){#intro article{margin-left:1%}#intro h1{font-size:min(9vw,17vh)}}
+@media(max-aspect-ratio:5/4){#intro img{object-position:86% 50%}}
+@media(max-aspect-ratio:1/2){#intro img{height:min(75svh,168vw);object-position:86% center}}
+@media(min-width:761px){main#world{max-width:min(1170px,max(910px,128vh));width:95%}.layout{grid-template-columns:1.04fr 1fr}.layout>*{min-width:0}#story{min-height:80px}}
+@media(max-width:760px){#story .goal{width:47%;flex-wrap:nowrap}#story p{font-size:clamp(12px,3.3vw,15px)}#story .goal span{font-size:13px}#story .goal i{display:none}}
+@media(max-width:345px){#world header h1{font-size:17px}#world header button{font-size:11px}#world header .pill{font-size:14px}.actions i{display:none}#menu .row button,#more button{font-size:13px}.line small{font-size:12px}#menu .tileGame b{font-size:14px}}
+#box .lesson{display:block;width:clamp(58px,19vw,84px);aspect-ratio:1;flex-shrink:0;border-radius:20px;background:url(lessons.webp) var(--pos) / 200% 200%;box-shadow:0 3px 6px #2036831c}
+#box .line:has(.lesson){padding:7px;gap:12px;text-align:left;background:#fff;box-shadow:0 4px 0 #cfdffb,0 0 0 2px #e6effc;color:#354071}
+#box .line:has(.lesson) b{font-size:clamp(16px,4.7vw,21px)}
+#box .line:has(.lesson) small{font-size:14px;line-height:1.18}
+#box .map{padding:16px 7px 21px;gap:17px 4px;box-shadow:0 4px #a0cc84;background-image:linear-gradient(#fff0,#fff3),url(meadow.webp)}
+.map button:nth-child(even){transform:translateY(9px)}
+.map button:disabled{background:#fffcf3;color:#546693;box-shadow:0 4px #acb1ca}
+#box .map button.gold{background:linear-gradient(#fff678,#ffbf1b);box-shadow:0 4px #ea8118,0 0 0 3px #fff4bc}
+#box .map button.green{background:linear-gradient(#2ac296,#068768)}
+#box .map button{font-weight:1000}
+#box #form .shop{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#box #form .shop button{border-radius:50%;aspect-ratio:1;padding:2px}
+#form .shop i{width:90%}
+#box:has(#form){background:linear-gradient(180deg,#c1f3ff 0,#f6fcff 29%,white)}
+#form .green{font-size:20px;margin-block:16px 9px}
 </style><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="edgeT" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="1.075" intercept="-0.075"/></feComponentTransfer></filter><filter id="edgeE" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="1.32" intercept="-0.32"/></feComponentTransfer></filter></defs></svg>
-<section id="intro"><img src="forest.webp" alt="Лисёнок со звездой у лесного домика" fetchpriority="high"><article><div><small>Игры для детей 5–6 лет</small><h1>Мир <em>лисёнка</em></h1></div><button onclick="startTrip()">Отправиться в путешествие</button></article></section><main id="world" hidden><header><h1>Мир лисёнка</h1><div class="row"><span id="wallet" class="pill"></span><button onclick="gate()">Родителям</button></div></header>
-<div class="layout"><section><div id="land" onclick="walk(event)"></div><div class="actions"><button class="green" onclick="shop()">Лавка</button><button id="light" onclick="lights()">Светлячки</button><button id="edit" onclick="editing=!editing;selected=-1;draw()"></button></div></section>
-<aside><div id="more"><button onclick="guide()">Как играть</button><button onclick="house()">Добрые дела</button></div><div id="who"></div><div class="note" id="story"></div><div id="menu"></div><small>Нажми на траву, и Лисёнок прибежит. Коснись домика или игрушки и посмотри, что случится!</small></aside></div><footer>Автор — <a href="mailto:shabarkin95@yandex.ru">shabarkin95@yandex.ru</a><br>игра бесплатная</footer></main>
+<section id="intro"><img src="sun.webp" alt="Лисёнок со звездой у лесного домика" fetchpriority="high"><article><div><small>Игры для детей 5–6 лет</small><h1>Мир <em>лисёнка</em></h1></div><button onclick="startTrip()">Отправиться в путешествие</button></article></section><main id="world" hidden><header><h1>Мир <span>лисёнка</span></h1><div class="row"><span id="wallet" class="pill"></span><button onclick="gate()">Родителям</button></div></header>
+<div class="layout"><section><div id="land" onclick="walk(event)"></div><div class="actions"><button class="green" onclick="shop()">Лавка</button><button id="light" onclick="lights()">Светлячки</button><button id="edit" onclick="editing=!editing;selected=-1;draw()"></button></div><div class="note" id="story"></div></section>
+<aside><div id="more"><button onclick="guide()">Как играть</button><button onclick="house()">Добрые дела</button></div><div id="who"></div><div id="menu"></div><small>Нажми на траву, и Лисёнок прибежит. Коснись домика или игрушки и посмотри, что случится!</small></aside></div><footer>Автор — <a href="mailto:shabarkin95@yandex.ru">shabarkin95@yandex.ru</a><br>игра бесплатная</footer></main>
 <dialog id="box"></dialog><div id="session" hidden></div>
 <script>
 const $=id=>document.getElementById(id),key='fox.world.2',titles=['У домика','Двор друзей','Парк затей','Звёздная гора'],days=[0,4,10,18],stories=['Я нашёл домик на солнечной поляне! Давай посадим цветы и устроим здесь сад.','К нам собираются щенок и зайчонок. Сделаем для них уютный дворик?','Друзья мечтают о парке. Построим горку и прокатимся на поезде!','Вечером за горой зажигаются звёзды. Давай устроим там праздник!'],names='Лисёнок|Домик|Тюльпаны|Почта|Яблоня|Качели|Пруд|Утёнок|Щенок|Мяч|Будка|Скамейка|Зайчонок|Морковка|Колодец|Машинка|Паровоз|Дом на дереве|Горка|Шатёр|Ракета|Колесо|Воздушный шар|Фонарь|Замок'.split('|'),price=[0,0,4,7,10,15,18,12,22,10,20,16,24,16,22,24,32,38,28,30,42,45,40,34,60],labels=['Буквы','Слоги','Слова','Пары'],pay=[5,6,7,4],files=['azbuka','slogi','slova','pairs'],spots=[[22,31],[51,29],[78,34],[20,70],[50,80],[79,70]]
@@ -56,7 +184,7 @@ function say(t){clearTimeout(timer);$('say').textContent=t;timer=setTimeout(()=>
 function lights(){
 if(document.querySelector('.bug'))return draw()
 if(editing){editing=false;draw()}
-$('light').textContent='Завершить'
+$('light').innerHTML=pic(23)+'Завершить'
 $('land').style.setProperty('--sky','#8383bc')
 say('Коснись трёх огоньков!')
 for(let j=0;j<3;j++){
@@ -68,14 +196,14 @@ else{draw();play(0,$('fox'));say('Спасибо! Светлячки нашли 
 };$('land').append(b)
 }}
 function draw(){
-$('light').textContent='Светлячки'
+$('light').innerHTML=pic(23)+'Светлячки'
 $('land').style.setProperty('--sky',['transparent','#cffaf3','#ffdbb4','#b6ace2'][s.zone])
 let z=s.zone,un=openZone(z),g=s.goal
 $('wallet').textContent=balance()
 $('land').innerHTML='<nav><button aria-label="Назад" onclick="zone(-1)">‹</button><b>'+titles[z]+' · '+(z+1)+'/'+titles.length+'</b><button aria-label="Вперёд" onclick="zone(1)">›</button></nav>'+spots.map(([x,y],j)=>{
 let k=z*6+j,id=s.slots[k]
 return id||editing?'<button aria-label="'+(names[id]&&id?names[id]:'Свободное место')+'" class="obj '+(!id?'empty ':'')+(selected===k?'chosen':'')+'" style="left:'+x+'%;top:'+y+'%;width:'+(id?(id===1?31:26):15)+'%" onclick="touch('+k+',this)">'+(id?pic(id):'+')+'</button>':''}).join('')+'<button id="fox" aria-label="Лисёнок" class="obj" style="left:50%;top:54%" onclick="play(0,this)">'+outfit()+'</button><div id="say" aria-live="polite"></div>'
-$('edit').textContent=editing?'Готово':'Переставить';$('edit').disabled=!un;$('light').disabled=!un
+$('edit').innerHTML=pic(15)+(editing?'Готово':'Переставить');$('edit').disabled=!un;$('light').disabled=!un
 menu()
 if(!un)$('fox').hidden=true;let left=missing(z).length
 $('story').innerHTML='<h2>'+(editing?'Расставь всё по-своему':!un?titles[z]+' · скоро':!left?'Поляна готова!':titles[z])+'</h2><p>'+(editing?(selected<0?'Выбери предмет.':'Теперь выбери место или другой предмет.') : !un?'Дней с наградой — '+total()+' из '+days[z]+'. Можно делать перерывы.':!left?(leftToBuy().length?'Загляни на соседнюю поляну стрелкой сверху.':'Мы построили целый мир! Нажми на Лисёнка, чтобы устроить праздник.') :stories[z])+'</p>'+(g?'<button class="goal" onclick="detail('+g+')">'+pic(g)+'<span>'+names[g]+' · '+(s.stars>=price[g]?'Купить за '+price[g]+' ★':s.stars+' / '+price[g]+' ★')+'<progress max="'+price[g]+'" value="'+s.stars+'"></progress></span>›</button>':'')+(volatile?'<p>Браузер не сохраняет мир. Скачайте копию перед выходом.</p>':'')
@@ -127,10 +255,20 @@ function profile(add){let x=add?fresh():s;popup('Давай знакомитьс
 window.avatar=i=>{x.avatar=i;avatars.forEach(j=>$('a'+j).className=i===j?'gold':'')};avatar(x.avatar)
 $('form').onsubmit=e=>{e.preventDefault();x.name=$('child').value.trim()||'Друг';x.fox=$('pet').value.trim()||'Рыжик';x.color=$('color').selectedIndex;if(add)root.current=root.list.push(x)-1;account()}}
 function record(){return s.daily[date()]||[0,0,0,0,0]}
-const line=(fn,id,t,sub)=>'<button class="line" onclick="'+fn+'">'+pic(id)+'<b>'+t+'<small>'+sub+'</small></b>›</button>'
+function badge(fn,id){if(!fn.startsWith('launch('))return pic(id)
+let j=Number(fn[7]);return '<span class="lesson" style="--pos:'+j%2*100+'% '+Math.floor(j/2)*100+'%"></span>'}
+const line=(fn,id,t,sub)=>'<button class="line" onclick="'+fn+'">'+badge(fn,id)+'<b>'+t+'<small>'+sub+'</small></b>›</button>'
 function menu(){
 $('who').innerHTML='<button onclick="profiles()">'+pic(s.avatar)+'<span>'+esc(s.name)+' и '+esc(s.fox)+'</span><small>Профили ›</small></button>'
-$('menu').innerHTML=line('daily()',23,'Задания дня · '+sum(record())+'/25 ★','Четыре игры и подарок за все четыре')+line('mapFox()',17,'Приключения · '+s.best.length+'/60',chapters[Math.min(5,Math.floor(s.best.length/10))])+line('training()',9,'Свободная тренировка','Свои настройки · без звёзд')+line('mathMenu()',4,'Лесной счёт · '+bonus()+'/5 ★','Бонус · сложение и вычитание до 10').replace('class="line"','class="line mathlink"')+'<div class="row"><button onclick="medals()">Медали</button><button onclick="shop(11)">Гардероб</button></div>'
+const tile=(fn,title,caption,score,position,card,rim,ink)=>'<button class="tileGame" style="--pos:'+position+';--card:'+card+';--rim:'+rim+';--title:'+ink+'" onclick="'+fn+'"><span class="artwork"></span>'+(score?'<span class="score">'+score+'</span>':'')+'<b>'+title+'<small>'+caption+'</small></b></button>'
+$('menu').innerHTML=tile('daily()','Задания дня','Четыре игры и подарок',sum(record())+'/25 ★','0% 12%','#c7f5ff','#61c5e1','#164c84')+
+tile('mapFox()','Приключения',chapters[Math.min(5,Math.floor(s.best.length/10))],s.best.length+'/60','100% 10%','#ffe2be','#f5a657','#873519')+
+tile('training()','Тренировка','Свои правила · без звёзд','','0% 87%','#e9dfff','#b298e5','#512d95')+
+tile('mathMenu()','Лесной счёт','Считаем до 10',bonus()+'/5 ★','100% 87%','#d4f9bd','#82ce84','#195d42')+
+'<div class="row"><button onclick="medals()">'+pic(73)+'Медали</button><button onclick="shop(11)">'+pic(61)+'Гардероб</button></div>'
+$('more').innerHTML='<button onclick="guide()">'+pic(3)+'Как играть</button><button onclick="house()">'+pic(2)+'Добрые дела</button>'
+document.querySelector('.actions .green').innerHTML=pic(56)+'Лавка'
+
 }
 function shop(z=s.zone){let ids=z===11?[60,61,62,63,64,65,66,71,73]:catalog(z)
 popup('Лавка · '+balance(),'<p>'+(titles[z]||'Гардероб')+(z===11||openZone(z)?'':' · дней с наградой '+total()+'/'+days[z])+'</p><div class="shop">'+ids.map(id=>'<button onclick="detail('+id+')" '+(owns(id)&&!wear(id)?'disabled':'')+'>'+pic(id)+names[id]+'<br>'+(owns(id)?s.hat===id?'Снять':wear(id)?'Надеть':'✓':price[id]?price[id]+' ★':'Глава '+Math.min(6,id-66))+'</button>').join('')+'</div><div class="row"><button onclick="shop('+((z+11)%12)+')">←</button>'+(z+1)+' / 12<button onclick="shop('+((z+1)%12)+')">→</button></div>')}
@@ -158,7 +296,7 @@ if(l&&(l>s.best.length+1||l>s.best.length&&s.newLevels[date()]>=3))return
 box.close();active=i;returned=false;started=Date.now()
 window.foxTask={mode:['free','day','story'][m],i,l,size:l?level(l).size:sizes[i],easy:l&&s.tries[l]>=2,day:date()}
 $('session').hidden=false;document.body.style.overflow='hidden'
-$('session').innerHTML='<div class="row"><button onclick="leave()">← Домой</button><b id="task">Загружаем…</b><span id="money" class="pill">'+balance()+'</span></div><iframe title="'+labels[i]+'" src="'+files[i]+'.html?fox=2026v2"></iframe>'
+$('session').innerHTML='<div class="row"><button onclick="leave()">← Домой</button><b id="task">Загружаем…</b><span id="money" class="pill">'+balance()+'</span></div><iframe title="'+labels[i]+'" src="'+files[i]+'.html?fox=bright"></iframe>'
 document.querySelector('iframe').onload=()=>{$('task').textContent=m?(l?'Уровень '+l:'Сегодня')+' · '+(i===3?'пар ':'карточек ')+foxTask.size+(i<2?' · Оценивает взрослый':''):'Тренировка · без звёзд';started=Date.now()}}
 function leave(){active=-1;$('session').hidden=true;$('session').innerHTML='';document.body.style.overflow='';zone(0);if(returned&&foxTask.l&&s.best.length===foxTask.l&&foxTask.l%10===0)mapFox(foxTask.l/10-1)}
 function selectFox(pool){
