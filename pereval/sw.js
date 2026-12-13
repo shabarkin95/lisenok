@@ -2,7 +2,7 @@
 const base = new URL('./', self.location.href)
 const entry = new URL('index.html', base).href
 const prefix = 'pereval:' + base.pathname + ':'
-const cacheName = prefix + '83351b8e7cf9'
+const cacheName = prefix + '1275b0c0d6cd'
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName)
     .then(cache => cache.add(new Request(entry, {cache:'reload'})))
