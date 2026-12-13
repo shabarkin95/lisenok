@@ -52,7 +52,7 @@ main.innerHTML=`<article><div class="badge">🦊</div><h1>Найти две од
 <fieldset ${timed?'':'disabled'}><label class="row">Время в секундах<input id="seconds" type="number" inputmode="numeric" required min="30" max="300" value="${limit}" oninput="if(this.validity.valid)sync(+this.value)"></label>
 <input aria-label="Секунды" id="range" type="range" min="30" max="300" value="${limit}" oninput="sync(+this.value)"><div class="row"><small>30 сек</small><b id="duration">${clock(limit)}</b><small>5 мин</small></div></fieldset>
 <button class="go">Начать игру</button></form>
-${location.protocol.startsWith('http')?'<a href="pairs.html" download>Скачать игру для телефона</a>':''}</article>`
+</article>`
 q('form').onsubmit=e=>{e.preventDefault();start()}}
 function sync(v){limit=v;q('#range').value=v;q('#seconds').value=v;q('#duration').textContent=clock(v)}
 function sizeOfGame(n){count=n;document.querySelectorAll('.sizes button').forEach(b=>b.setAttribute('aria-pressed',+b.textContent===count))}

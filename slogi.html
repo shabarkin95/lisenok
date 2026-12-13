@@ -116,7 +116,7 @@ ${group(v,'Гласные','vg')}${group(c,'Согласные','cg')}
 <label class="pref"><input type="checkbox" ${only?'checked':''} onchange="only=this.checked;refresh()">Только с картинками</label>
 <details><summary></summary><p id="list"></p></details><small id="note"></small>
 <button class="go" onclick="start()">Начать игру</button></article>
-<small>Тренируем первые две буквы слова. Звуки могут отличаться от написания. В слове «жираф» пишем ЖИ, произносим «жы». Ъ и Ь не входят в эти группы.</small><p><a download href="slogi.html" ${location.protocol.startsWith('http')?'':'hidden'}>Скачать игру для телефона</a></p>`)
+<small>Тренируем первые две буквы слова. Звуки могут отличаться от написания. В слове «жираф» пишем ЖИ, произносим «жы». Ъ и Ь не входят в эти группы.</small>`)
 document.querySelector('select').value=dir;refresh()}
 const cv=[...c].flatMap(x=>[...v].map(y=>x+y))
 const possible=[...cv,...cv.map(p=>p[1]+p[0])]

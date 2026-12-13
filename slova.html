@@ -55,7 +55,7 @@ ${group(v,'Гласные','vg')}${group(c,'Согласные','cg')}
 <button class="go" onclick="start()">Начать игру</button>
 <button class="mini" onclick="selected=new Set(v+c);refresh()">Выбрать все буквы</button></article>
 <small>Обе части слова состоят из выбранных букв. Для слова «МЫШИ» нужны М, Ы, Ш и И.</small>
-<p><a href="slova.html" download ${location.protocol.startsWith('http')?'':'hidden'}>Скачать игру для телефона</a></p>`)
+`)
 refresh()}
 function refresh(){
 document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',selected.has(b.dataset.l)))

@@ -75,7 +75,7 @@ app.innerHTML=`<article><div class="fox">🦊</div><h1>Буквы с Лисён�
 <label>Подсказки за игру<br><input type="number" id="limit" min="0" max="33" required value="${limit}"></label>
 <small>От 0 до 33. После ошибки можно открыть картинку и попробовать ещё раз.</small>
 <button class="go wide">Начать игру</button></form>
-<a href="azbuka.html" download="azbuka.html" ${location.protocol=='file:'?'hidden':''}>Скачать игру для занятий без интернета</a></article>`;draw();scrollTo(0,0)}
+</article>`;draw();scrollTo(0,0)}
 function start(set=letters.filter(c=>chosen.has(c))){
 if(!set.length)return
 scrollTo(0,0)
