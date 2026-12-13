@@ -1,0 +1,31 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Волшебный лес • Мир открытий</title>
+<style>
+@font-face{font-family:N;src:url(nunito.ttf)}*{box-sizing:border-box}body{margin:0;background:#183f34;color:#25493b;font:800 clamp(16px,1.6vw,21px)/1.25 N,Arial,sans-serif;text-align:center}button,.pill{font:inherit;font-weight:900;color:inherit;background:#fff9e6;border:3px solid #fffef7;border-radius:22px;padding:10px 16px;box-shadow:0 4px #b5874d,0 8px 14px #35250938;cursor:pointer;touch-action:manipulation;transition:scale .16s}button:hover{scale:1.04}button:active{scale:.95}button:disabled{opacity:.65;pointer-events:none}
+main{position:relative;height:100dvh;min-height:440px;overflow:hidden;background:url(forest.webp) center/cover}
+#world{position:absolute;inset:0;background:url(forest.webp) center/100% 100%;transition:transform 1s}
+header,footer,.row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+header,footer{position:absolute;left:0;right:0;pointer-events:none}header>* ,footer>*{pointer-events:auto}
+header{top:3%;justify-content:space-between;padding:0 3%}footer{bottom:4%}
+h1{font-size:clamp(23px,3vw,48px);color:white;text-shadow:0 4px #673318,0 6px 12px #582b16;margin:0;font-weight:1000;letter-spacing:-1px;-webkit-text-stroke:1px #79380f}
+.big{background:linear-gradient(#ffc74b,#ff9226);color:#542b13;border-color:#ffe9a1;box-shadow:0 5px #b4561c,0 10px 16px #39290e40}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.node,#pawn,.secret{position:absolute;translate:-50% -50%;padding:0}
+.node{width:clamp(88px,13vmin,155px);aspect-ratio:1;border-radius:50%;background:linear-gradient(#fff6c1,#ffd275);border:5px solid white;box-shadow:0 6px #b37033,0 11px 15px #47270966}
+.node.open{outline:5px solid #ffbd23;animation:glow 2s infinite}
+.node b{position:absolute;top:-12%;left:-14%;background:#28604b;border:3px solid white;border-radius:50%;width:36px;line-height:30px;color:white}
+.node span{position:absolute;top:97%;left:50%;translate:-50%;background:#fff9e6;border-radius:20px;box-shadow:0 4px #915c34;padding:5px 13px;white-space:nowrap;font-size:clamp(14px,1.5vw,20px)}
+i{display:inline-block;width:100%;aspect-ratio:1;vertical-align:middle;background-repeat:no-repeat}
+#pawn{width:clamp(68px,11vmin,140px);pointer-events:none;filter:drop-shadow(0 6px 3px #44230055);animation:bob 2s infinite;z-index:2}
+.secret{background:none;border:none;box-shadow:none;width:clamp(45px,7vmin,94px);animation:bob 3s infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(5deg)}}@keyframes glow{50%{box-shadow:0 0 0 16px #fffa,0 0 45px 19px gold}}
+@keyframes pop{from{transform:translateY(14px);opacity:0}}
+dialog{background:#fffae9;color:inherit;border:5px solid white;border-radius:32px;width:min(820px,96%);max-height:94dvh;padding:18px;box-shadow:0 12px #9f6533;animation:pop .25s}
+dialog::backdrop{background:#092b26a6;backdrop-filter:blur(5px)}
+h2,p,h3{margin:12px 0}.bar{display:flex;align-items:center;justify-content:space-between;gap:6px}.grid{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:14px;margin:18px auto}
+.card{background:white;padding:5%;min-width:0;overflow:hidden}.card i{max-width:23vh}.good{outline:5px solid #5cc77d}.bad{outline:4px solid orange}
+.sample{width:min(148px,23vh);border-radius:20px;background:white;overflow:hidden;display:inline-block;vertical-align:middle}
+progress{accent-color:#32895d;height:20px;width:75%}small{font-size:.8em}#toast{position:fixed;top:16%;left:50%;translate:-50%;z-index:5;pointer-events:none;max-width:90%}
+@media(max-width:680px){header,.row,footer{gap:7px}button,.pill{padding:9px;border-width:2px}h1{width:100%;order:-1}header{justify-content:center;top:1%}footer{bottom:3%;font-size:14px}.grid{gap:9px}dialog{padding:11px}.node{width:73px}.node b{width:30px;line-height:24px}.node span{padding:4px 8px}#pawn{width:56px}#world{background-size:120% 100%}footer button{padding:10px 7px}}
+@media(max-height:550px){header{flex-wrap:nowrap;top:1%}h1{width:auto}footer{bottom:2%}.node{width:64px}.node span{font-size:13px}dialog{padding:8px}h2,h3,p,.grid{margin:6px auto}}
+</style>
+<main><div id="world"></div><header id="head"></header><footer id="foot"></footer></main><div id="toast"></div><dialog id="box"></dialog><script src="game.js"></script></html>
