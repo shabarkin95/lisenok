@@ -498,25 +498,68 @@ if(first)root.list.push(legacy?upgrade(legacy):fresh())
 const chores=['Убрать игрушки','Заправить кровать','Полить цветы','Помочь накрыть на стол','Разложить книги по местам','Сложить чистую одежду','Протереть стол'],things=[9,1,2,49,17,60,11]
 let sound=true,ctx,master,nextBeat=0,beat=0,track=0
 try{sound=localStorage.getItem('fox.tunes')!=='off'}catch{}
+// Eight 8-bar sections per tune. Each digit is a scale degree from middle C.
 const songs=[
-[.48,[48,43,45,41,48,41,43,48],'EGa-GE-D|D-G-B-G-|a-CEa-G-|F-A-C---|E-Gac-a-|A-F-E-D-|DG-B-D--|C-E-G---'],
-[.54,[41,48,43,45,41,45,43,48],'A-c-A-F-|G-E-D-E-|G-B-d-B-|c-a-E---|F-A-c-A-|a-G-E-C-|D-B-G-D-|E-D-C---'],
-[.49,[45,41,48,43,41,48,43,48],'E-a-c-a-|A-F--A--|G-c-G-E-|D-G-B---|A-c-d-c-|G-E-C-E-|D-B-G-D-|C---E---']]
-function ring(n,t,v,len){
+[112,0,.1,'ABACDBEC',[
+'135-5-32 2-572--- 356-8-65 4-643--- 135-3-56 4-68a-86 7-525-32 1---3-2-',
+'6-8a8-65 3-535--- 4-668-64 257-9--- 6-865-36 4-68a-98 7-957-52 1---5---',
+'8-58a-85 7-57-975 6-368-63 4-646--- 3-135-68 9-646-42 5-729-75 8-------',
+'3--56-85 4--68-64 3--58-53 2--57-52 6--8a-86 4--6a-86 579-757- 8---5---',
+'1-3-5--3 257--5-2 3-6-8--6 468--6-4 5-3-1--3 4-6-8--6 7-5-2-7- 8---9-a-'
+],['CGAF CDGC','AEFG AFGC','CGAF CDGC','EF CG AFGC','CGAF CFGC']],
+[120,5,0,'ABCDEBAC',[
+'5-335-13 6-446-64 5-335-68 7--52--- 5-335-13 6-448-64 2-557-92 3-1-----',
+'8-8-65-3 6-6-43-1 5-5-32-1 2-57-9-- 8-8-65-3 4-68-6-- 757-2-32 1---3-5-',
+'3-5-8-85 4-6-a-a6 335-885- 2-57-52- 6-38-63- 4-26-42- 5-57-9-7 8-------',
+'6--386-3 5--375-3 4--168-6 3--158-5 2--464-2 3--568-5 7-579-75 8---5-3-',
+'1-135-3- 4-468-6- 3-358-5- 7-525--- 6-368-6- 4-246-4- 7-5-9-7- 8--58---'
+],['CFCG CFGC','AFCG AFGC','CFCG ADGC','AE FC DCGC','CFCG ADGC']],
+[108,2,.065,'ABDCABEC',[
+'3--58-53 2--57-52 1--36-86 4-6-4--- 3--58-53 4--69-64 5-7-9-75 8---5---',
+'a-86-8-6 5-83-5-3 6-42-4-6 7-59-7-5 a-86-8-6 5-32-1-3 5-79-7-5 8-5-8---',
+'135-8--5 468-a--6 358-5--3 257-9--7 68a-8--6 469-6--4 5-7-2-75 8-------',
+'6-6--836 5-5--735 4-4--614 3-3--513 2-4--642 3-5--853 2-57-975 8---9---',
+'5-8-a-85 6-8-a-86 7-9-b-97 8-a-c-a8 6-8-a-86 4-6-9-64 2-5-7-95 8---5-3-'
+],['CGAF CDGC','FCDG FCGC','CFCG ADGC','AEFC DCGC','CFGC ADGC']]
+]
+const harmony={C:[48,64,67],G:[43,59,62],A:[45,60,64],F:[41,57,60],D:[50,65,69],E:[40,55,59]}
+const voices=[[1,.28,.09,.04],[1,.11,.24,.055],[1,.38,.07,.08],[1,.4,.19],[1,.31,.16,.07,.03]]
+let waves
+function note(n,t,v,len,voice){
+ if(!waves)waves=voices.map(parts=>ctx.createPeriodicWave(new Float32Array(parts.length+1),new Float32Array([0,...parts])))
  const o=ctx.createOscillator(),g=ctx.createGain(),a=g.gain
- o.frequency.value=440*2**((n-69)/12);a.setValueAtTime(0,t);a.linearRampToValueAtTime(v,t+.065);a.exponentialRampToValueAtTime(.0001,t+len)
+ o.setPeriodicWave(waves[voice]);o.frequency.value=440*2**((n-69)/12)
+ a.setValueAtTime(0,t);a.linearRampToValueAtTime(v,t+(voice===1?.027:.008))
+ a.exponentialRampToValueAtTime(v*(voice===1?.58:.25),t+len*.6)
+ a.exponentialRampToValueAtTime(.0001,t+len)
  o.connect(g);g.connect(master);o.start(t);o.stop(t+len+.01)
+}
+function playBeat(){
+ const [tempo,key,swing,order,lines,chords]=songs[track],unit=30/tempo
+ const k=beat%8,bar=beat>>3,part=bar>>3,row=order.charCodeAt(part)-65,j=bar%8
+ const [root,third,fifth]=harmony[chords[row].replaceAll(' ','')[j]]
+ const phrase=lines[row].split(' ')[j],digit=parseInt(phrase[k],16),t=nextBeat+(k%2)*unit*swing
+ const ending=bar===63,light=part===3
+ if(digit){
+  const pitch=key+[0,60,62,64,65,67,69,71,72,74,76,77,79][digit]
+  const held=phrase[k+1]==='-',len=ending?1.55:unit*(held?1.95:1.04)
+  note(pitch,t,k%2?.105:.135,len,(track+(part===2||part===5?1:0))%3)
+  if(part>=4&&held&&k%4===0)note(pitch+12,t+.013,.019,len*.77,0)
+ }
+ if(!k||(!ending&&k===4))note(root+key+(k&&j%2===0?7:0),t,.15,ending?1.4:.43,3)
+ if(ending?k===0:light?k===2:[ [2,6],[1,4,6],[2,5,7] ][track].includes(k)){
+  note(third+key,t,.052,ending?1.5:.25,4);note(fifth+key,t+.018,.048,ending?1.5:.26,4)
+ }
+ if(!ending&&!light&&part>0&&(k===2||k===6))note(k===2?80:84,t,.031,.072,0)
+ if(!ending&&part===6&&k%2)note([root+12,third,fifth,third][k>>1]+key,t,.043,.31,0)
+ nextBeat+=unit
+ if(++beat===512){beat=0;track=(track+1)%songs.length;nextBeat+=.55}
 }
 function schedule(){
  if(!ctx||ctx.state!=='running'||!sound||document.hidden)return
  nextBeat=Math.max(nextBeat,ctx.currentTime+.02)
- while(nextBeat<ctx.currentTime+.45){
- let [pace,bass,notes]=songs[track],k=beat%8,b=bass[beat>>3],m=notes.split('|')[beat>>3][k],n=({C:60,D:62,E:64,F:65,G:67,A:69,a:69,B:71,c:72,d:74})[m]
- if(k%2===0)ring(b+[0,7,12,7][k/2],nextBeat,k===0?.12:.055,2.4)
- if(n){ring(n,nextBeat,.125,1.95);ring(n+12,nextBeat,.014,.85)}
- nextBeat+=pace
- if(++beat===64){beat=0;track=(track+1)%songs.length;nextBeat+=1.3}
- }}
+ while(nextBeat<ctx.currentTime+.45)playBeat()
+}
 function paintSound(){
  document.querySelectorAll('.music').forEach(b=>{b.textContent='♫';b.setAttribute('aria-pressed',String(sound));b.title=sound?'Выключить музыку':'Включить музыку';b.setAttribute('aria-label',b.title)})
 }
