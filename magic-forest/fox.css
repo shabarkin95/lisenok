@@ -1,0 +1,17 @@
+.fox{position:relative;display:block;overflow:visible}
+.fox g{transform-box:fill-box;transform-origin:50% 10%}
+.fox .head{transform-origin:50% 90%;animation:look 4s infinite}
+.fox .tail{transform-origin:90% 85%;animation:wag 1.4s infinite alternate}
+.fox .eyes{transform-origin:center;animation:blink 4s infinite}
+.fox .arm.right{animation:wave 5s infinite}
+.walking .fox .leg,.walking .fox .arm{animation:step .48s ease-in-out infinite}
+.walking .fox .leg.left,.walking .fox .arm.right{animation-delay:-.24s}
+.walking .fox{animation:jump .24s infinite}
+#pawn>i{animation:bob 1.8s infinite}
+.walking>i{animation:jump .32s infinite!important}
+@keyframes look{0%,30%,100%{transform:rotate(0)}40%,54%{transform:rotate(-9deg) translateX(-3px)}72%,85%{transform:rotate(7deg) translateX(3px)}}
+@keyframes blink{0%,52%,57%,100%{transform:scaleY(1)}55%{transform:scaleY(.04)}}
+@keyframes wag{to{transform:rotate(-28deg)}}
+@keyframes wave{30%,80%{transform:none}40%,60%{transform:rotate(-115deg)}50%,70%{transform:rotate(-72deg)}}
+@keyframes step{0%,100%{transform:rotate(39deg)}50%{transform:rotate(-39deg)}}
+@keyframes jump{50%{transform:translateY(-7px)}}
