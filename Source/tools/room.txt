@@ -1,0 +1,39 @@
+let moving=null,drag=null
+const furnishing=[[24,79,36],[47,86,14],[80,61,23],[62,69,12],[32,88,10],[66,67,26],[52,68,16],[60,86,8],[30,71,35],[49,25,11],[49,90,10],[42,40,9],[69,19,10],[56,89,13],[89,83,12],[36,68,11],[82,86,19],[53,69,25],[16,80,21],[70,92,11],[54,55,12],[22,88,15]]
+function room(){
+ moving=null;drag=null
+ modal('Моя комната · '+s.money+' мон.',`<div id="home" onclick="place(event)" style="--hue:${[0,48,107,208][s.wall]}deg">`+s.items.map(v=>{
+ const [x,y]=s.positions[v]||furnishing[v],size=furnishing[v][2]
+ return `<button aria-label="${decorNames[v]}" style="left:${x}%;top:${y}%;width:${size}%;z-index:${Math.round(y)}" onpointerdown="grab(event,${v},this)" onclick="event.stopPropagation();if(!drag?.moved)pick(${v},this)">${img(furniture[v])}</button>`
+ }).join('')+'</div><small>Перетащи предмет или выбери его и нажми на новое место.</small>'+row(B('Изменить цвет','s.wall=(s.wall+1)%4;save();room()'),B('Мебель','store(1)','go'),B('Пианино','piano()'),B('Расставить заново','s.positions={};save();room()'))+'<h3>Сувениры · '+s.finals.length+'/12</h3>'+grid(s.finals.map(k=>B(img(trophies[k]),'atlas('+k+')','tile')),5))
+}
+function grab(e,v,b){
+ b.setPointerCapture(e.pointerId)
+ const r=$('home').getBoundingClientRect()
+ drag={x:e.clientX,y:e.clientY,a:parseFloat(b.style.left),h:parseFloat(b.style.top),moved:false}
+ b.onpointermove=t=>{
+ if(!b.hasPointerCapture(t.pointerId))return
+ const dx=t.clientX-drag.x,dy=t.clientY-drag.y
+ if(Math.hypot(dx,dy)<5&&!drag.moved)return
+ drag.moved=true
+ const [x,y]=position(v,drag.a+100*dx/r.width,drag.h+100*dy/r.height)
+ b.style.left=x+'%';b.style.top=y+'%';b.style.zIndex=Math.round(y)
+ }
+ b.onpointerup=b.onpointercancel=()=>{b.onpointermove=null;if(drag.moved){moving=null;save()}}
+}
+function position(v,x,y){
+ const m=furnishing[v][2]/2
+ return s.positions[v]=[Math.min(100-m,Math.max(m,x)),Math.min(98,Math.max(m*2.9,y))]
+}
+function pick(v,el){
+ if(moving===v&&v===5)return piano()
+ if(moving===v&&v===6)return starsGame()
+ if(moving===v&&v===2)return atlas()
+ moving=v;document.querySelectorAll('#home button').forEach(e=>e.classList.toggle('pick',el===e))
+}
+function place(e){
+ if(moving===null)return
+ const r=$('home').getBoundingClientRect()
+ position(moving,(e.clientX-r.left)*100/r.width,(e.clientY-r.top)*100/r.height)
+ save();room()
+}

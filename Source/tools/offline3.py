@@ -1,0 +1,15 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ p=b.new_page(viewport={'width':390,'height':844})
+ p.on('pageerror',lambda e: print('ERROR',e))
+ p.on('response',lambda r:print('BAD',r.status,r.url) if r.status>=400 else None)
+ p.goto('http://localhost:8116/')
+ p.evaluate('navigator.serviceWorker.ready')
+ p.reload()
+ print(p.evaluate('''async()=>{settings();await offline();return [document.querySelector('#toast').textContent,(await(await caches.open('discovery-2026-3')).keys()).length]}'''))
+ p.context.set_offline(True)
+ p.reload()
+ p.evaluate('w=11;map();stage(119);begin(true)')
+ p.wait_for_timeout(3500)
+ print(p.evaluate('[audio.src,audio.error,document.querySelectorAll(".choice").length]'))
