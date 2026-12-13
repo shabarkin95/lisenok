@@ -106,8 +106,8 @@ aside{display:flex;flex-direction:column;gap:15px;align-items:stretch}
 #who small{color:#5444a2}
 #menu{order:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 #menu .tileGame{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:end;gap:0;overflow:hidden;padding:0;border:4px solid white;border-radius:27px;background:var(--card);box-shadow:0 5px 0 var(--rim),0 11px 22px #27366b17;text-align:center;isolation:isolate}
-.tileGame .artwork{display:block;width:100%;aspect-ratio:1.62;background:url(trails.webp) var(--pos) / 200% auto no-repeat;transition:scale .3s;z-index:-1}
-@media(hover:hover){.tileGame:hover .artwork{scale:1.04}}
+.tileGame .artwork{display:block;width:100%;aspect-ratio:1.62;background:url(banners.webp) var(--pos) / 200% 200% no-repeat;transition:scale .3s;z-index:-1}
+@media(hover:hover){.tileGame:hover .artwork{scale:1}}
 #menu .tileGame b{font-size:clamp(18px,1.84vw,25px);line-height:1.18;color:var(--title);padding:8px 1px 9px;background:var(--card)}
 #menu .tileGame small{font-size:14px;line-height:1.15;font-weight:800;letter-spacing:0}
 .tileGame .score{position:absolute;right:6px;top:6px;background:#fffffff5;border-radius:20px;padding:3px 10px;font-size:15px;box-shadow:0 2px 5px #17386a22;color:#393578}
@@ -171,10 +171,21 @@ main#world{width:min(96%,510px);padding-top:8px}#world header{padding:0;margin-b
 #form .shop i{width:90%}
 #box:has(#form){background:linear-gradient(180deg,#c1f3ff 0,#f6fcff 29%,white)}
 #form .green{font-size:20px;margin-block:16px 9px}
+#intro article button{font-size:clamp(29px,min(8.7vw,6vh),48px);font-weight:1000;-webkit-text-stroke:.025em currentColor;letter-spacing:.015em;padding:.35em 1.25em;border:4px solid white;color:#80350b;background:linear-gradient(#fff896,#ffdc31 49%,#ffb917 51%,#ffca28);box-shadow:0 7px #ed7314,0 13px 22px #78290960,inset 0 4px #fff9b7}
+#intro article button:before{margin-right:.35em;width:.6em;height:.67em;vertical-align:0}
+#hint{display:block;text-align:center;font-size:clamp(13px,1.1vw,16px);line-height:1.28;margin:14px 6px 0;color:#304775;font-weight:800}
+.actions{margin-top:10px}
+#story p{font-size:clamp(15px,1.3vw,19px);font-weight:800;line-height:1.3}
+#story .goal{width:39%;justify-content:center}
+#menu .tileGame .artwork{aspect-ratio:1.78;flex:none}
+#menu .tileGame{justify-content:start}
+#menu .tileGame b{margin:auto 0}
+#menu .tileGame .score{position:static;order:3;align-self:center;margin:0 auto 8px;padding:1px 9px}
+@media(max-height:460px){#intro article button{font-size:23px;padding:.25em 1em}}
 </style><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="edgeT" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="1.075" intercept="-0.075"/></feComponentTransfer></filter><filter id="edgeE" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="1.32" intercept="-0.32"/></feComponentTransfer></filter></defs></svg>
-<section id="intro"><img src="sun.webp" alt="Лисёнок со звездой у лесного домика" fetchpriority="high"><article><div><small>Игры для детей 5–6 лет</small><h1>Мир <em>лисёнка</em></h1></div><button onclick="startTrip()">Отправиться в путешествие</button></article></section><main id="world" hidden><header><h1>Мир <span>лисёнка</span></h1><div class="row"><span id="wallet" class="pill"></span><button onclick="gate()">Родителям</button></div></header>
-<div class="layout"><section><div id="land" onclick="walk(event)"></div><div class="actions"><button class="green" onclick="shop()">Лавка</button><button id="light" onclick="lights()">Светлячки</button><button id="edit" onclick="editing=!editing;selected=-1;draw()"></button></div><div class="note" id="story"></div></section>
-<aside><div id="more"><button onclick="guide()">Как играть</button><button onclick="house()">Добрые дела</button></div><div id="who"></div><div id="menu"></div><small>Нажми на траву, и Лисёнок прибежит. Коснись домика или игрушки и посмотри, что случится!</small></aside></div><footer>Автор — <a href="mailto:shabarkin95@yandex.ru">shabarkin95@yandex.ru</a><br>игра бесплатная</footer></main>
+<section id="intro"><img src="sun.webp" alt="Лисёнок со звездой у лесного домика" fetchpriority="high"><article><div><small>Игры для детей 5–6 лет</small><h1>Мир <em>лисёнка</em></h1></div><button onclick="startTrip()">Играть</button></article></section><main id="world" hidden><header><h1>Мир <span>лисёнка</span></h1><div class="row"><span id="wallet" class="pill"></span><button onclick="gate()">Родителям</button></div></header>
+<div class="layout"><section><div id="land" onclick="walk(event)"></div><small id="hint">Нажми на траву, и Лисёнок прибежит. Коснись домика или игрушки и посмотри, что случится!</small><div class="actions"><button class="green" onclick="shop()">Лавка</button><button id="light" onclick="lights()">Светлячки</button><button id="edit" onclick="editing=!editing;selected=-1;draw()"></button></div><div class="note" id="story"></div></section>
+<aside><div id="more"><button onclick="guide()">Как играть</button><button onclick="house()">Добрые дела</button></div><div id="who"></div><div id="menu"></div></aside></div><footer>Автор — <a href="mailto:shabarkin95@yandex.ru">shabarkin95@yandex.ru</a></footer></main>
 <dialog id="box"></dialog><div id="session" hidden></div>
 <script>
 const $=id=>document.getElementById(id),key='fox.world.2',titles=['У домика','Двор друзей','Парк затей','Звёздная гора'],days=[0,4,10,18],stories=['Я нашёл домик на солнечной поляне! Давай посадим цветы и устроим здесь сад.','К нам собираются щенок и зайчонок. Сделаем для них уютный дворик?','Друзья мечтают о парке. Построим горку и прокатимся на поезде!','Вечером за горой зажигаются звёзды. Давай устроим там праздник!'],names='Лисёнок|Домик|Тюльпаны|Почта|Яблоня|Качели|Пруд|Утёнок|Щенок|Мяч|Будка|Скамейка|Зайчонок|Морковка|Колодец|Машинка|Паровоз|Дом на дереве|Горка|Шатёр|Ракета|Колесо|Воздушный шар|Фонарь|Замок'.split('|'),price=[0,0,4,7,10,15,18,12,22,10,20,16,24,16,22,24,32,38,28,30,42,45,40,34,60],labels=['Буквы','Слоги','Слова','Пары'],pay=[5,6,7,4],files=['azbuka','slogi','slova','pairs'],spots=[[22,31],[51,29],[78,34],[20,70],[50,80],[79,70]]
@@ -195,9 +206,17 @@ if(n)say('Осталось огоньков — '+n)
 else{draw();play(0,$('fox'));say('Спасибо! Светлячки нашли дорогу домой!')}
 };$('land').append(b)
 }}
+function goalText(g){
+const place=wear(g)?11:zoneOf(g),need=[21,22,24,52,57,59].includes(g)?Math.floor(g/2):0
+const rest=price[g]-s.stars
+const action=place!==11&&!openZone(place)?'Дней с наградой — '+total()+' из '+days[place]:s.best.length<need?'Пройди уровень '+need:rest>0?'Осталось собрать '+rest+' ★':'Звёзд хватает! Нажми, чтобы купить.'
+return 'Цель — '+names[g]+'.<br>'+action
+}
 function draw(){
 $('light').innerHTML=pic(23)+'Светлячки'
-$('land').style.setProperty('--sky',['transparent','#cffaf3','#ffdbb4','#b6ace2'][s.zone])
+$('land').style.setProperty('--sky','transparent')
+$('land').style.backgroundImage='url(scene'+s.zone+'.webp)'
+$('hint').textContent=!openZone(s.zone)?'Здесь можно будет играть позже. Дней с наградой — '+total()+' из '+days[s.zone]+'.':s.zone===0?'Нажми на траву, и Лисёнок прибежит. Коснись домика или игрушки и посмотри, что случится!':'Нажми на карту, и Лисёнок прибежит. Коснись игрушки, чтобы поиграть!'
 let z=s.zone,un=openZone(z),g=s.goal
 $('wallet').textContent=balance()
 $('land').innerHTML='<nav><button aria-label="Назад" onclick="zone(-1)">‹</button><b>'+titles[z]+' · '+(z+1)+'/'+titles.length+'</b><button aria-label="Вперёд" onclick="zone(1)">›</button></nav>'+spots.map(([x,y],j)=>{
@@ -206,7 +225,7 @@ return id||editing?'<button aria-label="'+(names[id]&&id?names[id]:'Свобод
 $('edit').innerHTML=pic(15)+(editing?'Готово':'Переставить');$('edit').disabled=!un;$('light').disabled=!un
 menu()
 if(!un)$('fox').hidden=true;let left=missing(z).length
-$('story').innerHTML='<h2>'+(editing?'Расставь всё по-своему':!un?titles[z]+' · скоро':!left?'Поляна готова!':titles[z])+'</h2><p>'+(editing?(selected<0?'Выбери предмет.':'Теперь выбери место или другой предмет.') : !un?'Дней с наградой — '+total()+' из '+days[z]+'. Можно делать перерывы.':!left?(leftToBuy().length?'Загляни на соседнюю поляну стрелкой сверху.':'Мы построили целый мир! Нажми на Лисёнка, чтобы устроить праздник.') :stories[z])+'</p>'+(g?'<button class="goal" onclick="detail('+g+')">'+pic(g)+'<span>'+names[g]+' · '+(s.stars>=price[g]?'Купить за '+price[g]+' ★':s.stars+' / '+price[g]+' ★')+'<progress max="'+price[g]+'" value="'+s.stars+'"></progress></span>›</button>':'')+(volatile?'<p>Браузер не сохраняет мир. Скачайте копию перед выходом.</p>':'')
+$('story').innerHTML='<h2>'+(editing?'Расставь всё по-своему':!un?titles[z]+' · скоро':!left?'Поляна готова!':titles[z])+'</h2><p>'+(editing?(selected<0?'Выбери предмет.':'Теперь выбери место или другой предмет.') : g?goalText(g):!left?'Ура! Всё собрано!':stories[z])+'</p>'+(g?'<button class="goal" onclick="detail('+g+')">'+pic(g)+'<span>'+(s.stars>=price[g]?'Смотреть · '+price[g]+' ★':s.stars+' / '+price[g]+' ★')+'<progress max="'+price[g]+'" value="'+s.stars+'"></progress></span>›</button>':'')+(volatile?'<p>Браузер не сохраняет мир. Скачайте копию перед выходом.</p>':'')
 }
 function zone(d){s.zone=(s.zone+d+titles.length)%titles.length;editing=false;selected=-1;save();draw()}
 function walk(e){if(e.target!==$('land')||editing||!openZone(s.zone))return
@@ -261,10 +280,10 @@ const line=(fn,id,t,sub)=>'<button class="line" onclick="'+fn+'">'+badge(fn,id)+
 function menu(){
 $('who').innerHTML='<button onclick="profiles()">'+pic(s.avatar)+'<span>'+esc(s.name)+' и '+esc(s.fox)+'</span><small>Профили ›</small></button>'
 const tile=(fn,title,caption,score,position,card,rim,ink)=>'<button class="tileGame" style="--pos:'+position+';--card:'+card+';--rim:'+rim+';--title:'+ink+'" onclick="'+fn+'"><span class="artwork"></span>'+(score?'<span class="score">'+score+'</span>':'')+'<b>'+title+'<small>'+caption+'</small></b></button>'
-$('menu').innerHTML=tile('daily()','Задания дня','Четыре игры и подарок',sum(record())+'/25 ★','0% 12%','#c7f5ff','#61c5e1','#164c84')+
-tile('mapFox()','Приключения',chapters[Math.min(5,Math.floor(s.best.length/10))],s.best.length+'/60','100% 10%','#ffe2be','#f5a657','#873519')+
-tile('training()','Тренировка','Свои правила · без звёзд','','0% 87%','#e9dfff','#b298e5','#512d95')+
-tile('mathMenu()','Лесной счёт','Считаем до 10',bonus()+'/5 ★','100% 87%','#d4f9bd','#82ce84','#195d42')+
+$('menu').innerHTML=tile('daily()','Задания дня','Четыре игры и подарок',sum(record())+'/25 ★','0% 0%','#c7f5ff','#61c5e1','#164c84')+
+tile('mapFox()','Приключения',chapters[Math.min(5,Math.floor(s.best.length/10))],s.best.length+'/60','100% 0%','#ffe2be','#f5a657','#873519')+
+tile('training()','Тренировка','Свои правила · без звёзд','','0% 100%','#e9dfff','#b298e5','#512d95')+
+tile('mathMenu()','Лесной счёт','Считаем до 10',bonus()+'/5 ★','100% 100%','#d4f9bd','#82ce84','#195d42')+
 '<div class="row"><button onclick="medals()">'+pic(73)+'Медали</button><button onclick="shop(11)">'+pic(61)+'Гардероб</button></div>'
 $('more').innerHTML='<button onclick="guide()">'+pic(3)+'Как играть</button><button onclick="house()">'+pic(2)+'Добрые дела</button>'
 document.querySelector('.actions .green').innerHTML=pic(56)+'Лавка'
@@ -283,7 +302,7 @@ s.stars-=price[id];if(s.goal===id)s.goal=missing(s.zone).filter(i=>price[i])[0]|
 box.close();zone(0);play(0,$('fox'));say('Ура! '+names[id]+' теперь у нас!')}
 const icons=[4,16,1,9],sizes=[10,10,6,6],units=['букв','слогов','слов','пар'],orders=['0003030011','1101310113','2123021212','3123210232','1023123201','2130123120']
 function training(){popup('Тренировка','<p>Настройте игру вместе. Здесь можно пробовать сколько угодно раз без звёзд.</p>'+labels.map((n,i)=>line('launch('+i+')',icons[i],n,['Назови букву вслух','Прочитай слог и найди картинку','Выбери два слога по порядку','Открывай по две карточки'][i])).join(''))}
-function daily(){let r=record();popup('Сегодня · '+sum(r)+' / 25 ★','<p>Я мечтаю о новой игрушке! Поможешь заработать звёзды?</p>'+labels.map((n,i)=>line("launch("+i+",1)",icons[i],n+' · '+r[i]+'/'+pay[i]+' ★',sizes[i]+' '+units[i]+(i<2?' · со взрослым':''))).join('')+'<p>'+(r[4]?'✓ Подарок получен':'Получи хотя бы по звезде в каждой игре')+' · +3 ★</p><small>За улучшение добавим разницу. Подсказки тоже помогают зарабатывать звёзды.</small>')}
+function daily(){let r=record();popup('Сегодня · '+sum(r)+' / 25 ★','<p>Я мечтаю о новой игрушке! Поможешь заработать звёзды?</p>'+labels.map((n,i)=>line("launch("+i+",1)",icons[i],n+' · '+r[i]+'/'+pay[i]+' ★',sizes[i]+' '+units[i]+(i<3?' · со взрослым':''))).join('')+'<p>'+(r[4]?'✓ Подарок получен':'Получи хотя бы по звезде в каждой игре')+' · +3 ★</p><small>За улучшение добавим разницу. Подсказки тоже помогают зарабатывать звёзды.</small>')}
 function level(l){let z=Math.floor((l-1)/10),i=+orders[z][(l-1)%10],size=i===3?[3,6,6,9,12,15][z]:i===2?4+z:z===0?Math.min(10,4+l):10;return {z,i,size}}
 function mapFox(z=Math.min(5,Math.floor(s.best.length/10))){
 let n=Math.min(10,Math.max(0,s.best.length-10*z))
