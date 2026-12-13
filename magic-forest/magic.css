@@ -1,0 +1,93 @@
+.art{background-size:contain;background-position:center}
+.sample,.card{background:radial-gradient(ellipse at 50% 30%,#fffef3 25%,#e0f6df);border-radius:18px}
+.card{box-shadow:0 5px #93bfa1,0 10px 16px #2c403224}
+.card:hover{transform:translateY(-3px)}
+#play .card i,.plant{filter:drop-shadow(0 6px 3px #52351030)}
+#play .card{animation:pop .3s ease-out}
+#play .card:nth-child(2){animation-duration:.42s}
+#play .card:nth-child(3){animation-duration:.56s}
+#play .sample{background:#ffefb9}
+#world{transition:filter 1s,transform .28s}
+#world.night{filter:brightness(.72) hue-rotate(43deg) saturate(.9)}
+#pawn{width:clamp(72px,17vmin,180px);cursor:pointer;pointer-events:auto;animation:none}
+#pawn:has(.fox){aspect-ratio:124/148}
+.fox{position:relative;display:block;overflow:visible}
+.fox g{transform-box:fill-box;transform-origin:50% 10%}
+.fox .head{transform-origin:50% 90%;animation:look 4s infinite}
+.fox .tail{transform-origin:90% 85%;animation:wag 1.4s infinite alternate}
+.fox .eyes{transform-origin:center;animation:blink 4s infinite}
+.fox .arm.right{animation:wave 5s infinite}
+.walking .fox .leg,.walking .fox .arm{animation:step .48s ease-in-out infinite}
+.walking .fox .leg.left,.walking .fox .arm.right{animation-delay:-.24s}
+.walking .fox{animation:jump .24s infinite}
+#pawn>i{animation:bob 1.8s infinite}
+.walking>i{animation:jump .32s infinite!important}
+@keyframes look{0%,30%,100%{transform:rotate(0)}40%,54%{transform:rotate(-9deg) translateX(-3px)}72%,85%{transform:rotate(7deg) translateX(3px)}}
+@keyframes blink{0%,52%,57%,100%{transform:scaleY(1)}55%{transform:scaleY(.04)}}
+@keyframes wag{to{transform:rotate(-28deg)}}
+@keyframes wave{30%,80%{transform:none}40%,60%{transform:rotate(-115deg)}50%,70%{transform:rotate(-72deg)}}
+@keyframes step{0%,100%{transform:rotate(39deg)}50%{transform:rotate(-39deg)}}
+@keyframes jump{50%{transform:translateY(-7px)}}
+.plant{position:absolute;translate:-50% -50%;transform-origin:bottom;animation:sway 4s infinite alternate ease-in-out;pointer-events:none}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+.light,.rays,.fly{pointer-events:none;position:absolute}
+.light{width:6px;height:6px;background:#fff9ae;border-radius:100%;box-shadow:0 0 10px 5px #fff079;animation:drift 5s infinite}
+@keyframes drift{0%,100%{opacity:0}50%{opacity:1;transform:translate(28px,-53px)}}
+.rays{inset:0;background:linear-gradient(125deg,transparent 45%,#fffada44 50%,transparent 53%,#fffbcc33 57%,transparent 65%);animation:sway 7s alternate infinite}
+.fly{top:48%;left:67%;font-size:4vmin;animation:flight 9s infinite}
+@keyframes flight{30%{transform:translate(-15vw,-8vh) rotate(-30deg)}65%{transform:translate(-6vw,5vh) rotate(25deg)}}
+.node{z-index:1;background:radial-gradient(#fff6bc,#f4a949);box-shadow:0 7px #b96c26,0 13px 10px #4c271670}
+.node i{transform:translateY(-12%) scale(1.13);filter:drop-shadow(0 5px 3px #67322044)}
+.node b{z-index:1}
+.secret{color:white;text-shadow:0 1px 3px black}
+header,footer{z-index:4}
+header .row button{min-width:42px}
+dialog{overflow-x:hidden}
+dialog .sample:has(.fox){height:150px}
+@media(orientation:portrait){
+#world{background-size:135% 100%}
+#pawn{width:19vw}
+.node{width:20vw}
+.secret{width:11vw}
+header{flex-wrap:wrap;justify-content:center}
+h1{width:100%;order:-1}
+}
+@media(max-height:540px){
+main{min-height:300px}
+header{top:1%;gap:3px;flex-wrap:nowrap}
+header .row{flex-wrap:nowrap}
+h1{width:auto;font-size:20px}
+button,.pill{padding:6px 9px}
+#pawn{width:19vh}
+.node{width:16vh}
+.node span{font-size:12px;padding:3px 6px}
+.node b{width:24px;line-height:19px;font-size:13px}
+footer{bottom:2%}
+dialog .grid{margin:8px auto}
+#play .sample{width:17vh}
+#play .card{padding:1%}
+}
+@media(max-width:385px){header .row button,header .pill{padding:6px 7px;min-width:35px}footer{gap:4px}footer button{padding:9px 5px;font-size:13px}}
+.preview{width:min(100%,48vh);margin:auto}
+.preview .grid{gap:4px}
+.preview i{filter:drop-shadow(0 3px 2px #4e322321)}
+#play .grid{gap:clamp(6px,1vw,15px)}
+#play .card{padding:2%}
+#play .card i{max-width:29vh}
+@media(orientation:portrait){
+#play .grid{grid-template-columns:repeat(2,1fr)}
+#play .card:last-child{grid-column:span 2;width:49%;justify-self:center}
+#play .card i{max-width:19dvh}
+#play .sample{width:min(24vw,13dvh)}
+#box:has(#task){max-height:96dvh}
+#box:has(#task) h3{margin:4px auto}
+#play:has(.sample) .grid{display:flex}
+#play:has(.sample) .card{width:33%}
+}
+@media(max-height:540px){
+#play .card i{max-width:22dvh}
+.preview .grid{margin:2px;gap:2px}
+.preview{width:42vh}
+#box:has(.preview) p{margin:5px auto}
+#box:has(.preview) button{padding:5px 8px}
+}
