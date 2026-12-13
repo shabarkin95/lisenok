@@ -30,6 +30,27 @@ button[aria-pressed=true]{background:#5e49c5;color:#fff;box-shadow:0 3px #433490
 .bar div{background:linear-gradient(90deg,#ff842b,#ffcd1b)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}input,select,textarea{font-size: max(16px,1rem)!important}
 @media(min-width:600px){body{display:flex;flex-direction:column;min-height:100dvh}body>main{width:100%;flex:none;margin-block:auto}}
+
+@media(orientation:landscape) and (max-height:660px){
+main.fitted{display:grid;max-width:970px;grid-template-columns:32% 66%;gap:6px 2%;align-items:center}
+.fitted>.row,.fitted>article:last-child{grid-column:1/-1}
+.fitted>.bar{display:none}
+.fitted>article:first-of-type{grid-area:2/1/4/2}
+.fitted>article,.fitted>p,.fitted>.go{margin:0;padding:4px;font-size:15px}
+.fitted .pair{margin:0;font-size:min(11vw,21vh)}
+.fitted .pics{grid-column:2}
+.fitted .pics i{max-width:45vh;margin:auto}
+.fitted .grades{margin:0}
+.fitted .grades button{padding:6px;font-size:15px}
+.fitted .pics b{font-size:12px}
+.fitted>article:last-child strong{font-size:13px}
+}
+@media(max-height:800px){.fitted article,.fitted p,.fitted .pair{margin-block:5px}.fitted article{padding:7px}.fitted .grades{margin-top:5px}}
+
+body.inRound{display:block;position:fixed;inset:0;min-height:0;overflow:hidden}
+body main.fitted{position:absolute;top:50%;left:50%;width:100%;margin:0;padding:6px 10px 10px;transform:translate(-50%,-50%) scale(var(--fit,1));transform-origin:center}
+.fitted .bar{margin:5px 0;height:5px}
+@media(max-height:540px){.fitted .row button{padding:5px 9px;font-size:14px}.fitted .row{font-size:15px}}
 </style><main></main><script>
 const app=document.querySelector('main'),v='АЕЁИОУЫЭЮЯ',c='БВГДЖЗЙКЛМНПРСТФХЦЧШЩ'
 const words=`забор жираф зонт зубная_щётка зебра шапка
@@ -215,4 +236,24 @@ home()
  n=task.size;hide=!task.easy;start(parent.selectFox(unique(pairs).filter(x=>x.length===2&&possible.includes(x))))
  }
 }
+
+;(()=>{
+const m=document.querySelector('main')
+function adjust(){
+ const playing=!!m.querySelector('.play:not([hidden]),.pair')
+ document.body.classList.toggle('inRound',playing)
+ m.classList.toggle('fitted',playing)
+ if(!playing)return
+ const factor=Math.min(1,document.documentElement.clientHeight/Math.max(1,m.offsetHeight),document.documentElement.clientWidth/Math.max(1,m.offsetWidth))
+ m.style.setProperty('--fit',factor)
+ 
+}
+new MutationObserver(adjust).observe(m,{childList:true,attributes:true,attributeFilter:['hidden'],subtree:true})
+if(window.ResizeObserver)new ResizeObserver(adjust).observe(m)
+window.addEventListener('resize',adjust)
+window.addEventListener('orientationchange',()=>requestAnimationFrame(adjust))
+window.visualViewport?.addEventListener('resize',adjust)
+document.fonts?.ready.then(adjust)
+adjust()
+})()
 </script></html>

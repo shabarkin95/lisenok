@@ -32,6 +32,27 @@ button[aria-pressed=true]{background:#5e49c5;color:#fff;box-shadow:0 3px #433490
 .bar div{background:linear-gradient(90deg,#ff842b,#ffcd1b)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}input,select,textarea{font-size: max(16px,1rem)!important}
 @media(min-width:600px){body{display:flex;flex-direction:column;min-height:100dvh}body>main{width:100%;flex:none;margin-block:auto}}
+
+@media(orientation:landscape) and (max-height:640px){
+main.fitted{max-width:950px}
+.play:not([hidden]){display:grid;grid-template-columns:58% 40%;gap:5px 2%;align-items:center}
+.play>.row:first-child{grid-column:1/-1}
+.play .bar{display:none}
+.play .stage{grid-area:2/1/6/2;margin:0;gap:7px 2%}
+.play .art{width:min(100%,72vh);justify-self:center}
+.play .chip,.play .slot{height:min(22vh,80px);font-size:min(7vh,32px)}
+.play h2,.play .hint,.play .rack,.play .foot{grid-column:2;margin:0;width:100%}
+.play .slot{width:35%}
+.play h2{font-size:clamp(16px,6vh,24px)}
+.play .hint{font-size:16px}
+.play .foot button{font-size:14px;padding:8px 4px;flex:1;margin:0}
+.play .won{font-size:min(12vh,54px);padding:4px}
+}
+
+body.inRound{display:block;position:fixed;inset:0;min-height:0;overflow:hidden}
+body main.fitted{position:absolute;top:50%;left:50%;width:100%;margin:0;padding:6px 10px 10px;transform:translate(-50%,-50%) scale(var(--fit,1));transform-origin:center}
+.fitted .bar{margin:5px 0;height:5px}
+@media(max-height:540px){.fitted .row button{padding:5px 9px;font-size:14px}.fitted .row{font-size:15px}}
 </style><main></main><script>
 const app=document.querySelector('main'),v='АЕЁИОУЫЭЮЯ',c='БВГДЖЗЙКЛМНПРСТФХЦЧШЩ'
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -92,10 +113,11 @@ const q=s=>document.querySelector(s),chips=()=>[...document.querySelectorAll('.c
 function paint(){chips().forEach((el,i)=>{el.innerHTML=[...tiles[i]].map(x=>`<span class="${v.includes(x)?'v':'c'}">${x}</span>`).join('-');el.className="chip";el.style.fontSize=tiles[i].length>2?"clamp(15px,4.55vw,28px)":"";el.disabled=false})}
 function move(i,j){
 let el=chips()[i],a=el.getBoundingClientRect(),b=document.querySelectorAll('.slot')[j].getBoundingClientRect()
-el.style.transform=`translate(${b.left-a.left}px,${b.top-a.top}px)`
+let scale=Number(app.style.getPropertyValue('--fit'))||1
+el.style.transform=`translate(${(b.left-a.left)/scale}px,${(b.top-a.top)/scale}px)`
 }
 function undo(){if(busy||won||!chosen.length)return
-let el=chips()[chosen.pop()];el.style.transform='';el.className="chip";el.style.fontSize=tiles[i].length>2?"clamp(15px,4.55vw,28px)":"";el.disabled=false;q('.hint').textContent='Нажми на первый слог'}
+let i=chosen.pop(),el=chips()[i];el.style.transform='';el.className="chip";el.style.fontSize=tiles[i].length>2?"clamp(15px,4.55vw,28px)":"";el.disabled=false;q('.hint').textContent='Нажми на первый слог'}
 const delay=t=>new Promise(r=>setTimeout(r,t))
 async function choose(i){
 if(busy||won||chosen.includes(i))return
@@ -128,7 +150,7 @@ ${review.length?'<button class="go" id="retry">Повторить трудные
 <button class="go" onclick="home()">К настройкам</button>`
 if(q('#resume'))q('#resume').onclick=()=>{q('#results').remove();q('.play').hidden=false}
 if(q('#retry'))q('#retry').onclick=()=>start(review,review.length)}
-window.addEventListener('resize',()=>{if(q('.play')&&!q('.play').hidden&&!busy&&!won&&chosen.length)undo()})
+
 home()
 
 
@@ -154,4 +176,25 @@ home()
  start(parent.selectFox(bank.filter(w=>w.length===4)),task.size)
  }
 }
+
+;(()=>{
+const m=document.querySelector('main')
+function adjust(){
+ const playing=!!m.querySelector('.play:not([hidden]),.pair')
+ document.body.classList.toggle('inRound',playing)
+ m.classList.toggle('fitted',playing)
+ if(!playing)return
+ const factor=Math.min(1,document.documentElement.clientHeight/Math.max(1,m.offsetHeight),document.documentElement.clientWidth/Math.max(1,m.offsetWidth))
+ m.style.setProperty('--fit',factor)
+ if(!won)chosen.forEach((i,j)=>{let el=chips()[i];if(!el?.style.transform||!document.querySelectorAll('.slot')[j])return
+ el.style.transition='none';el.style.transform='';move(i,j);void el.offsetWidth;el.style.transition=''})
+}
+new MutationObserver(adjust).observe(m,{childList:true,attributes:true,attributeFilter:['hidden'],subtree:true})
+if(window.ResizeObserver)new ResizeObserver(adjust).observe(m)
+window.addEventListener('resize',adjust)
+window.addEventListener('orientationchange',()=>requestAnimationFrame(adjust))
+window.visualViewport?.addEventListener('resize',adjust)
+document.fonts?.ready.then(adjust)
+adjust()
+})()
 </script></html>

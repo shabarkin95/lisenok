@@ -53,6 +53,14 @@ button[aria-pressed=true]{background:#5e49c5;color:#fff;box-shadow:0 3px #433490
 .bar div{background:linear-gradient(90deg,#ff842b,#ffcd1b)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}input,select,textarea{font-size: max(16px,1rem)!important}
 @media(min-width:600px){body{display:flex;flex-direction:column;min-height:100dvh}body>main{width:100%;flex:none;margin-block:auto}}
+
+.play{display:flow-root}
+@media(max-height:540px){.play h2{margin:4px 0 7px;font-size:18px}.play .actions{gap:8px}.play .actions button{min-height:36px;font-size:16px;padding:6px;margin:0}.play .card{margin-bottom:5px}.play .card div{margin-top:0;font-size:18px}}
+
+body.inRound{display:block;position:fixed;inset:0;min-height:0;overflow:hidden}
+body main.fitted{position:absolute;top:50%;left:50%;width:100%;margin:0;padding:6px 10px 10px;transform:translate(-50%,-50%) scale(var(--fit,1));transform-origin:center}
+.fitted .bar{margin:5px 0;height:5px}
+@media(max-height:540px){.fitted .row button{padding:5px 9px;font-size:14px}.fitted .row{font-size:15px}}
 </style>
 <main id="app"></main><dialog id="pop"></dialog>
 <script>
@@ -139,4 +147,24 @@ home()
  start(parent.selectFox(letters));left=deck.length;board()
  }
 }
+
+;(()=>{
+const m=document.querySelector('main')
+function adjust(){
+ const playing=!!m.querySelector('.play:not([hidden]),.pair')
+ document.body.classList.toggle('inRound',playing)
+ m.classList.toggle('fitted',playing)
+ if(!playing)return
+ const factor=Math.min(1,document.documentElement.clientHeight/Math.max(1,m.offsetHeight),document.documentElement.clientWidth/Math.max(1,m.offsetWidth))
+ m.style.setProperty('--fit',factor)
+ 
+}
+new MutationObserver(adjust).observe(m,{childList:true,attributes:true,attributeFilter:['hidden'],subtree:true})
+if(window.ResizeObserver)new ResizeObserver(adjust).observe(m)
+window.addEventListener('resize',adjust)
+window.addEventListener('orientationchange',()=>requestAnimationFrame(adjust))
+window.visualViewport?.addEventListener('resize',adjust)
+document.fonts?.ready.then(adjust)
+adjust()
+})()
 </script></html>
