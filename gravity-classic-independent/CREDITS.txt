@@ -1,0 +1,2 @@
+Gravity Defied — Trial Racing: Codebrew Software (2004–2005).
+Track geometry extracted from levels.mrg of the Wheelie! web port, https://github.com/MihailPreis/Wheelie at a11ab72e4e83fcd97031145a4bcb4a8985af9e24. Android port credited to Gregory Klyushnikov and Evgeny Zinoviev. Original assets and trademark remain the property of their respective owners; user represents that permission to reproduce the game has been granted. Independent new physics, rendering and interface implementation, distributed with its source under GPL-2.0-only. Not an official release.
