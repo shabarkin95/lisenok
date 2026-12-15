@@ -1,0 +1,8 @@
+Gravity Defied — Trial Racing: Codebrew Software (2004–2005).
+Android port: Gregory Klyushnikov and Evgeny Zinoviev.
+Wheelie! web port: Mihail Preis and contributors.
+Upstream: https://github.com/MihailPreis/Wheelie
+Source revision: a11ab72e4e83fcd97031145a4bcb4a8985af9e24
+License: GPL-2.0-only; corresponding source is in source.zip.
+This is a redistribution of the unofficial web port, not an official release.
+Original game assets and trademarks retain their respective ownership.
