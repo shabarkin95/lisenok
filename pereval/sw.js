@@ -1,35 +1,32 @@
-// Keep cache entries and navigation handling inside this game on GitHub Pages.
-const base = new URL('./', self.location.href)
-const entry = new URL('index.html', base).href
-const prefix = 'pereval:' + base.pathname + ':'
-const cacheName = prefix + '1275b0c0d6cd'
+// PWA cache scoped to /pereval/ only; never changes game save storage.
+const base = new URL('./', self.location.href);
+const entry = new URL('index.html', base).href;
+const prefix = 'pereval:' + base.pathname + ':';
+const cacheName = prefix + 'pwa-v1-f1562e6';
+const assets = ['index.html','pwa.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(p=>new URL(p,base).href);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName)
-    .then(cache => cache.add(new Request(entry, {cache:'reload'})))
-    .then(() => self.skipWaiting()))
-})
+    .then(cache=>cache.addAll(assets.map(url=>new Request(url,{cache:'reload'}))))
+    .then(()=>self.skipWaiting()));
+});
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(key => key.startsWith(prefix) && key !== cacheName)
-      .map(key => caches.delete(key))))
-    .then(() => self.clients.claim()))
-})
+    .then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==cacheName).map(k=>caches.delete(k))))
+    .then(()=>self.clients.claim()));
+});
 self.addEventListener('fetch', event => {
-  const request = event.request
-  if (request.method !== 'GET') return
-  const url = new URL(request.url)
-  url.search = ''
-  if (url.href !== base.href && url.href !== entry) return
-  event.respondWith((async () => {
-    const cache = await caches.open(cacheName)
+  if(event.request.method!=='GET')return;
+  const url=new URL(event.request.url);url.search='';url.hash='';
+  const nav=url.href===base.href||url.href===entry;
+  if(!nav&&!assets.includes(url.href))return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(cacheName);
+    const key=nav?entry:url.href;
     try {
-      const response = await fetch(request)
-      if (response.ok || response.status < 500) return response
-      return (await cache.match(entry)) || response
-    } catch (error) {
-      const saved = await cache.match(entry)
-      if (saved) return saved
-      throw error
-    }
-  })())
-})
+      const response=await fetch(event.request);
+      if(response.ok){await cache.put(key,response.clone());return response;}
+      if(response.status<500)return response;
+      return (await cache.match(key))||response;
+    }catch(error){const saved=await cache.match(key);if(saved)return saved;throw error;}
+  })());
+});

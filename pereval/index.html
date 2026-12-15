@@ -1,4 +1,12 @@
 <!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>За перевалом • Мототриал</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#102633">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="За перевалом">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<script defer src="./pwa.js"></script>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;overscroll-behavior:none;overflow:hidden;background:#102633;font:16px system-ui;color:#fff;user-select:none;-webkit-user-select:none}
 body>canvas,main,header,footer{position:fixed;inset:0}
@@ -418,7 +426,7 @@ function home(){
  '<div class=now>Глава '+(page+1)+' · '+book[page][0]+'　'+(locked?'Босс закрыт':(n%10+1)+'/10')+'</div>'+
  btn(icon('ride')+(locked?'Добрать медали':completed(199)?'Финальная гонка':s.open?'Продолжить':'Начать карьеру'),locked?'levels()':'brief(s.open)',true)+
  '<div class=grid>'+btn(icon('trail')+'Главы','chapters()')+btn(icon('tools')+'Гараж','shop()')+btn(icon('skill')+'Навыки'+(points()?' +'+points():''),'shop(true)')+btn(icon('market')+'Магазин','store()')+'</div>'+
- '<div class=grid>'+btn(icon('user')+'Игроки','users()')+btn(icon('save')+'Данные','dataMenu()')+'</div>'+btn(icon('sound')+'Настройки звука','soundMenu()')+'</div>','home')
+ '<div class=grid>'+btn(icon('user')+'Игроки','users()')+btn(icon('save')+'Данные','dataMenu()')+'</div>'+btn(icon('sound')+'Настройки звука','soundMenu()')+'<div class=grid>'+btn('Установить игру','perevalInstall()')+btn('Полный экран','perevalFullscreen()')+'</div></div>','home')
  preview('#hero',s.bike,s.paint[s.bike]||0,true)
 }
 function back(){return btn('В меню','home()')}
