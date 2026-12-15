@@ -1,0 +1,9 @@
+Gravity Defied — Trial Racing: Codebrew Software (2004–2005).
+Original JAR source: https://gdtr.net/handbook/tools/ (GDTR.jar).
+The original JAR is unchanged. The requester stated author permission.
+FreeJ2ME-Web: zb3 and contributors, GPLv3, source https://github.com/zb3/freej2me-web
+Pinned revision e92638549065c0a74915bad5f4d6499751fedcd9.
+Modified web frontend: mobile sizing, multitouch release, framebuffer update counter.
+Complete corresponding emulator source: emulator-source.zip.
+CheerpJ runtime: Leaning Technologies, externally loaded under its own terms.
+Not an official release of Gravity Defied.
