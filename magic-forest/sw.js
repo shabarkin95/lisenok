@@ -1,5 +1,5 @@
 const version='discovery-2026-3'
-self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','collection.js','atlas.js?v=3.0','atlas.css?v=3.0','fox.css','fox.js','nunito.ttf','murals/0.webp','app192.png','app512.png','atlas.webmanifest'])).then(()=>self.skipWaiting())))
+self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','collection.js','atlas.js?v=3.0','atlas.css?v=3.0','fox.css','fox.js','nunito.ttf','murals/0.webp','fox-180.png','fox-192.png','fox-512.png','fox-maskable-512.png','atlas.webmanifest'])).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.delete('discovery-2026-2')])))
 self.addEventListener('fetch',e=>{
  const r=e.request

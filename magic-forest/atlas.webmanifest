@@ -1,1 +1,30 @@
-{"name":"Мир открытий — Волшебный лес","short_name":"Мир открытий","lang":"ru","start_url":"./","scope":"./","background_color":"#163e37","theme_color":"#163e37","display":"standalone","icons":[{"src":"app192.png","sizes":"192x192","type":"image/png"},{"src":"app512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "Мир открытий — Волшебный лес",
+  "short_name": "Мир открытий",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "background_color": "#163e37",
+  "theme_color": "#163e37",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "fox-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "fox-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "fox-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
