@@ -1,0 +1,51 @@
+name: Diagnose Gravity Defied browser startup
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/test-gravity-original.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test runner
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Capture actual startup error
+        run: |
+          python3 -m http.server 8765 > /tmp/gd-http.log 2>&1 &
+          cat > gd-smoke.cjs <<'JS'
+          const {chromium,webkit}=require('playwright');
+          (async()=>{
+            for(const [name,type] of [['chromium',chromium],['webkit',webkit]]){
+              const browser=await type.launch({headless:true});
+              const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+              page.on('console',m=>{console.log(name,m.type(),m.text().slice(0,6000))});
+              page.on('pageerror',e=>console.log(name,'PAGE ERROR',e.stack));
+              page.on('requestfailed',r=>console.log(name,'REQUEST FAILED',r.url(),r.failure()));
+              page.on('response',r=>{if(r.status()>=400)console.log(name,'HTTP',r.status(),r.url())});
+              await page.goto('http://127.0.0.1:8765/gravity-original-j2me/run.html?jar=GDTR.jar&mobile=1&fractionScale=1',{waitUntil:'domcontentloaded'});
+              for(let i=0;i<12;i++){
+                await page.waitForTimeout(5000);
+                console.log(name,'status',await page.locator('#metrics').textContent(),await page.locator('#loading').textContent());
+              }
+              await page.screenshot({path:name+'-gravity-start.png'});
+              await browser.close();
+            }
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node gd-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gravity-startup-screenshots
+          path: '*-gravity-start.png'
