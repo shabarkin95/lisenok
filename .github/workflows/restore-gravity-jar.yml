@@ -1,0 +1,29 @@
+name: Restore original game archive
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/restore-gravity-jar.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify exact original archive
+        run: |
+          set -eux
+          mkdir -p gravity-original-j2me/jar
+          curl --fail --location --retry 3 --max-time 60 https://gdtr.net/dl/original -o gravity-original-j2me/jar/GDTR.jar
+          sha256sum -c gravity-original-j2me/JAR-SHA256.txt
+          unzip -t gravity-original-j2me/jar/GDTR.jar
+      - name: Force add game ignored by upstream gitignore
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c gravity-original-archive
+          git add -f gravity-original-j2me/jar/GDTR.jar
+          git commit -m "Include verified original GDTR.jar in web deployment"
+          git push origin HEAD:refs/heads/gravity-original-archive
