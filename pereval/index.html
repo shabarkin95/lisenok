@@ -499,7 +499,7 @@ function resume(){
  run=true;wakeSound();prev=typeof performance==='undefined'?0:performance.now()
  m.hidden=true;document.activeElement?.blur();document.body.classList.add('racing');run=true;K={};dirty=true}
 function pause(){
- panel('Пауза','<div class=reward>'+prizePreview(n)+'</div><p><span class="keyHelp">Газ и тормоз — клавиши ↑ и ↓. Наклон — ← и →.</span><span class="touchHelp">Слева управляй наклоном, справа — газом и тормозом. Можно нажимать двумя пальцами.</span> Ремонт после падения занимает '+durationText(repairDelay())+' с.</p>'+btn('Продолжить','resume()',true)+btn('Со старта','brief()')+back(),'pause')
+ panel('Пауза','<div class=reward>'+prizePreview(n)+'</div><p><span class="keyHelp">Газ и тормоз — клавиши ↑ и ↓. Наклон — ← и →.</span><span class="touchHelp">Слева управляй наклоном, справа — газом и тормозом. Можно нажимать двумя пальцами.</span> На склонах и в прыжках гоночное время замедляется вместе с мотоциклом. Ремонт после падения занимает '+durationText(repairDelay())+' с.</p>'+btn('Продолжить','resume()',true)+btn('Со старта','brief()')+back(),'pause')
 }
 function onward(){
  if(n===199)return btn('К главам','chapters()',true)
@@ -758,12 +758,22 @@ function reset(i=n){
  spawn()
 }
 function spawn(){
- x=0;y=cam=ground(x)-32;v=w=a=o=air=tilt=spin=speed=acc=crouch=flex=0
+ motionRate=pace;x=0;y=cam=ground(x)-32;v=w=a=o=air=tilt=spin=speed=acc=crouch=flex=0
  tracksFX=[];wheels=[0,0];rpm=[0,0];suspension=[4,4]
  rear=front=true;cause='';K={};run=true
 }
 
 const pace=1.17,G=528,I=1330,dt=1/240
+// World time shared by both bikes, race clock and recorded poses.
+// One base is 60 units. In sustained flight 528 * 0.63² / 60 = 3.49 bases/s².
+let motionRate=1.17
+function motionTarget(){
+ const grade=abs(ground(x+38)-ground(x-38))/76
+ const slope=min(1,grade/.68)
+ const road=pace-.35*slope*(2-slope)
+ const free=min(1,air/.055)
+ return road+(.63-road)*free
+}
 function step(d){
  t+=d/pace
  for(let b of tracksFX){b.life-=d;b.x+=b.v*d;b.y+=b.w*d;b.w+=295*d}
@@ -1693,7 +1703,7 @@ function prizePreview(i){
  const repeat=completed(i)
  const extra=repeat?(s.best[i]?'Рекорд '+stamp(s.best[i])+' · +'+recordPrize(i)+' ◆ за улучшение':'Установи рекорд на этой трассе'):'Без падений +'+bonus(i)+' ◆'
  return '<div class=prizes>'+[3,2,1].map((rank,j)=>'<div>'+medal(rank)+'<b>≤ '+stamp(podium[i][j]/100)+'</b><strong>◆ '+prize(i,rank)+'</strong></div>').join('')+'</div>'+
- '<small class=prizeNote>'+(repeat?'Повтор · ':'')+extra+(starterPrize(i)?'<br>Первая победа над Мирой +140 ◆':'')+'<br>На трассе до <b class=stars>★ '+starCap(i)+'</b> · зачёт от бронзы</small>'
+ '<small class=prizeNote>'+(repeat?'Повтор · ':'')+extra+(starterPrize(i)?'<br>Первая победа над Мирой +140 ◆':'')+'<br>На трассе до <b class=stars>★ '+starCap(i)+'</b> · зачёт от бронзы<br>На склонах и в полёте время замедляется.</small>'
 }
 function timeUp(){
  cause='late';recording=null;wreck=null
@@ -2023,15 +2033,20 @@ function advance(delta){
   if(Math.ceil(countdown)!==before)beep(countdown===0)
  }
  if(countdown>0)return
- acc+=delta*pace
- while(run&&(acc>=dt||wreck&&acc>1e-9)){
+ // Accumulator is in real seconds. Change rate only at simulation boundaries.
+ acc+=delta
+ while(run&&acc>1e-10){
    if(wreck){
-     let used=min(acc/pace,dt,wreck.duration-wreck.age)
-     acc=max(0,acc-used*pace)
+     const used=min(acc,dt,wreck.duration-wreck.age)
+     acc-=used
      debris(used);samplePose()
    }else{
-     acc-=dt
+     const seconds=dt/motionRate
+     if(acc+1e-10<seconds)break
+     acc-=seconds
      step(dt);samplePose()
+     const target=motionTarget()
+     motionRate+=(target-motionRate)*(1-D.exp(-seconds/(target < motionRate ? .048 : .155)))
    }
    if(run&&ticks(t)>podium[n][2])timeUp()
  }
