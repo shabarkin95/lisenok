@@ -2,7 +2,7 @@
 const base = new URL('./', self.location.href);
 const entry = new URL('index.html', base).href;
 const prefix = 'pereval:' + base.pathname + ':';
-const cacheName = prefix + 'pwa-v7-climb';
+const cacheName = prefix + 'pwa-v8-duel';
 const assets = ['index.html','pwa.js','manifest.webmanifest','icon-180-v2.png','icon-192-v2.png','icon-512-v2.png','icon-maskable-512-v2.png'].map(p=>new URL(p,base).href);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName)
