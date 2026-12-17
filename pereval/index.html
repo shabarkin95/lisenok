@@ -110,7 +110,7 @@ article .stack button{overflow-wrap:anywhere}
 #signal.green{color:#a7ffcf}
 #signal.repair{top:50%;border:1px solid #ffffff50;box-shadow:0 6px 26px #0a162f45;background:#0c2333ef;border-radius:22px;padding:14px 22px}
 #signal.repair .lights{display:none}
-#signal.repair::before{content:'РЕМОНТ';font-size:14px;letter-spacing:2px;color:#ffbe50}
+#signal.repair::before{content:'Разбился';font-size:14px;letter-spacing:2px;color:#ffbe50}
 @media(max-height:500px){#signal{top:35%;gap:3px}#signal .lights{padding:5px}#signalText{font-size:32px}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
@@ -322,7 +322,8 @@ const riders=[
 ]
 const silhouettes=['Эндуро','Мини-кросс','Триал','Супермото','Северный турер','Скремблер','Ралли','Экспедиционный','Спринт','Горный рейд','Дакар']
 
-const $=q=>document.querySelector(q),c=$('canvas'),p=c.getContext('2d'),m=$('main'),D=Math,{sin,cos,abs,min,max,atan2,PI}=D
+const $=q=>document.querySelector(q),c=$('canvas'),scene=c.getContext('2d'),m=$('main'),D=Math,{sin,cos,abs,min,max,atan2,PI}=D
+let p=scene
 const glyph={
  lock:'M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10M12 14V17',
  sound:'M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q25 12 19 19',
@@ -424,7 +425,7 @@ const victories=()=>s.open+Number(completed(199)&&s.open===199)
 let s=db.players[db.active],page=0,chosen=0,skin=0
 function save(){try{localStorage.setItem(key,JSON.stringify(db));storageOK=true}catch{storageOK=false}}
 const points=()=>min(12,victories())-s.skills.reduce((a,b)=>a+b,0)
-const repairDelay=(rank=s.skills[2])=>2-.25*rank
+const retryDelay=(rank=s.skills[2])=>3-.5*rank
 const durationText=seconds=>String(+seconds.toFixed(2)).replace('.',',')
 const base=i=>70+chapter(i)*4+difficulty(i)*18+(boss(i)?145:0)
 const bonus=i=>D.round(base(i)*.12)
@@ -441,7 +442,7 @@ const kit=[
 const talents=[
  ['balance','Баланс','Гашение вращения в полёте',j=>'+'+D.round(j*.25/1.35*100)+'%'],
  ['boot','Мягкая посадка','Допустимая скорость удара',j=>'+'+D.round(j*18/445*100)+'%'],
- ['watch','Быстрый ремонт','Время восстановления после падения',j=>durationText(repairDelay(j))+' с']]
+ ['watch','Быстрый рестарт','Стартовый отсчёт после аварии',j=>durationText(retryDelay(j))+' с']]
 function panel(title,body,mode='menu'){
  screen=mode;run=false;releaseKeys();m.hidden=false;document.body.classList.remove('racing')
  $('article').className=mode
@@ -690,7 +691,7 @@ function resume(){
  run=true;wakeSound();prev=typeof performance==='undefined'?0:performance.now()
  m.hidden=true;document.activeElement?.blur();document.body.classList.add('racing');run=true;K={};dirty=true}
 function pause(){
- panel('Меню гонки','<div class=reward>'+prizePreview(n)+'</div><p><span class="keyHelp">Газ и тормоз — клавиши ↑ и ↓. Наклон — ← и →.</span><span class="touchHelp">Слева управляй наклоном, справа — газом и тормозом. Можно нажимать двумя пальцами.</span> Гоночное время идёт в темпе мотоцикла. На склонах и в полёте оно замедляется сильнее. Ремонт после падения занимает '+durationText(repairDelay())+' с.</p>'+btn('Продолжить','resume()',true)+btn('Со старта','brief()')+back(),'pause')
+ panel('Меню гонки','<div class=reward>'+prizePreview(n)+'</div><p><span class="keyHelp">Газ и тормоз — клавиши ↑ и ↓. Наклон — ← и →.</span><span class="touchHelp">Слева управляй наклоном, справа — газом и тормозом. Можно нажимать двумя пальцами.</span> Гоночное время идёт в темпе мотоцикла. На склонах и в полёте оно замедляется сильнее. После падения через 2 с все возвращаются на старт. Отсчёт перед повтором — '+durationText(retryDelay())+' с.</p>'+btn('Продолжить','resume()',true)+btn('Со старта','brief()')+back(),'pause')
 }
 function onward(){
  if(n===199)return btn('К главам','chapters()',true)
@@ -830,7 +831,7 @@ const book=[
 const stages=['Разведка','Горная почта','Обход','Встречный ветер','Переправа','Короткий путь','На грани','Последний груз','Испытание','Дуэль']
 function mission(i){
  let [place,rival,intro,outro,target,load]=book[chapter(i)]
- return [intro,'Забери '+load+' со склада. Перед спуском сбавь скорость.','На дороге обвал. Проведи разведку обходного пути.','Передай команде координаты. На волнах отпускай газ чуть раньше вершины.','Груз боится ударов. Выравнивай колёса по наклону земли.','Разведай короткую дорогу. Используй разгон со спуска для подъёма.','Отыщи верхнюю тропу. Над крутым склоном подай корпус вперёд.','Доставь '+load+' на место. Пункт на карте — '+target+'.','Сигнал почти пойман. Проверь связь по всей длине трассы.','Соперник — '+rival+'. Выиграй заезд, чтобы завершить главу. Пока идёт ремонт, соперник едет дальше.'][i%10]
+ return [intro,'Забери '+load+' со склада. Перед спуском сбавь скорость.','На дороге обвал. Проведи разведку обходного пути.','Передай команде координаты. На волнах отпускай газ чуть раньше вершины.','Груз боится ударов. Выравнивай колёса по наклону земли.','Разведай короткую дорогу. Используй разгон со спуска для подъёма.','Отыщи верхнюю тропу. Над крутым склоном подай корпус вперёд.','Доставь '+load+' на место. Пункт на карте — '+target+'.','Сигнал почти пойман. Проверь связь по всей длине трассы.','Соперник — '+rival+'. Выиграй заезд, чтобы завершить главу. Падение возвращает всех на старт.'][i%10]
 }
 
 const chapter=i=>Math.floor(i/10),boss=i=>i%10===9
@@ -1029,10 +1030,16 @@ function step(d){
  crouch=min(10,max(-4,crouch+d*flex))
  // The skid plate can slide along a ridge. Right a grounded overturned bike.
  if(y+9>ground(x)){y=ground(x)-9;w=min(w,0)}
- if(cos(a)<-.1&&y+48>=ground(x)){
-   a=atan2(ground(x+30)-ground(x-30),60)
-   y=min(y,ground(x)-36,ground(x+30)-30,ground(x-30)-30)
-   o=w=tilt=0;v*=.55;air=0;apex=y
+ // Test the helmet, shoulder, hip and knee against the actual track.
+ const rotC=cos(a),rotS=sin(a),body=tilt*11+crouch*.55
+ const shoulderY=-12+crouch-14*riders[s.rider][6]
+ function touches(px,py,r){
+  const u=x+px*rotC-py*rotS,h=y+px*rotS+py*rotC
+  return h+r>=ground(u)||h+r*.8>=ground(u-r*.6)||h+r*.8>=ground(u+r*.6)
+ }
+ if(touches(body+2,shoulderY-9,9)||touches(body-1,shoulderY,5)||
+    touches(-12+body*.5-crouch*.38,-12+crouch*.46,5)||touches(4+body*.35+crouch*.35,-1,4)){
+   return crash('Падение')
  }
  cam+=(y+min(80,max(-80,(ground(x+155)-ground(x))*.32))+w*.105-cam)*d*7
 
@@ -1267,39 +1274,18 @@ function bike(){
  paintRider()
 }
 
-// Only the rider needs full panel resolution. The background keeps its original pixel budget.
+// Native-density transparent canvas for all bikes. Keep scenery on its own budget.
 const riderLayer=$('#riderLayer'),riderCtx=riderLayer.getContext('2d')
-let hdScale=0,layerLeft=0,layerTop=0
-function fitRiderLayer(sceneDensity){
- const ratio=min(4,devicePixelRatio||1)
- hdScale=ratio>sceneDensity+.01?ratio:0
- riderLayer.hidden=!hdScale
- if(!hdScale){riderLayer.width=riderLayer.height=1;return}
- const width=Math.ceil(z*160*ratio),height=Math.ceil(z*368*ratio)
- layerLeft=D.round(W*.27*ratio-width/2)/ratio
- layerTop=D.round(H*.5*ratio-height/2)/ratio
- riderLayer.width=width;riderLayer.height=height
- Object.assign(riderLayer.style,{left:layerLeft+'px',top:layerTop+'px',width:width/ratio+'px',height:height/ratio+'px'})
+function fitRiderLayer(){
+ const ratio=min(4,max(2,devicePixelRatio||1),Math.sqrt(8400000/(W*H)))
+ riderLayer.width=D.round(W*ratio);riderLayer.height=D.round(H*ratio)
+ riderLayer.hidden=false
+ Object.assign(riderLayer.style,{left:'0',top:'0',width:W+'px',height:H+'px'})
 }
 function paintRider(){
- let pose=[tilt,crouch,...suspension,...wheels]
- if(hdScale){
-  const ctx=riderCtx,d=hdScale
-  ctx.setTransform(1,0,0,1,0,0)
-  ctx.clearRect(0,0,riderLayer.width,riderLayer.height)
-  let centerY=(H*.5-layerTop+(y-cam)*z)*d
-  if(centerY>=z*d*72&&centerY<=riderLayer.height-z*d*72){
-   ctx.setTransform(z*d,0,0,z*d,(W*.27-layerLeft)*d,centerY)
-   ctx.rotate(a);ctx.translate(0,17)
-   portrait(ctx,s.bike,s.paint[s.bike]||0,true,s.rider,pose,!!wreck?.hard)
-   return
-  }
- }
  p.translate(x,y);p.rotate(a);p.translate(0,17)
- model(s.bike,s.paint[s.bike]||0,pose,true,s.rider,!!wreck?.hard)
+ model(s.bike,s.paint[s.bike]||0,[tilt,crouch,...suspension,...wheels],true,s.rider,!!wreck?.hard)
 }
-
-// Motorcycles straddle the same distance axis, so an exact tie is still readable.
 function scenery(ch){
  let [,,,,,,sky,horizon]=book[ch],night=[8,16,18].includes(ch),type=ch%5
  let grad=p.createLinearGradient(0,0,0,H*.8)
@@ -1395,11 +1381,17 @@ function draw(){
  p.save();p.translate(W*.27,H*.5);p.scale(z,z);p.translate(-x,-cam)
  let L=x-W/z*.3,R=x+W/z*.77
  landscape(L,R)
+ p.restore()
+ p=riderCtx
+ p.save()
+ p.clearRect(0,0,riderLayer.width,riderLayer.height)
+ p.scale(riderLayer.width/W,riderLayer.height/H)
+ p.translate(W*.27,H*.5);p.scale(z,z);p.translate(-x,-cam)
 
  if(run)drawField()
  let mine=run&&shadow?drawShadow():null
  let other=run&&boss(n)&&trace?opponent():mine
- drawDust();if(wreck?.hard)fragments();bike();p.restore()
+ drawDust();if(wreck?.hard)fragments();bike();p.restore();p=scene
 
  if(!run)return
 
@@ -1572,8 +1564,9 @@ function beep(green){
 let wreck=null
 function crash(reason,hint){
  let hard=reason==='Жёсткая посадка'
+ recording=null;releaseKeys()
  v*=.48;w*=.42;o*=.4;crashes++;cause=reason
- wreck={age:0,at:t,pos:x,duration:repairDelay(),hard:false,breaks:hard,startStroke:[...suspension],startY:y,
+ wreck={age:0,at:t,pos:x,duration:2,hard:false,breaks:hard,startStroke:[...suspension],startY:y,
   parts:[-1,1].map((sign,j)=>({
  x:x+sign*30*cos(a)-(20-suspension[j])*sin(a),y:y+sign*30*sin(a)+(20-suspension[j])*cos(a),
  v:max(-85,min(55,v*.24))+sign*65,w:-68-j*32,spin:wheels[j]
@@ -1623,44 +1616,16 @@ function debris(d){
  cam+=(y-cam)*d*5
  if(b.age>=b.duration-1e-8)recover()
 }
-// Fit the chassis to the two contact patches without moving the crash position.
 function recover(){
- const hit=wreck
- // Require unobstructed wheel and chassis clearance, including the approach.
- driveLoad=0;apex=Infinity
- const retry=abs(hit.pos-repeatFall)<115
- repeatFall=hit.pos
- function stable(u){
-  const left=ground(u-52),slope=(ground(u+52)-left)/104
-  if(abs(slope)>.36)return false
-  for(let j=0;j<=104;j+=4)if(abs(ground(u-52+j)-left-slope*j)>4)return false
-  return true
- }
- x=hit.pos
- if(retry||!stable(x)){
-  x=max(0,x-(retry?145:60))
-  let fallback=x
-  while(x>0&&x>hit.pos-250&&!stable(x))x=max(0,x-5)
-  if(!stable(x))x=fallback
- }
-
- t=hit.at+hit.duration
- lostTime+=hit.duration
- const axleHeight=u=>axleAt(u)+3
- let lo=-1.24,hi=1.24,back,frontY
- for(let j=0;j<18;j++){
-  a=(lo+hi)*.5
-  let cx=x-20*sin(a),rx=30*cos(a)
-  back=axleHeight(cx-rx);frontY=axleHeight(cx+rx)
-  if(60*sin(a)<frontY-back)lo=a
-  else hi=a
- }
- y=min((back+frontY)*.5-20*cos(a),ground(x)-13)
- speed=K.b?0:38
- v=speed*cos(a);w=speed*sin(a)
- o=tilt=air=crouch=flex=0
- rear=front=true;suspension=[3,3];rpm=[speed/14,speed/14]
- tracksFX=[];cause='';wreck=null;dirty=true
+ wreck=null
+ releaseKeys()
+ spawn()
+ t=crashes=lostTime=acc=0
+ countdown=retryDelay()
+ field=s.rivals?plans[n].map(newRival):[]
+ beginRide()
+ beep(false)
+ dirty=true
 }
 function fragments(){
  for(let part of wreck.parts){
@@ -2138,7 +2103,7 @@ function advance(delta){
    if(wreck){
      const used=min(acc,dt,wreck.duration-wreck.age)
      acc-=used
-     debris(used);samplePose()
+     debris(used);if(!wreck)return
    }else{
      const seconds=dt/motionRate
      if(acc+1e-10<seconds)break
@@ -2147,7 +2112,7 @@ function advance(delta){
      const target=motionTarget()
      motionRate+=(target-motionRate)*(1-D.exp(-seconds/(target < motionRate ? .064 : .32)))
    }
-   if(run&&ticks(t)>podium[n][2])timeUp()
+   if(run&&!wreck&&ticks(t)>podium[n][2])timeUp()
  }
  if(!run)acc=0
 }
