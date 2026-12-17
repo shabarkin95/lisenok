@@ -1,9 +1,9 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>За перевалом • Мототриал</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Gravity EVO • Мототриал</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#102633">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="За перевалом">
+<meta name="apple-mobile-web-app-title" content="Gravity EVO">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180-v2.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192-v2.png">
 <script defer src="./pwa.js"></script>
@@ -306,6 +306,28 @@ body.racing button.on,body.racing button:active{box-shadow:inset 0 0 0 2px #c5ff
  footer small{font-size:clamp(12px,3.2vmin,15px)}
  header button{min-width:50px;min-height:50px;font-size:18px}
 }
+#signal.repair::after{content:var(--dest);display:block;font:800 12px system-ui;color:#72fbd8;text-transform:uppercase}
+article,article.home{background:linear-gradient(132deg,#18374aee,#0b1929 65%);border:1px solid #63869980;border-top:3px solid #46f2ca;border-radius:12px;box-shadow:0 16px 54px #00101e99;font-variant-numeric:tabular-nums}
+article.home{background:repeating-linear-gradient(115deg,#ffffff03 0 2px,transparent 2px 8px),radial-gradient(ellipse at 18% 52%,#165469,#0c1a2a 64%)}
+article button{border-radius:8px;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-weight:750;box-shadow:inset 0 1px #ffffff12,0 3px 5px #03162242}
+article button:not([class]):not([aria-pressed]),.stack button[class=""]{background:linear-gradient(112deg,#244559,#163044)}
+article button.hot{background:linear-gradient(115deg,#ffd664,#ff9638);border-color:#ffce62;box-shadow:inset 0 -3px #d76721,0 4px 16px #fa932424}
+article h1,.stack .hot{font-style:italic;font-weight:950;text-transform:uppercase}
+.title h1{white-space:nowrap;letter-spacing:-.06em;font-family:"Arial Black",system-ui,sans-serif}
+.title h1 em{color:#4ff5d0}
+.title small{font-size:clamp(9px,1.3vw,12px);letter-spacing:.1em}
+.title small:before,.stack .hot:after{content:"";display:inline-block;width:25px;height:12px;margin:0 7px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 9px)}
+.hero{background:radial-gradient(ellipse,#33ffc133,transparent 68%),linear-gradient(116deg,transparent 33%,#44e3bf19 33% 41%,transparent 41% 44%,#44e3bf14 44% 51%,transparent 51%)}
+.bank{border:1px solid #416878;background:#081826;border-radius:10px;padding:12px}
+.bank b{float:right;color:#ffd360}
+.bank small{display:block;margin:5px 0 10px}
+.bank section{margin:0}
+.bank button{flex:1;color:#ffcd62;padding:8px 2px}
+.home>.top+p{grid-column:1/-1;grid-row:4;font-size:.82rem}
+@media(orientation:landscape) and (max-height:430px) and (min-width:700px){
+ .home .stack button,.home .stack .grid button{min-height:38px;padding-block:6px}
+ .home .stack .hot{height:44px}
+}
 </style><canvas></canvas><canvas id="riderLayer" aria-hidden="true" hidden></canvas><header><div id=time><span id=speed></span><span id=clock></span></div><section><button aria-label="Со старта" onclick="brief();start()">↻</button><button aria-label="Меню гонки" onclick="pause()">☰</button></section></header>
 <footer><section><button id=l><span class=touch>↶</span><span class=pc>←</span><small>НАЗАД</small></button><button id=r><span class=touch>↷</span><span class=pc>→</span><small>ВПЕРЁД</small></button></section><span class=pc>R · Заново　 Esc · Пауза</span><section><button id=b><span class=touch>−</span><span class=pc>↓</span><small>ТОРМОЗ</small></button><button id=g class=hot><span class=touch>＋</span><span class=pc>↑</span><small>ГАЗ</small></button></section></footer>
 <aside id="signal" class="off"><div class="lights" aria-hidden="true"><i></i><i></i></div><div id="signalText" role="status"></div></aside><main><article></article></main>
@@ -409,6 +431,11 @@ function adapt(pl){
  }
  if(Number.isSafeInteger(pl.stars)&&pl.stars>0)pl.cash=min(1e9,pl.cash+3*pl.stars)
  delete pl.stars
+ if(pl.evoStars===undefined){
+   pl.skills=pl.skills.map(j=>2*j)
+   pl.evoStars=0
+ }
+ if(!Number.isInteger(pl.evoStars)||pl.evoStars<0||pl.evoStars>234)pl.evoStars=0
  delete pl.training
  pl.open=frontier(pl)
  return pl
@@ -424,8 +451,18 @@ const accessible=i=>Number.isInteger(i)&&i>=0&&i<200&&i<=s.open&&(!boss(i)||comp
 const victories=()=>s.open+Number(completed(199)&&s.open===199)
 let s=db.players[db.active],page=0,chosen=0,skin=0
 function save(){try{localStorage.setItem(key,JSON.stringify(db));storageOK=true}catch{storageOK=false}}
-const points=()=>min(12,victories())-s.skills.reduce((a,b)=>a+b,0)
-const retryDelay=(rank=s.skills[2])=>3-.5*rank
+const points=()=>s.evoStars
+const effect=j=>j<=8?j/2:4+(j-8)/4
+const invested=j=>j*(j+1)/2
+const available=()=>234-s.skills.reduce((sum,j)=>sum+invested(j),0)-points()
+function exchange(q){
+ if(![1,5,10].includes(q)||q>available()||s.cash<50*q)return
+ s.cash-=50*q;s.evoStars+=q;save();shop(true)
+}
+function bank(){
+ return '<div class=bank><strong>Обменник</strong><b>★ '+points()+'</b><small>1 звезда за 50 монет · Обмен необратим</small><section>'+[1,5,10].map(q=>btn('+'+q+' ★<br>'+q*50+' ◆','exchange('+q+')',false,s.cash<50*q||q>available())).join('')+'</section></div>'
+}
+const retryDelay=(rank=s.skills[2])=>3-.5*effect(rank)
 const durationText=seconds=>String(+seconds.toFixed(2)).replace('.',',')
 const base=i=>70+chapter(i)*4+difficulty(i)*18+(boss(i)?145:0)
 const bonus=i=>D.round(base(i)*.12)
@@ -440,8 +477,8 @@ const kit=[
  ['wheel','Покрышки','Сцепление на подъёме',j=>'+'+D.round(j*.038/(1+s.bike*.26*.038)*100)+'%'],
  ['steer','Управление','Отклик на наклон в прыжке',j=>'+'+D.round(j*6.5)+'%']]
 const talents=[
- ['balance','Баланс','Гашение вращения в полёте',j=>'+'+D.round(j*.25/1.35*100)+'%'],
- ['boot','Мягкая посадка','Допустимая скорость удара',j=>'+'+D.round(j*18/445*100)+'%'],
+ ['balance','Баланс','Гашение вращения в полёте',j=>'+'+D.round(effect(j)*.25/1.35*100)+'%'],
+ ['boot','Мягкая посадка','Допустимая скорость удара',j=>'+'+D.round(effect(j)*18/445*100)+'%'],
  ['watch','Быстрый рестарт','Стартовый отсчёт после аварии',j=>durationText(retryDelay(j))+' с']]
 function panel(title,body,mode='menu'){
  screen=mode;run=false;releaseKeys();m.hidden=false;document.body.classList.remove('racing')
@@ -470,10 +507,10 @@ function home(){
  wreck=null;
  const locked=!accessible(s.open)
  reset(locked?s.open-1:s.open);page=chapter(s.open);save()
- panel('','<div class=title><small>МОТОТРИАЛ　/　ЭСТАФЕТА</small><h1>ЗА ПЕРЕВАЛОМ</h1></div><div class=hero><canvas id=hero width=512 height=402></canvas></div><div class=stack>'+
+ panel('','<div class=title><small>МОТОТРИАЛ　/　ЭСТАФЕТА</small><h1>Gravity <em>EVO</em></h1></div><div class=hero><canvas id=hero width=512 height=402></canvas></div><div class=stack>'+
  '<div class=now>Глава '+(page+1)+' · '+book[page][0]+'　'+(locked?'Босс закрыт':(n%10+1)+'/10')+'</div>'+
  btn(icon('ride')+(locked?'Добрать медали':completed(199)?'Финальная гонка':s.open?'Продолжить':'Начать карьеру'),locked?'levels()':'brief(s.open)',true)+
- '<div class=grid>'+btn(icon('trail')+'Главы','chapters()')+btn(icon('tools')+'Гараж','shop()')+btn(icon('skill')+'Навыки'+(points()?' +'+points():''),'shop(true)')+btn(icon('market')+'Магазин','store()')+'</div>'+
+ '<div class=grid>'+btn(icon('trail')+'Главы','chapters()')+btn(icon('tools')+'Гараж','shop()')+btn(icon('skill')+'Навыки'+(points()?' ★'+points():''),'shop(true)')+btn(icon('market')+'Магазин','store()')+'</div>'+
  '<div class="grid modes">'+[['ghost','Призрак'],['rivals','Соперники']].map(([key,title])=>'<button aria-pressed="'+s[key]+'" onclick="switchRaceSetting(&quot;'+key+'&quot;)">'+title+' · '+(s[key]?'вкл':'выкл')+'</button>').join('')+'</div>'+
  '<div class=grid>'+btn(icon('user')+'Игроки','users()')+btn(icon('save')+'Данные','dataMenu()')+'</div>'+btn(icon('sound')+'Настройки звука','soundMenu()')+'<div class=grid>'+btn('Установить игру','perevalInstall()')+btn('Полный экран','perevalFullscreen()')+'</div></div>','home')
  preview('#hero',s.bike,s.paint[s.bike]||0,true)
@@ -531,14 +568,39 @@ function brief(i=n){
  page=chapter(i);reset(i);selectedOwner=db.active;shadow=null;trace=null;recording=null
  let [place,rival]=book[page],race=boss(n)
  panel((n%10+1)+' · '+(race?'Босс '+rival:stages[i%10]),'<div class=briefGrid><div><b>'+place+'　·　'+['Легко','Сложно','Экстрим'][difficulty(i)]+'　·　'+D.round(end/40)+' м</b>'+profile()+
- '<p>'+mission(i)+'</p><small class=advice>Рекомендуем '+bikes[rating(i)][0]+' · Тяга '+D.round(power(rating(i),i<6?0:2)/10)+'<br>Твой '+bikes[s.bike][0]+' · Тяга '+D.round(power(s.bike,s.parts[0])/10)+'</small></div><div><div class=reward>' +prizePreview(i)+'</div>'+
+ '<p>'+mission(i)+'</p><small>Два флага · По одному возврату на каждый</small><small class=advice>Рекомендуем '+bikes[rating(i)][0]+' · Тяга '+D.round(power(rating(i),i<6?0:2)/10)+'<br>Твой '+bikes[s.bike][0]+' · Тяга '+D.round(power(s.bike,s.parts[0])/10)+'</small></div><div><div class=reward>' +prizePreview(i)+'</div>'+
  (race?'<p>Обгони босса · <b>'+stamp(goal(n))+'</b></p>':'')+
  '<div id=toggle>'+ghostPanel()+'</div>'+btn('На старт','start()',true)+'<section>'+btn('Уровни','levels()')+back()+'</section></div></div>','brief')
  library.then(()=>{if(!run&&screen==='brief'&&i===n)$('#toggle').innerHTML=ghostPanel()})
 }
-let field=[]
+let field=[],gateIndex=0,checkpoint=null
+function clearGates(){gateIndex=0;checkpoint=null}
+function passGate(){
+ if(gateIndex>=2||x<end*(gateIndex+1)/3)return
+ gateIndex++
+ const pose=[x,y,v,w,a,o,t,cam,air,tilt,spin,rear,front,speed,repeatFall,apex,driveLoad,motionRate,crouch,flex]
+ const stroke=suspension.slice(),rotation=wheels.slice(),rates=rpm.slice(),tape=recording?.slice()
+ checkpoint=()=>{
+  ;[x,y,v,w,a,o,t,cam,air,tilt,spin,rear,front,speed,repeatFall,apex,driveLoad,motionRate,crouch,flex]=pose
+  suspension=stroke;wheels=rotation;rpm=rates;recording=tape
+ }
+}
+function flags(){
+ for(let i=1;i<=2;i++){
+  const X=end*i/3
+  if(abs(x-X)>W/z)continue
+  const Y=ground(X),color=i>gateIndex?'#ffc248':i===gateIndex&&checkpoint?'#57ffcf':'#8496a3'
+  p.save();p.translate(X,Y)
+  line('#102633',4,0,0,0,-94)
+  line('#fff',1.5,0,0,0,-94)
+  poly('#0c2131',0,-94,39,-94,31,-71,0,-71)
+  poly(color,0,-94,8,-94,3,-71,0,-71)
+  p.fillStyle=color;p.font='italic 900 15px system-ui';p.textAlign='center';p.fillText('0'+i,19,-77);p.restore()
+ }
+}
 const plans=[[[400,6,39.97507122507216,42.33],[320,7,41.80555555555542,46]],[[320,7,48.89601139600711,53.54],[250,6,50.21723646723141,58.19]],[[400,6,42.91310541310463,46.83],[360,6,45.15669515669306,50.89]],[[450,7,47.30769230768895,51.47],[320,7,49.03846153845717,55.94]],[[250,6,40.78347578347625,42.08],[285,7,42.581908831908244,45.74]],[[320,6,45.384615384613156,49.7],[360,7,45.79772079771833,54.01]],[[320,6,48.5149572649532,52.65],[400,7,50.45940170939651,57.22]],[[450,7,42.343304843304395,44.26],[320,7,44.198717948716414,48.1]],[[400,6,49.85042735042251,52.41],[250,6,52.546296296289874,56.95]],[[360,6,40.01780626780718,42.33],[400,7,41.08262108262137,46]],[[360,6,38.372507122509,40.68],[450,7,39.61182336182451,44.21]],[[360,6,40.584045584046166,42.59],[400,7,43.90313390313254,46.29]],[[400,6,42.03347578347552,46.03],[285,7,46.107549857547205,50.02]],[[450,7,38.31908831909023,41.78],[320,6,41.67735042735037,45.4]],[[400,6,41.39245014245025,43.84],[285,7,44.93233618233422,47.64]],[[450,6,41.55270655270657,45.5],[360,6,45.092592592590535,49.45]],[[400,6,43.57905982905866,47.72],[450,6,44.05982905982761,51.86]],[[400,7,41.96937321937299,45.96],[285,7,46.011396011393416,49.94]],[[360,6,46.19301994301724,50.58],[320,7,48.782051282047064,54.97]],[[400,6,37.955840455842576,41.32],[285,6,40.6623931623937,44.9]],[[450,7,40.630341880342435,44.49],[400,7,42.175925925925576,48.35]],[[360,6,41.064814814815115,43.06],[320,7,43.59330484330366,46.79]],[[360,6,45.99715099714841,50.37],[400,6,47.71367521367162,54.74]],[[400,6,39.807692307693344,43.35],[320,6,42.28988603988562,47.11]],[[400,7,37.589031339033674,41.16],[360,6,38.625356125357854,44.73]],[[450,7,43.796296296295,47.96],[360,7,44.875356125354195,52.12]],[[360,6,45.986467236464655,48.35],[360,7,48.04843304842926,52.55]],[[450,7,45.14601139600931,49.43],[360,7,46.997863247860074,53.72]],[[400,6,45.25284900284685,47.85],[320,7,49.76139601139122,52]],[[450,6,46.22150997150725,48.89],[320,7,47.218660968657666,53.13]],[[400,6,38.6217948717966,40.99],[285,6,43.47222222222111,44.55]],[[450,7,39.50854700854822,43.26],[450,6,39.79700854700959,47.02]],[[450,7,43.08048433048345,45.47],[360,7,44.35541310541148,49.41]],[[400,6,35.82264957265294,37.69],[320,7,39.376780626781915,40.96]],[[320,6,39.180911680913084,42.8],[285,7,43.066239316238445,46.52]],[[360,6,41.87678062678045,45.56],[250,6,44.515669515667796,49.52]],[[400,7,45.68376068375828,48.25],[285,7,48.69301994301578,52.44]],[[400,6,38.408119658121514,41.31],[320,6,40.48076923076987,44.9]],[[450,7,49.07051282050843,52.44],[250,6,52.38603988603356,56.99]],[[450,7,38.80341880342043,40.82],[360,7,39.957264957265906,44.36]],[[400,7,38.65740740740912,39.92],[285,7,42.81339031338959,43.39]],[[360,6,39.89316239316338,40.91],[285,6,42.247150997150605,44.46]],[[285,6,47.98076923076548,52.54],[250,6,52.82763532762874,57.1]],[[450,7,34.73290598290999,37.55],[360,7,38.287037037038964,40.81]],[[450,6,37.91666666666881,41.16],[250,6,44.61894586894409,44.74]],[[360,6,36.49216524216822,39.01],[360,7,38.61111111111285,42.4]],[[450,7,48.42948717948317,50.57],[320,6,51.90527065526461,54.95]],[[400,7,41.63461538461535,44.4],[250,6,45.63034188033951,48.25]],[[400,6,43.03774928774843,47.1],[360,7,47.193732193728906,51.18]],[[400,6,38.842592592594194,42.53],[250,7,47.44658119657776,46.22]],[[400,6,38.554131054132824,40.84],[360,7,40.049857549858444,44.39]],[[450,7,34.80056980057377,36.88],[285,6,39.26994301994437,40.08]],[[360,6,37.85968660968879,41.42],[360,7,39.82905982906085,45.01]],[[400,6,40.52350427350489,43.14],[285,6,43.57905982905866,46.88]],[[320,7,45.03917378917176,49.32],[250,6,46.274928774926025,53.6]],[[400,7,39.02421652421802,41.33],[320,6,41.5135327635328,44.92]],[[450,7,45.15669515669306,49.45],[450,6,45.192307692305576,53.74]],[[450,7,41.3960113960115,44.01],[400,7,43.71082621082496,47.83]],[[400,6,43.621794871793675,46.39],[320,7,47.08689458689136,50.41]],[[450,7,38.06623931624137,40.65],[400,7,40.13888888888973,44.18]],[[320,6,43.27279202279103,44.11],[250,6,45.769230769228315,47.93]],[[450,7,37.40740740740985,38.89],[250,6,43.835470085468764,42.26]],[[400,7,36.10754985755306,39.33],[360,7,38.32264957265148,42.74]],[[360,7,41.74501424501415,45.34],[285,7,44.903846153844206,49.27]],[[400,6,38.18732193732392,41.39],[320,6,39.73290598290706,44.98]],[[360,6,40.28846153846229,43.78],[250,6,45.41310541310317,47.58]],[[450,6,42.67450142450078,46.73],[400,7,46.8198005697975,50.78]],[[400,6,40.40954415954484,44.07],[400,7,43.141025641024726,47.89]],[[450,6,43.981481481480074,48.16],[400,6,48.522079772075706,52.34]],[[400,6,46.061253561250936,48.09],[285,7,48.5149572649532,52.27]],[[320,7,39.56196581196699,43.32],[250,6,41.477920227920286,47.08]],[[450,7,34.70441595441998,35.2],[285,6,40.388176638177335,38.26]],[[450,7,43.46509971509861,46.52],[285,6,44.54772079771906,50.56]],[[400,7,35.56980056980409,37.98],[320,7,39.57264957265075,41.27]],[[450,7,38.094729344731384,39.14],[285,6,39.61182336182451,42.53]],[[285,7,44.57977207977032,48.81],[215,6,48.372507122503144,53.05]],[[400,7,43.09472934472846,46.48],[320,6,44.91809116808921,50.51]],[[320,6,38.504273504275304,41.88],[285,6,41.79843304843292,45.51]],[[450,6,41.185897435897665,43.14],[285,7,47.649572649569095,46.88]],[[360,6,35.056980056983875,37.97],[285,6,39.4586894586907,41.26]],[[360,6,33.55413105413575,35.63],[360,7,36.28205128205438,38.72]],[[360,6,33.61823361823828,36.35],[285,6,37.592592592594926,39.51]],[[320,6,39.30911680911814,42.05],[320,7,40.16737891737974,45.7]],[[360,7,40.6695156695162,44.51],[250,6,46.11467236466971,48.37]],[[360,6,40.174501424502246,43.16],[320,6,41.79843304843292,46.91]],[[450,7,34.597578347582434,37.48],[360,6,38.15883190883391,40.73]],[[360,6,41.34615384615398,43.91],[285,6,45.235042735040594,47.71]],[[400,6,40.27777777777854,44.1],[285,7,45.44871794871568,47.93]],[[400,7,45.06410256410052,47.36],[285,7,48.78917378916957,51.46]],[[400,7,35.44871794872154,34.89],[250,6,39.782763532764584,37.92]],[[450,6,36.03632478632803,39.43],[285,7,42.03703703703677,42.85]],[[360,6,37.927350427352565,40.72],[360,7,40.75498575498624,44.25]],[[450,7,35.683760683764135,38.46],[360,7,38.47934472934654,41.79]],[[450,7,37.973646723648834,40.24],[400,6,39.92165242165339,43.73]],[[400,7,40.56980056980116,41.76],[285,6,44.298433048431455,45.38]],[[400,6,39.255698005699365,42.35],[360,6,40.09259259259346,46.02]],[[450,6,40.63390313390369,44.15],[285,6,47.1723646723614,47.98]],[[450,6,37.64957264957495,40.06],[320,7,40.13888888888973,43.54]],[[450,7,41.89814814814796,45.59],[250,6,49.074074074069685,49.55]],[[450,6,40.705128205128716,44.57],[400,6,43.27635327635228,48.44]],[[360,6,39.04558404558553,42.62],[320,7,44.54415954415781,46.32]],[[400,7,39.12749287749431,42.16],[285,6,44.081196581195115,45.82]],[[400,6,34.789886039890014,37.85],[450,7,35.41310541310902,41.14]],[[400,6,36.623931623934524,37.55],[285,7,43.44729344729235,40.8]],[[450,6,38.78205128205292,41.23],[360,7,41.41025641025651,44.81]],[[450,6,38.700142450144135,42.38],[360,6,40.1780626780635,46.05]],[[360,6,40.47720797720862,42.92],[320,7,44.636752136750346,46.65]],[[450,7,38.18376068376267,39.46],[285,7,41.84472934472919,42.89]],[[360,6,42.126068376068055,45.95],[320,7,45.8511396011371,49.94]],[[400,6,31.62393162393708,32.74],[285,6,36.0897435897468,35.59]],[[400,7,38.12678062678265,41.75],[400,6,39.19871794871934,45.37]],[[450,7,36.68091168091455,39.68],[285,6,39.46225071225195,43.12]],[[360,6,34.7613960114,37.89],[360,7,36.698717948720805,41.18]],[[450,6,37.877492877495044,40.99],[285,6,42.89173789173712,44.55]],[[450,7,34.65811965812371,37.07],[320,6,37.158119658122246,40.29]],[[400,7,37.67806267806496,38.79],[285,6,41.545584045584064,42.15]],[[320,6,44.95370370370173,48.03],[320,7,49.04202279201842,52.2]],[[450,7,38.78561253561417,41.05],[285,6,43.46509971509861,44.62]],[[400,6,43.817663817662506,47.37],[285,6,47.37891737891398,51.48]],[[400,7,37.06552706552971,39.03],[285,6,40.651709401709944,42.42]],[[400,7,35.26709401709771,38.39],[320,7,39.736467236468314,41.72]],[[400,6,36.39601139601443,38.49],[320,6,42.1082621082618,41.83]],[[360,6,43.835470085468764,47.35],[285,6,46.032763532760924,51.46]],[[450,7,35.5982905982941,38.98],[450,6,36.360398860401915,42.36]],[[400,7,39.401709401710676,42.98],[320,7,43.40099715099608,46.71]],[[450,6,35.48433048433405,36.66],[285,6,38.11253561253764,39.84]],[[450,6,41.70584045584038,44.85],[320,7,46.061253561250936,48.74]],[[450,7,35.53418803419157,36.61],[400,7,37.46082621082862,39.78]],[[450,7,43.47222222222111,47.6],[400,6,44.971509971507984,51.73]],[[450,7,34.08831908832347,37.01],[360,7,37.01566951567219,40.22]],[[450,7,32.17236467237018,32.78],[285,6,35.38105413105776,35.62]],[[400,6,34.30199430199856,36.06],[320,7,38.29772079772272,39.18]],[[360,6,41.54202279202281,44.4],[285,6,45.4843304843282,48.25]],[[400,7,39.4586894586907,43.21],[320,7,40.34544159544232,46.96]],[[450,7,35.31339031339398,36.7],[320,7,38.42236467236652,39.88]],[[450,6,34.85754985755379,37.76],[320,6,38.15170940171141,41.04]],[[400,6,38.37606837607025,41.83],[360,7,42.04772079772052,45.46]],[[450,7,30.288461538466443,31.93],[250,6,38.408119658121514,34.7]],[[450,7,40.39886039886109,42.8],[360,6,42.585470085469495,46.52]],[[400,6,38.78561253561417,42.47],[360,6,41.53490028490031,46.15]],[[400,7,37.738603988606236,38.96],[285,6,41.45655270655278,42.35]],[[360,6,35.77635327635667,36.39],[285,6,38.871082621084206,39.54]],[[400,6,40.03561253561344,42.08],[360,6,42.5997150997145,45.74]],[[400,6,36.118233618236815,38.6],[400,7,39.11680911681056,41.95]],[[400,7,37.225783475786024,40.76],[400,6,38.244301994303946,44.3]],[[320,7,45.2564102564081,46.39],[285,7,46.48860398860111,50.41]],[[450,6,42.827635327634596,46.9],[450,7,43.938746438745056,50.96]],[[450,7,34.73646723647124,35.8],[320,7,39.398148148149424,38.91]],[[450,7,40.5519943019949,44.36],[320,6,45.56980056979823,48.21]],[[450,6,35.38105413105776,36],[320,7,39.17378917379058,39.12]],[[450,6,36.48860398860697,38.66],[250,6,40.6623931623937,42.02]],[[360,6,38.91381766381922,42.09],[285,6,41.955128205127984,45.74]],[[360,6,41.616809116809094,45.37],[320,7,44.48361823361653,49.3]],[[450,6,33.728632478637074,36.93],[400,7,35.947293447296744,40.14]],[[450,7,33.00213675214177,32.99],[320,6,36.559829059832,35.85]],[[400,6,36.12535612535932,39.39],[320,7,39.86823361823462,42.81]],[[450,6,43.600427350426166,47.74],[450,7,44.61894586894409,51.88]],[[400,6,37.250712250714784,40.49],[285,6,40.38105413105483,44]],[[450,6,41.70584045584038,45.67],[320,7,46.396011396008575,49.63]],[[400,7,38.03418803419011,41.07],[360,6,39.67236467236579,44.63]],[[320,6,42.74572649572581,46.81],[320,7,43.13034188034097,50.87]],[[450,7,34.13461538461974,36.07],[320,7,37.70655270655497,39.2]],[[450,7,41.691595441595375,45.65],[360,7,46.517094017091125,49.61]],[[360,6,33.72507122507582,35.05],[360,7,36.56339031339325,38.09]],[[400,6,35.056980056983875,37.44],[285,6,38.372507122509,40.68]],[[450,6,39.084757834759294,42.12],[360,6,43.10897435897346,45.77]],[[400,7,41.5135327635328,44.87],[320,7,44.71153846153663,48.77]],[[450,7,37.8952991453013,38.77],[360,6,39.761396011397075,42.13]],[[450,6,40.59116809116867,43.81],[285,6,45.00356125355925,47.61]],[[360,6,36.189458689461844,38.64],[285,6,39.23789173789311,42]],[[400,6,36.869658119660876,37.42],[400,7,38.33333333333523,40.66]],[[450,7,36.41737891738194,38.89],[320,7,38.52564102564281,42.27]],[[400,7,38.83190883191044,40.25],[320,7,40.97222222222258,43.74]],[[360,6,37.902421652423804,41.5],[250,6,45.31695156694938,45.1]],[[360,6,38.10897435897639,40.06],[320,7,40.54131054131115,43.54]],[[360,6,38.23717948718144,41.65],[285,6,42.71367521367455,45.26]],[[450,7,41.05413105413136,44.95],[400,7,42.681623931623285,48.85]],[[450,7,38.23005698005894,41.3],[320,6,39.35897435897566,44.88]],[[400,6,45.58760683760449,49.92],[450,6,46.712962962959956,54.25]],[[450,6,34.79700854701252,37.45],[285,6,38.23361823362019,40.7]],[[400,6,34.63319088319495,37.06],[285,6,38.51139601139781,40.28]],[[360,6,38.06267806268012,41.16],[320,6,39.65099715099828,44.74]],[[360,6,42.23646723646685,45.78],[285,6,45.70156695156454,49.76]],[[450,7,32.82763532764045,35.51],[320,7,36.68803418803705,38.59]],[[360,6,35.51994301994657,36.78],[285,6,40.15313390313474,39.97]],[[450,7,35.537749287752824,37.33],[285,7,42.514245014244466,40.57]],[[450,6,42.75997150997082,46.52],[400,7,48.22293447293058,50.55]],[[450,7,34.36609686610109,36.62],[360,7,37.74572649572874,39.79]],[[450,7,42.84544159544085,43.19],[360,7,45.40242165241941,46.94]],[[400,7,37.592592592594926,40.27],[400,6,38.799857549859176,43.77]],[[450,7,34.80413105413502,36.89],[320,7,39.088319088320546,40.09]],[[400,6,37.00142450142718,36.13],[320,7,41.620370370370345,39.26]],[[400,6,36.431623931626945,39.89],[285,6,41.67735042735037,43.35]],[[400,7,33.62179487179953,36.37],[285,6,41.232193732193934,39.52]],[[400,6,31.905270655276226,33.68],[320,6,33.72150997151457,36.6]],[[450,6,37.31481481481731,39.6],[320,7,43.17307692307599,43.04]],[[450,7,39.91096866096964,43.34],[320,7,45.37749287749065,47.1]],[[400,6,37.542735042737405,40.96],[285,6,40.86182336182378,44.51]],[[450,7,42.80982905982834,46.58],[400,6,44.248575498573935,50.62]],[[450,7,33.97792022792468,36.37],[320,6,38.7393162393179,39.52]]]
 function newRival([target,policy,duration,finish],slot){
+ finish/=slot?1.025:1.035
  const s={bike:rating(n),parts:n<6?[0,0,0,0]:[2,2,1,0],skills:[0,0,0]}
  let x,y,v,w,a,o,t=0,K={},cam,run=true,air,tilt,spin,rear,front,cause,speed,acc,repeatFall
  let suspension,crouch,flex,tracksFX,wheels,rpm,steps=0,stuck=0,mark=0
@@ -557,7 +619,7 @@ function step(d){
  for(let b of tracksFX){b.life-=d;b.x+=b.v*d;b.y+=b.w*d;b.w+=295*d}
  if(tracksFX.length)tracksFX=tracksFX.filter(b=>b.life>0)
  let C=cos(a),S=sin(a),lean=+!!K.r-!!K.l
- let [motor,shock,tires,handling]=s.parts,[balance,landing]=s.skills
+ let [motor,shock,tires,handling]=s.parts,[balance,landing]=s.skills.map(effect)
  let spec=bikes[s.bike]
  shock+=s.bike*.32;tires+=s.bike*.26;handling+=spec[6]*.42
  tilt+=(lean-tilt)*d*(10+handling)
@@ -633,7 +695,9 @@ function step(d){
 
  spawn()
  function advanceTo(time){
-  let limit=min(duration,time*duration/finish)
+  const u=min(1,time/finish)
+  // Nika attacks early, Yan saves speed for the last third.
+  let limit=duration*(u+(slot?-.055:.045)*u*(1-u))
   while(run&&t+1e-8<limit){
    
   if(steps%24===0){
@@ -691,7 +755,7 @@ function resume(){
  run=true;wakeSound();prev=typeof performance==='undefined'?0:performance.now()
  m.hidden=true;document.activeElement?.blur();document.body.classList.add('racing');run=true;K={};dirty=true}
 function pause(){
- panel('Меню гонки','<div class=reward>'+prizePreview(n)+'</div><p><span class="keyHelp">Газ и тормоз — клавиши ↑ и ↓. Наклон — ← и →.</span><span class="touchHelp">Слева управляй наклоном, справа — газом и тормозом. Можно нажимать двумя пальцами.</span> Гоночное время идёт в темпе мотоцикла. На склонах и в полёте оно замедляется сильнее. После падения через 2 с все возвращаются на старт. Отсчёт перед повтором — '+durationText(retryDelay())+' с.</p>'+btn('Продолжить','resume()',true)+btn('Со старта','brief()')+back(),'pause')
+ panel('Меню гонки','<div class=reward>'+prizePreview(n)+'</div><p><span class="keyHelp">Газ и тормоз — клавиши ↑ и ↓. Наклон — ← и →.</span><span class="touchHelp">Слева управляй наклоном, справа — газом и тормозом. Можно нажимать двумя пальцами.</span> Гоночное время идёт в темпе мотоцикла. На склонах и в полёте оно замедляется сильнее. Каждый флаг даёт один возврат через 2 с. Повторное падение до следующего флага возвращает на старт. Отсчёт перед повтором — '+durationText(retryDelay())+' с.</p>'+btn('Продолжить','resume()',true)+btn('Со старта','brief()')+back(),'pause')
 }
 function onward(){
  if(n===199)return btn('К главам','chapters()',true)
@@ -702,19 +766,20 @@ function onward(){
  return btn(label,'brief('+next+')',true)
 }
 function shop(sk=false){
- let list=sk?talents:kit,vals=sk?s.skills:s.parts,cap=sk?4:5
- panel(sk?'Навыки':'Гараж','<p>'+(sk?'Свободно очков — '+points()+'. По одному за каждый из первых 12 пройденных уровней.':''+bikes[s.bike][0]+'. Детали ставятся только на этот мотоцикл. За повтор дают 12–20% базовой награды, за рекорд ещё 10%.')+'</p>'+
+ let list=sk?talents:kit,vals=sk?s.skills:s.parts,cap=sk?12:5
+ panel(sk?'Навыки':'Гараж',(sk?bank():'')+'<p>'+(sk?'Цена улучшения равна новому уровню в звёздах.':''+bikes[s.bike][0]+'. Детали ставятся только на этот мотоцикл. За повтор дают 12–20% базовой награды, за рекорд ещё 10%.')+'</p>'+
  list.map(([ic,name,desc,val],i)=>{
-  let j=vals[i],cost=sk?1:price[j],maxed=j===cap,ok=!maxed&&(sk?points():s.cash)>=cost
+  let j=vals[i],cost=sk?j+1:price[j],maxed=j===cap,ok=!maxed&&(sk?points():s.cash)>=cost
   return '<div class=part>'+icon(ic)+'<div><strong>'+name+'</strong> <b>'+j+'/'+cap+'</b><small>'+desc+'</small><b>'+val(j)+(maxed?'':' / '+val(j+1))+'</b></div>'+
-  btn(maxed?'Макс.':sk?'+1':'◆ '+cost,'buy('+i+','+sk+')',false,!ok)+'</div>'
- }).join('')+(sk?btn('Вернуть очки бесплатно','respec()',false,!s.skills.some(Boolean)):'')+
+  btn(maxed?'Макс.':sk?'★ '+cost:'◆ '+cost,'buy('+i+','+sk+')',false,!ok)+'</div>'
+ }).join('')+(sk?btn('Сбросить навыки и вернуть звёзды','respec()',false,!s.skills.some(Boolean)):'')+
  '<section>'+btn(sk?'Гараж':'Навыки','shop('+!sk+')')+back()+'</section>')
 }
-function respec(){s.skills.fill(0);save();shop(true)}
+function respec(){s.evoStars+=s.skills.reduce((a,j)=>a+invested(j),0);s.skills.fill(0);save();shop(true)}
 function buy(i,sk){
  if(sk){
-  if(points()<1||s.skills[i]>=4)return
+  if(![0,1,2].includes(i)||points()<s.skills[i]+1||s.skills[i]>=12)return
+  s.evoStars-=s.skills[i]+1
   s.skills[i]++
  }else{
   let cost=price[s.parts[i]]
@@ -791,11 +856,11 @@ async function restore(el){
   let u=fresh(String(r.name).slice(0,18))
   for(let k of ['cash','bike','owned','open'])u[k]=r[k]
   u.parts=u.parts.map((_,i)=>valid(r.parts[i],5)?r.parts[i]:0)
-  u.skills=u.skills.map((_,i)=>valid(r.skills[i],4)?r.skills[i]:0)
+  u.skills=u.skills.map((_,i)=>valid(r.skills[i],r.evoStars===undefined?4:12)?r.skills[i]:0)
   u.best=r.best.slice(0,200).map(x=>Number.isFinite(x)&&x>0?x:null)
   u.badges=r.badges.slice(0,200).map(x=>valid(x,3)?x:0)
   for(let i of u.owned)u.paint[i]=valid(r.paint[i],4)?r.paint[i]:0
-  for(let k of ['rivals','legacy','stars','engine','music','song','suits','rider','fleet','past','routeVersion','ghost'])u[k]=r[k]
+  for(let k of ['evoStars','rivals','legacy','stars','engine','music','song','suits','rider','fleet','past','routeVersion','ghost'])u[k]=r[k]
   adapt(u)
   if(r.routeVersion===13&&Array.isArray(r.rides)){
    r.rides.slice(0,200).forEach((v,i)=>{
@@ -951,7 +1016,7 @@ function ground(X){
 let n,x,y,v,w,a,o,t,end,K={},cam,run=false,countdown=0
 function reset(i=n){
  if(!accessible(i))return
- n=i;buildTrack();t=crashes=lostTime=countdown=0
+ clearGates();n=i;buildTrack();t=crashes=lostTime=countdown=0
  spawn()
 }
 function spawn(){
@@ -972,7 +1037,7 @@ function step(d){
  for(let b of tracksFX){b.life-=d;b.x+=b.v*d;b.y+=b.w*d;b.w+=295*d}
  if(tracksFX.length)tracksFX=tracksFX.filter(b=>b.life>0)
  let C=cos(a),S=sin(a),lean=+!!K.r-!!K.l
- let [motor,shock,tires,handling]=s.parts,[balance,landing]=s.skills
+ let [motor,shock,tires,handling]=s.parts,[balance,landing]=s.skills.map(effect)
  let spec=bikes[s.bike]
  shock+=s.bike*.32;tires+=s.bike*.26;handling+=spec[6]*.42
  tilt+=(lean-tilt)*d*(10+handling)
@@ -1381,6 +1446,7 @@ function draw(){
  p.save();p.translate(W*.27,H*.5);p.scale(z,z);p.translate(-x,-cam)
  let L=x-W/z*.3,R=x+W/z*.77
  landscape(L,R)
+ if(run)flags()
  p.restore()
  p=riderCtx
  p.save()
@@ -1402,7 +1468,7 @@ function draw(){
 function raceSignal(){
  let el=$('#signal'),label=$('#signalText'),mode='off',value=''
  if(wreck){
-   mode='repair'
+   mode='repair';el.style.setProperty?.('--dest',checkpoint?'"К флагу 0'+gateIndex+'"':'"На старт"')
    let remaining=max(1,Math.ceil((wreck.duration-wreck.age)*10-1e-8))
    value=(remaining/10).toFixed(1).replace('.',',')+' с'
  }else if(countdown>0){
@@ -1620,8 +1686,14 @@ function recover(){
  wreck=null
  releaseKeys()
  spawn()
- t=crashes=lostTime=acc=0
  countdown=retryDelay()
+ if(checkpoint){
+  checkpoint();checkpoint=null
+  field=s.rivals?plans[n].map(newRival):[]
+  beep(false);dirty=true;return
+ }
+ clearGates()
+ t=crashes=lostTime=acc=0
  field=s.rivals?plans[n].map(newRival):[]
  beginRide()
  beep(false)
@@ -1831,7 +1903,7 @@ function win(){
  s.badges[n]=(s.badges[n]||0)|(crashes===0?1:0)|(rank===3?2:0)
  s.cash+=reward;s.best[n]=min(previous||Infinity,t)
  s.open=frontier(s);save()
- const breakdown=crashes?'<p>Падений — '+crashes+'. Потеря времени — '+durationText(lostTime)+' с.'+(first?' Бонус за чистый заезд не начислен.':'')+'</p>':''
+ const breakdown=crashes?'<p>Падений — '+crashes+'.'+(first?' Бонус за чистый заезд не начислен.':'')+'</p>':''
  const title=first?(n===199?'Связь восстановлена!':boss(n)?'Глава пройдена':'Доставка принята'):faster?'Новый рекорд!':'Повтор завершён'
  const details='<small>'+(first?'За медаль':'За повтор')+' · '+award+' ◆'+(extra?'　'+(first?'Без падений':'Рекорд')+' +'+extra+' ◆':'')+(starter?'<br>Первая победа над Мирой +140 ◆':'')+(first&&victories()<=12?'<br>+1 очко навыков':'')+'</small>'
  const next=chapter(n)*10+9
@@ -2108,7 +2180,7 @@ function advance(delta){
      const seconds=dt/motionRate
      if(acc+1e-10<seconds)break
      acc-=seconds
-     step(dt);samplePose()
+     step(dt);samplePose();if(run&&!wreck&&gateIndex<2)passGate()
      const target=motionTarget()
      motionRate+=(target-motionRate)*(1-D.exp(-seconds/(target < motionRate ? .064 : .32)))
    }
