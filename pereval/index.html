@@ -17,7 +17,7 @@ body:not(.racing) header,body:not(.racing) footer,body:not(.racing) #flight{disp
 body.racing,body.racing *{touch-action:none}
 button,input{font:bold 1rem system-ui;border-radius:14px;padding:12px;border:1px solid #ffffff36;color:white;background:#193647;cursor:pointer;min-height:44px}
 button{display:flex;align-items:center;justify-content:center;gap:8px}
-button:active,button.on{transform:scale(.96);background:#39ccad;color:#062e33}
+button:active,button.on{background:#39ccad;color:#062e33}
 button:disabled{opacity:.55}
 button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:1px}
 button.hot{background:#ffbb46;color:#152733;box-shadow:inset 0 -3px #e89432}
@@ -294,6 +294,18 @@ header{grid-template-columns:1fr max-content}
 header>section{position:static;align-self:start}
 .home .stack .modes button{min-height:44px;font-size:.86rem;padding:6px 3px}
 .modes button[aria-pressed=true]{color:#a7ffdd;border-color:#50c4a0;background:#164a45}
+body.racing, body.racing *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body.racing{-webkit-text-size-adjust:100%}
+body.racing button{appearance:none;-webkit-appearance:none;transform:none;transition:none;touch-action:none;overflow:hidden}
+body.racing button *{pointer-events:none;-webkit-user-drag:none}
+body.racing button.on,body.racing button:active{box-shadow:inset 0 0 0 2px #c5ffed}
+@media (orientation:landscape) and (any-pointer:coarse),(orientation:landscape) and (max-height:500px){
+ footer{justify-content:space-between;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ footer section{width:min(44%,282px);gap:clamp(8px,1.4vw,14px)}
+ footer button{height:clamp(68px,21.5vmin,116px);flex:1 1 0;width:auto;font-size:26px}
+ footer small{font-size:clamp(12px,3.2vmin,15px)}
+ header button{min-width:50px;min-height:50px;font-size:18px}
+}
 </style><canvas></canvas><canvas id="riderLayer" aria-hidden="true" hidden></canvas><header><div id=time><span id=speed></span><span id=clock></span></div><section><button aria-label="Со старта" onclick="brief();start()">↻</button><button aria-label="Меню гонки" onclick="pause()">☰</button></section></header>
 <footer><section><button id=l><span class=touch>↶</span><span class=pc>←</span><small>НАЗАД</small></button><button id=r><span class=touch>↷</span><span class=pc>→</span><small>ВПЕРЁД</small></button></section><span class=pc>R · Заново　 Esc · Пауза</span><section><button id=b><span class=touch>−</span><span class=pc>↓</span><small>ТОРМОЗ</small></button><button id=g class=hot><span class=touch>＋</span><span class=pc>↑</span><small>ГАЗ</small></button></section></footer>
 <aside id="signal" class="off"><div class="lights" aria-hidden="true"><i></i><i></i></div><div id="signalText" role="status"></div></aside><main><article></article></main>
@@ -650,7 +662,7 @@ function drawField(){
   const shift=(j+1)*73*max(0,1-t/2)
   Y+=ground(X-shift)-ground(X);X-=shift
   p.save();p.translate(X,Y)
-  p.globalAlpha=abs(X-x)<68?.44:.86
+  p.globalAlpha=1
   p.rotate(angle);p.translate(0,17)
   model(racer.bike,j?3:1,pose,true,j?3:1)
   p.restore()
@@ -1238,7 +1250,7 @@ function replayFrame(trace,total){
 function opponent(){
  let [X,Y,ang,back,fork]=replayFrame(trace,goal(n))
  if(abs(X-x)<W/z){
-  p.save();p.translate(X,Y);p.globalAlpha=.83
+  p.save();p.translate(X,Y);p.globalAlpha=1
   {
    p.fillStyle='#132936';p.fillRect(-39,-103,78,17);p.fillStyle='#ffc45a';p.font='bold 11px system-ui';p.textAlign='center';p.fillText(book[chapter(n)][1],0,-91)
   }
@@ -2069,6 +2081,13 @@ for(let id of 'lrbg'){
   }
  }
  el.onlostpointercapture=el.onpointercancel=el.onpointerup=releaseFinger
+}
+// Suppress Safari's press-and-hold actions only on the ride controls.
+function suppressRideGesture(e){
+ if(run&&e.cancelable&&e.target.closest?.('footer button'))e.preventDefault()
+}
+for(const type of ['touchstart','touchmove','webkitmouseforcewillbegin','selectstart','dragstart']){
+ document.addEventListener(type,suppressRideGesture,{passive:false})
 }
 oncontextmenu=e=>{if(run)e.preventDefault()}
 const arrows={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'g',ArrowDown:'b'}
